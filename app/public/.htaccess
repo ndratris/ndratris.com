@@ -2,6 +2,8 @@
 Options -Indexes -MultiViews
 ServerSignature Off
 DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .css .js .xml .txt .webmanifest
 ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>

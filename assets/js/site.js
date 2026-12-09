@@ -1,4 +1,27 @@
 // Shared script for ndratris.com pages
+const IS_ID = document.documentElement.lang === "id";
+const t = (en, id) => (IS_ID ? id : en);
+
+// Hover roll on the header Contact button and the contact form Send button: split the label into letters
+// (screen readers still get the plain text)
+document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
+  const host = btn.querySelector(".label") || btn;
+  [...host.childNodes].forEach(node => {
+    if (node.nodeType !== 3 || !node.textContent.trim()) return;
+    const text = node.textContent.trim();
+    const wrap = document.createElement("span");
+    wrap.className = "roll"; wrap.setAttribute("aria-hidden", "true");
+    [...text].forEach((ch, i) => {
+      const c = document.createElement("span");
+      c.className = "roll-ch"; c.style.setProperty("--i", i);
+      c.textContent = ch === " " ? "\u00a0" : ch;
+      wrap.appendChild(c);
+    });
+    const sr = document.createElement("span");
+    sr.className = "visually-hidden"; sr.textContent = text;
+    node.replaceWith(sr, wrap);
+  });
+});
   const EMAIL = "teknikhendra@gmail.com";
 
   // Copy email buttons (fallback to mailto)
@@ -48,13 +71,13 @@
   const show = (el, delay) => {
     el.style.setProperty("--d", delay + "ms");
     el.classList.add("in");
-    setTimeout(() => el.style.removeProperty("--d"), delay + 1300); // keep hover effects instant afterwards
+    setTimeout(() => el.style.removeProperty("--d"), delay + 1400); // keep hover effects instant afterwards
   };
   const io = new IntersectionObserver(entries => {
     let i = 0;
     entries.filter(e => e.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
-      .forEach(e => { show(e.target, Math.min(i++, 6) * 110); io.unobserve(e.target); });
+      .forEach(e => { show(e.target, Math.min(i++, 5) * 60); io.unobserve(e.target); });
   }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal, .rv").forEach(el => { if (!el.closest(".hero")) io.observe(el); });
   // Safety net: after fast scrolls or menu jumps, show anything already scrolled past
@@ -80,7 +103,7 @@
   // Hero builds in on load
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (heroPhoto) show(heroPhoto, 0);
-    document.querySelectorAll(".hero-text > .rv").forEach((el, i) => show(el, 150 + i * 110));
+    document.querySelectorAll(".hero-text > .rv").forEach((el, i) => show(el, 120 + i * 70));
   }));
 
   // Count-up numbers in the stats strip
@@ -109,22 +132,66 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+// Contact form popup: "Start a conversation" opens the form in a dialog on pages without one
+(() => {
+  const modal = document.getElementById("contactModal");
+  if (!modal || typeof modal.showModal !== "function") return; // old browsers follow the link to /#contact
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let opener = null;
+  const open = e => {
+    e.preventDefault();
+    opener = e.currentTarget;
+    modal.classList.remove("closing");
+    modal.showModal();
+    root.classList.add("modal-open");
+    const first = modal.querySelector("input:not([tabindex='-1'])");
+    if (first) first.focus({ preventScroll: true });
+  };
+  const finish = () => { if (modal.open) modal.close(); };
+  // Runs however the dialog closes (button, outside click, Esc, or the browser closing it itself)
+  modal.addEventListener("close", () => {
+    modal.classList.remove("closing");
+    root.classList.remove("modal-open");
+    if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+  });
+  const close = () => {
+    if (!modal.open || modal.classList.contains("closing")) return;
+    if (reduce.matches) return finish();
+    modal.classList.add("closing");
+    modal.addEventListener("animationend", finish, { once: true });
+  };
+  document.querySelectorAll("[data-contact-open]").forEach(b => b.addEventListener("click", open));
+  modal.querySelector("[data-contact-close]").addEventListener("click", close);
+  modal.addEventListener("cancel", e => { e.preventDefault(); close(); }); // Esc key
+  modal.addEventListener("click", e => { if (e.target === modal) close(); }); // click outside the card
+})();
+
 // Contact form → Contact Form 7 REST API on the headless WordPress.
 // Until the CMS is live (FORM_ID placeholder), it opens a pre-filled email instead.
 const form = document.getElementById("contactForm");
 if (form) {
   const status = form.querySelector(".form-status");
-  const setStatus = (msg, cls) => { status.className = "form-status " + (cls || ""); status.innerHTML = msg; };
+  // Status text is always set as plain text (server replies are never parsed as HTML)
+  const setStatus = (msg, cls, link) => {
+    status.className = "form-status " + (cls || "");
+    status.textContent = msg;
+    if (link) { // optional trailing link, built with DOM methods
+      const a = document.createElement("a"); a.href = link.href; a.textContent = link.text;
+      status.append(" ", a, link.after || "");
+    }
+  };
   const clearErrors = () => form.querySelectorAll(".field").forEach(f => {
     f.classList.remove("invalid"); const e = f.querySelector(".err"); if (e) e.textContent = "";
   });
   const fieldError = (name, msg) => {
-    const el = form.querySelector(`[name="${name}"]`); if (!el) return;
+    if (typeof name !== "string" || !name) return;
+    const el = form.querySelector(`[name="${CSS.escape(name)}"]`); if (!el) return;
     const f = el.closest(".field"); f.classList.add("invalid");
     f.querySelector(".err").textContent = msg; el.setAttribute("aria-invalid", "true");
   };
   const mailtoLink = d => "mailto:" + EMAIL +
-    "?subject=" + encodeURIComponent("Web project enquiry — " + d.get("your-service")) +
+    "?subject=" + encodeURIComponent(t("Web project enquiry: ", "Pertanyaan proyek web: ") + d.get("your-service")) +
     "&body=" + encodeURIComponent(`${d.get("your-message")}\n\n— ${d.get("your-name")}\n${d.get("your-email")}${d.get("your-company") ? "\n" + d.get("your-company") : ""}`);
 
   form.addEventListener("input", e => {
@@ -141,42 +208,43 @@ if (form) {
     let firstBad = null;
     form.querySelectorAll("input[required], textarea[required], input[type=email]").forEach(el => {
       if (el.checkValidity()) return;
-      fieldError(el.name, el.validity.valueMissing ? "Please fill this in." : "Please enter a valid email address.");
+      fieldError(el.name, el.validity.valueMissing ? t("Please fill this in.", "Kolom ini wajib diisi.") : t("Please enter a valid email address.", "Masukkan alamat email yang valid."));
       firstBad = firstBad || el;
     });
-    if (firstBad) { firstBad.focus(); setStatus("Please check the highlighted fields.", "bad"); return; }
+    if (firstBad) { firstBad.focus(); setStatus(t("Please check the highlighted fields.", "Periksa kembali kolom yang ditandai."), "bad"); return; }
 
     const data = new FormData(form);
-    if (data.get("website")) { form.reset(); setStatus("Thanks! Your message has been sent.", "ok"); return; } // bot filled the honeypot
+    if (data.get("website")) { form.reset(); setStatus(t("Thanks! Your message has been sent.", "Terima kasih! Pesan Anda sudah terkirim."), "ok"); return; } // bot filled the honeypot
     data.delete("website");
 
     const id = form.dataset.formId, endpoint = form.dataset.endpoint;
     if (!id || id === "FORM_ID") { // CMS not connected yet
       window.location.href = mailtoLink(data);
-      setStatus("Your email app should open with the message ready to send.", "ok");
+      setStatus(t("Your email app should open with the message ready to send.", "Aplikasi email Anda akan terbuka dengan pesan yang siap dikirim."), "ok");
       return;
     }
     data.append("_wpcf7", id);
     data.append("_wpcf7_unit_tag", `wpcf7-f${id}-o1`);
-    data.append("_wpcf7_locale", "en_US");
+    data.append("_wpcf7_locale", IS_ID ? "id_ID" : "en_US");
     data.append("_wpcf7_container_post", "0");
 
     form.classList.add("sending");
-    setStatus("Sending…");
+    setStatus(t("Sending…", "Mengirim…"));
     try {
       const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       const out = await res.json();
       if (out.status === "mail_sent") {
         form.reset(); form.classList.add("sent");
-        setStatus(out.message || "Thanks! Your message has been sent. I’ll reply soon.", "ok");
+        setStatus(out.message || t("Thanks! Your message has been sent. I’ll reply soon.", "Terima kasih! Pesan Anda sudah terkirim. Saya akan segera membalas."), "ok");
       } else if (out.status === "validation_failed" && Array.isArray(out.invalid_fields)) {
         out.invalid_fields.forEach(f => fieldError(f.field || f.into?.split(".").pop(), f.message));
-        setStatus(out.message || "Please check the highlighted fields.", "bad");
+        setStatus(out.message || t("Please check the highlighted fields.", "Periksa kembali kolom yang ditandai."), "bad");
       } else {
         throw new Error(out.status || "send_failed");
       }
     } catch (err) {
-      setStatus(`Sorry, the message couldn’t be sent. Please <a href="${mailtoLink(data).replace(/"/g, "&quot;")}">email me directly</a> instead.`, "bad");
+      setStatus(t("Sorry, the message couldn’t be sent.", "Maaf, pesan gagal terkirim."), "bad",
+        { href: mailtoLink(data), text: t("Email me directly", "Kirim email langsung"), after: t(" instead.", " saja.") });
     } finally {
       form.classList.remove("sending");
     }
@@ -240,10 +308,10 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
   const meta = document.querySelector('meta[name="theme-color"]');
   function apply(dark) {
     if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-    if (meta) meta.setAttribute("content", dark ? "#111111" : "#FBF8F3");
+    if (meta) meta.setAttribute("content", dark ? "#111111" : "#F5F5F3");
     if (btn) {
       btn.setAttribute("aria-checked", String(dark));
-      btn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      btn.title = dark ? t("Switch to light mode", "Beralih ke mode terang") : t("Switch to dark mode", "Beralih ke mode gelap");
     }
   }
   apply(root.getAttribute("data-theme") === "dark");
@@ -260,4 +328,33 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
       setTimeout(function () { root.classList.remove("theme-anim"); }, 550);
     }
   });
+})();
+
+/* ---------- Active menu link: current page, or the section in view on the home page ---------- */
+(function () {
+  const nav = document.getElementById("navLinks");
+  if (!nav) return;
+  const here = location.pathname.replace(/^\/id(?=\/)/, "");
+  const links = [...nav.querySelectorAll("a")];
+  const sectionOf = a => { const m = a.getAttribute("href").match(/^(?:\/id)?\/#(.+)$/); return m && m[1]; };
+  if (here !== "/") {
+    const a = links.find(a => !sectionOf(a) && here.startsWith(a.getAttribute("href").replace(/^\/id/, "")))
+      || (here.startsWith("/work/") && links.find(a => sectionOf(a) === "work"));
+    if (a) a.setAttribute("aria-current", "page");
+    return;
+  }
+  const map = new Map();
+  links.forEach(a => { const id = sectionOf(a); const el = id && document.getElementById(id); if (el) map.set(el, a); });
+  if (!map.size || !("IntersectionObserver" in window)) return;
+  const visible = new Set();
+  const update = () => {
+    let best = null;
+    map.forEach((a, el) => { if (visible.has(el) && (!best || el.offsetTop > best.offsetTop)) best = el; });
+    links.forEach(a => a.classList.toggle("is-active", !!best && map.get(best) === a));
+  };
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+    update();
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  map.forEach((a, el) => io.observe(el));
 })();

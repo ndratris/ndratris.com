@@ -2,6 +2,8 @@
 
 > Hendra Trisna Yadi (ndratris) is a Technical Project Manager based in Lombok, Indonesia, with 10+ years in web development and 20+ web projects delivered end to end for clients in 3+ countries. He leads web delivery, WordPress and WooCommerce builds, CMS migrations and website maintenance, working remote or hybrid across APAC.
 
+Indonesian version: every page is also available in Bahasa Indonesia under https://ndratris.com/id/ (for example https://ndratris.com/id/work/).
+
 ## Quick facts
 
 - Name: Hendra Trisna Yadi (also Hendra Trisna, ndratris)
@@ -28,6 +30,7 @@ Case studies: https://ndratris.com/work/ (my role on each: web development, proj
 - The Bow Index (sustainable materials for eyewear and packaging, part of bbase International Design Group): new SEO-ready B2B website; organic search traffic grew 24x in 7 months (https://ndratris.com/work/the-bow-index/)
 - Articus Finance (London mortgage broker): HubSpot CMS to WordPress migration, .co.uk to .com domain move, new host, country subfolders with localised content; traffic held steady through migration (https://ndratris.com/work/articus-finance/)
 - KandaHemp (e-commerce): WordPress and WooCommerce delivery, issue resolution and performance optimisation (https://ndratris.com/work/kandahemp/)
+- Good City Foundation (non-profit, Asia and Africa): freelance Project Team Lead for the web development team (https://ndratris.com/work/good-city-foundation/)
 
 ## Experience
 

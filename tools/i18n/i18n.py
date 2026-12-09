@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Build the Indonesian (/id/) version of the site from the English pages.
+
+  python3 tools/i18n/i18n.py extract   # list English text blocks with no translation yet
+  python3 tools/i18n/i18n.py build     # write /id/ pages, hreflang links, language switch, sitemap
+
+Translations live in tools/i18n/id.json as {"English block": "Indonesian block"}.
+A "block" is a run of text plus inline markup (a, em, strong, span, br...) between
+block-level tags, so a sentence with a link or <em> is translated as one piece.
+Run it after the blog and work page generators, since they rewrite the English pages.
+"""
+import html, json, os, re, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+# --root DIR builds into another folder, e.g. the Astro output: i18n.py build --root app/dist
+if "--root" in sys.argv:
+    _i = sys.argv.index("--root"); ROOT = os.path.abspath(sys.argv[_i + 1]); del sys.argv[_i:_i + 2]
+SITE = "https://ndratris.com"
+DICT = os.path.join(os.path.dirname(__file__), "id.json")
+INLINE = {"a", "em", "strong", "b", "i", "span", "br", "code", "small", "abbr", "sup", "sub", "mark", "time", "s", "u"}
+SKIP = {"script", "style", "svg"}
+ATTRS = ("alt", "aria-label", "title", "placeholder")
+META = {"description", "og:title", "og:description", "twitter:title", "twitter:description", "og:image:alt", "twitter:image:alt"}
+TOKEN = re.compile(r"(<!--.*?-->|<[^>]+>)", re.S)
+
+
+def pages():
+    out = []
+    for d, dirs, files in os.walk(ROOT):
+        rel = os.path.relpath(d, ROOT)
+        if rel.split(os.sep)[0] in (".git", "id", "tools", "docs", "assets", "app", "cms", "node_modules", "_astro"):
+            dirs[:] = []
+            continue
+        if "index.html" in files:
+            out.append(os.path.join(d, "index.html"))
+    return sorted(out)
+
+
+def path_of(f):
+    rel = os.path.relpath(os.path.dirname(f), ROOT)
+    return "/" if rel == "." else f"/{rel}/"
+
+
+def tag_name(tok):
+    m = re.match(r"</?\s*([a-zA-Z0-9-]+)", tok)
+    return m.group(1).lower() if m else None
+
+
+def units(tokens):
+    """Yield (start, end) token ranges that form translatable text blocks."""
+    skip = 0
+    start = None
+    for i, tok in enumerate(tokens):
+        is_tag = tok.startswith("<")
+        name = tag_name(tok) if is_tag and not tok.startswith("<!") else None
+        if is_tag and name in SKIP:
+            if tok.startswith("</"):
+                skip = max(0, skip - 1)
+            elif not tok.endswith("/>"):
+                skip += 1
+            if start is not None:
+                yield start, i
+                start = None
+            continue
+        if skip:
+            continue
+        if not is_tag or (name in INLINE):
+            if start is None:
+                start = i
+            continue
+        if start is not None:
+            yield start, i
+            start = None
+    if start is not None:
+        yield start, len(tokens)
+
+
+def has_words(s):
+    text = html.unescape(re.sub(r"<[^>]+>", "", s))
+    return re.search(r"[A-Za-z]{2,}", text) is not None
+
+
+def norm(s):
+    return " ".join(s.split())
+
+
+def collect(src):
+    """Return list of English strings found in a page (blocks + attributes)."""
+    found = []
+    tokens = TOKEN.split(src)
+    for a, b in units(tokens):
+        key = norm("".join(tokens[a:b]))
+        if key and has_words(key):
+            found.append(key)
+    for tok in tokens:
+        if not tok.startswith("<") or tok.startswith("<!"):
+            continue
+        for at in ATTRS:
+            m = re.search(rf'\s{at}="([^"]*)"', tok)
+            if m and has_words(m.group(1)):
+                found.append(norm(m.group(1)))
+        if tag_name(tok) == "meta":
+            nm = re.search(r'\s(?:name|property)="([^"]+)"', tok)
+            ct = re.search(r'\scontent="([^"]*)"', tok)
+            if nm and ct and nm.group(1) in META and has_words(ct.group(1)):
+                found.append(norm(ct.group(1)))
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', src, re.S):
+        def walk(o, k=None):
+            if isinstance(o, dict):
+                for kk, v in o.items():
+                    walk(v, kk)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v, k)
+            elif isinstance(o, str) and k in ("name", "headline", "description", "jobTitle", "alternativeHeadline", "genre", "keywords", "about") and has_words(o) and not o.startswith("http"):
+                found.append(norm(o))
+        walk(json.loads(m.group(1)))
+    return found
+
+
+def load():
+    D = json.load(open(DICT)) if os.path.exists(DICT) else {}
+    # Astro writes apostrophes as &#39; where Python wrote &#x27;: accept both spellings
+    D.update({k.replace("&#x27;", "&#39;"): v.replace("&#x27;", "&#39;") for k, v in D.items() if "&#x27;" in k})
+    return D
+
+
+def localise_href(h):
+    if not h.startswith("/") or h.startswith("//"):
+        return h
+    if h.startswith(("/assets/", "/id/", "/tools/")) or re.search(r"\.(xml|txt|webmanifest|svg|png|jpg|ico|json)$", h.split("#")[0]):
+        return h
+    return "/id" + h
+
+
+def localise_url(u):
+    if not u.startswith(SITE + "/"):
+        return u
+    p = u[len(SITE):]
+    if p.startswith(("/assets/", "/id/")) or "#person" in p or "#website" in p or re.search(r"\.(xml|txt|png|jpg)$", p):
+        return u
+    return SITE + "/id" + p
+
+
+def switch_html(path, lang):
+    en, idp = path, "/id" + path
+    cur = lambda l: ' aria-current="true"' if l == lang else ""
+    return (f'<div class="lang-switch" role="group" aria-label="{"Bahasa" if lang == "id" else "Language"}">'
+            f'<a href="{en}" hreflang="en" lang="en"{cur("en")}>EN</a>'
+            f'<a href="{idp}" hreflang="id" lang="id"{cur("id")}>ID</a></div>')
+
+
+def alternates(path):
+    return (f'<link rel="alternate" hreflang="en" href="{SITE}{path}">\n'
+            f'<link rel="alternate" hreflang="id" href="{SITE}/id{path}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n')
+
+
+def set_alternates(src, path):
+    src = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', "", src)
+    return src.replace("</head>", alternates(path) + "</head>", 1)
+
+
+def set_switch(src, path, lang):
+    return re.sub(r'<div class="lang-switch".*?</div>', lambda m: switch_html(path, lang), src, count=1, flags=re.S)
+
+
+def translate(src, D, missing):
+    tokens = TOKEN.split(src)
+    out = list(tokens)
+    for a, b in units(tokens):
+        raw = "".join(tokens[a:b])
+        key = norm(raw)
+        if not key or not has_words(key) or 'hreflang="' in key:
+            continue
+        if key in D:
+            lead = raw[: len(raw) - len(raw.lstrip())]
+            trail = raw[len(raw.rstrip()):]
+            out[a] = lead + D[key] + trail
+            for j in range(a + 1, b):
+                out[j] = ""
+        else:
+            missing.add(key)
+    out = TOKEN.split("".join(out))
+    for i, tok in enumerate(out):
+        if not tok.startswith("<") or tok.startswith("<!"):
+            continue
+        def attr(m):
+            v = norm(m.group(2))
+            if m.group(1) in ATTRS and has_words(v) and v != "Language":
+                if v in D:
+                    return f' {m.group(1)}="{D[v]}"'
+                missing.add(v)
+            return m.group(0)
+        tok = re.sub(r'\s(alt|aria-label|title|placeholder)="([^"]*)"', attr, tok)
+        if tag_name(tok) == "meta":
+            nm = re.search(r'\s(?:name|property)="([^"]+)"', tok)
+            if nm and nm.group(1) in META:
+                def ct(m):
+                    v = norm(m.group(1))
+                    if v in D:
+                        return f' content="{D[v]}"'
+                    missing.add(v)
+                    return m.group(0)
+                tok = re.sub(r'\scontent="([^"]*)"', ct, tok)
+        out[i] = tok
+    page = "".join(out)
+    return re.sub(r'(\shref=")([^"]+)(")', lambda m: m.group(1) + localise_href(m.group(2)) + m.group(3), page)
+
+
+def translate_ld(src, D, missing):
+    def fix(m):
+        data = json.loads(m.group(1))
+        def walk(o, k=None):
+            if isinstance(o, dict):
+                return {kk: walk(v, kk) for kk, v in o.items()}
+            if isinstance(o, list):
+                return [walk(v, k) for v in o]
+            if isinstance(o, str):
+                if k == "inLanguage":
+                    return "id"
+                if o.startswith(SITE):
+                    return localise_url(o)
+                if k in ("name", "headline", "description", "jobTitle", "alternativeHeadline", "genre", "keywords", "about") and has_words(o):
+                    if norm(o) in D:
+                        return D[norm(o)]
+                    missing.add(norm(o))
+            return o
+        return '<script type="application/ld+json">' + json.dumps(walk(data), ensure_ascii=False, separators=(",", ":")) + "</script>"
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, src, flags=re.S)
+
+
+def build():
+    D = load()
+    missing = set()
+    for f in pages():
+        path = path_of(f)
+        en = open(f).read()
+        en = set_alternates(set_switch(en, path, "en"), path)
+        open(f, "w").write(en)
+        idp = translate_ld(translate(en, D, missing), D, missing)
+        idp = idp.replace('<html lang="en">', '<html lang="id">', 1)
+        idp = idp.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="id_ID">\n<meta property="og:locale:alternate" content="en_US">', 1)
+        idp = re.sub(r'(<link rel="canonical" href=")([^"]+)(")', lambda m: m.group(1) + localise_url(m.group(2)) + m.group(3), idp)
+        idp = re.sub(r'(<meta property="og:url" content=")([^"]+)(")', lambda m: m.group(1) + localise_url(m.group(2)) + m.group(3), idp)
+        idp = set_switch(idp, path, "id")
+        out = os.path.join(ROOT, "id", os.path.relpath(f, ROOT))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "w").write(idp)
+    sitemap()
+    if missing:
+        print(f"{len(missing)} strings still in English:")
+        for m in sorted(missing):
+            print("  -", m[:140])
+    print("built", len(pages()), "pages + /id/ copies")
+
+
+def sitemap():
+    p = os.path.join(ROOT, "sitemap.xml")
+    s = open(p).read()
+    blocks = [b for b in re.findall(r"  <url>.*?</url>\n", s, re.S) if "<loc>" + SITE + "/id/" not in b]
+    out = []
+    for b in blocks:
+        b = re.sub(r'    <xhtml:link [^>]+/>\n', "", b)
+        loc = re.search(r"<loc>([^<]+)</loc>", b).group(1)
+        path = loc[len(SITE):]
+        alt = (f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/>\n'
+               f'    <xhtml:link rel="alternate" hreflang="id" href="{SITE}/id{path}"/>\n'
+               f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{path}"/>\n')
+        en = b.replace("  </url>", alt + "  </url>")
+        idb = en.replace(f"<loc>{loc}</loc>", f"<loc>{SITE}/id{path}</loc>")
+        idb = re.sub(r"\s*<image:image>.*?</image:image>", "", idb, flags=re.S)
+        out += [en, idb]
+    head = s[: s.index("  <url>")]
+    if "xmlns:xhtml" not in head:
+        head = head.replace('<urlset ', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" ', 1)
+    open(p, "w").write(head + "".join(out) + "</urlset>\n")
+
+
+def extract():
+    D = load()
+    seen, order = set(), []
+    for f in pages():
+        for s in collect(open(f).read()):
+            if s not in seen:
+                seen.add(s)
+                order.append((path_of(f), s))
+    todo = [(p, s) for p, s in order if s not in D]
+    json.dump({s: "" for _, s in todo}, open(os.path.join(os.path.dirname(__file__), "todo.json"), "w"), ensure_ascii=False, indent=1)
+    print(len(order), "strings,", len(todo), "untranslated -> tools/i18n/todo.json")
+
+
+if __name__ == "__main__":
+    {"extract": extract, "build": build}[sys.argv[1] if len(sys.argv) > 1 else "build"]()

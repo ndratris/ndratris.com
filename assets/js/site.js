@@ -232,3 +232,27 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
     setTimeout(() => smoothTo(t), 120);
   });
 }
+
+/* ---------- Light / dark theme toggle (light is the default) ---------- */
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById("themeToggle");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function apply(dark) {
+    if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    if (meta) meta.setAttribute("content", dark ? "#111111" : "#FBF8F3");
+    if (btn) {
+      btn.setAttribute("aria-checked", String(dark));
+      btn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    }
+  }
+  apply(root.getAttribute("data-theme") === "dark");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    const dark = root.getAttribute("data-theme") !== "dark";
+    root.classList.add("theme-anim");
+    apply(dark);
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    setTimeout(function () { root.classList.remove("theme-anim"); }, 400);
+  });
+})();

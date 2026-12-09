@@ -29,7 +29,8 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;letter-spacing:-.016em;-webkit-font-smoothing:antialiased}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.47;letter-spacing:-.022em;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  small,.stat-note,.role .when,.chips span,.card p,footer{letter-spacing:-.016em}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
@@ -44,7 +45,7 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
   .logo{font-weight:600;font-size:24px;letter-spacing:-.03em}
   .logo span{color:var(--accent)}
-  .nav-links{display:flex;align-items:center;gap:28px;font-size:15px;color:var(--ink-2)}
+  .nav-links{display:flex;align-items:center;gap:28px;font-size:14px;letter-spacing:-.01em;color:var(--ink-2)}
   .nav-links a:hover{color:var(--ink)}
   .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:500;border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .2s, background .2s, color .2s}
   .btn:hover{transform:translateY(-1px)}
@@ -67,7 +68,7 @@
   .hero-text{position:relative;padding:120px 56px 150px;display:flex;flex-direction:column;justify-content:center;z-index:2}
   .hello{font-family:var(--script);color:var(--accent);font-size:44px;line-height:1;transform:rotate(-3deg);transform-origin:left;margin-bottom:6px}
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,7vw,96px);line-height:.95;letter-spacing:-.02em}
-  .hero p.lead{margin-top:26px;max-width:420px;color:var(--ink-2);font-size:18px}
+  .hero p.lead{margin-top:26px;max-width:460px;color:var(--ink-2);font-size:21px;line-height:1.38;letter-spacing:-.021em}
   .hero-ctas{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
   .avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin-bottom:22px}
   .avail i{width:8px;height:8px;border-radius:50%;background:#5E9A5B;box-shadow:0 0 0 4px rgba(94,154,91,.18)}
@@ -107,7 +108,7 @@
   .help-item{display:grid;grid-template-columns:84px 1fr auto;gap:16px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
   .help-item .num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--muted);transition:color .25s}
   .help-item:hover .num,.help-item:focus-visible .num{color:var(--accent)}
-  .help-item h3{font-weight:500;font-size:22px;letter-spacing:-.01em;margin-bottom:6px;transition:color .25s}
+  .help-item h3{font-weight:600;font-size:24px;line-height:1.17;letter-spacing:-.02em;margin-bottom:8px;transition:color .25s}
   .help-item:hover h3,.help-item:focus-visible h3{color:var(--accent)}
   .help-item p{color:var(--ink-2);font-size:16px}
   .help-item .arrow{font-size:22px;color:var(--muted);transition:transform .25s,color .25s}
@@ -160,7 +161,7 @@
   .timeline{border-top:1px solid var(--line)}
   .role{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
   .role .when{color:var(--muted);font-size:14px;padding-top:4px}
-  .role h3{font-size:19px;font-weight:500}
+  .role h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
   .role .co{color:var(--accent);font-weight:500}
   .role p{color:var(--ink-2);font-size:15.5px;margin-top:6px}
   .tools{margin-top:48px}

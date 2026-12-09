@@ -53,7 +53,8 @@
   .btn-ghost:hover{border-color:var(--ink)}
   .copy-btn{position:relative}
   .nav-links .copy-btn{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:11px 22px;box-shadow:0 6px 16px -8px rgba(181,86,46,.6)}
-  .nav-links .copy-btn:hover{background:#9A4524;border-color:#9A4524}
+  .nav-links .copy-btn{transition:transform .25s ease, box-shadow .25s ease}
+  .nav-links a.copy-btn:hover, .nav-links .copy-btn:hover{color:#fff;background:var(--accent);border-color:var(--accent);transform:translateY(-2px);box-shadow:0 12px 22px -10px rgba(181,86,46,.75)}
   .nav-links .copy-btn .toast{background:var(--ink)}
   .copy-btn .toast{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-4px);background:var(--accent);color:#fff;font-size:13px;padding:6px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}
   .copy-btn.copied .toast{opacity:1;transform:translate(-50%,0)}

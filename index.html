@@ -88,11 +88,17 @@
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   /* Stats */
-  .stats{padding:72px 0 0}
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-  .stat{padding:28px 24px 0 0}
-  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1}
-  .stat span{color:var(--ink-2);font-size:15px}
+  .stats{padding:96px 0 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .stat{position:relative;padding:40px 28px 44px;border-left:1px solid var(--line);transition:background .3s}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat::before{content:"";position:absolute;top:-1px;left:0;width:0;height:3px;background:var(--accent);transition:width .45s ease}
+  .stat:first-child::before{left:0}
+  .stat:hover::before{width:100%}
+  .stat-num{display:flex;align-items:flex-start;font-family:var(--sans);font-weight:700;font-size:clamp(64px,7vw,108px);line-height:.9;letter-spacing:-.055em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .stat-num i{font-style:normal;font-weight:600;color:var(--accent);font-size:.55em;line-height:1;margin-left:2px;margin-top:.04em}
+  .stat-label{display:block;margin-top:22px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .stat-note{display:block;margin-top:4px;font-size:15px;color:var(--ink-2)}
 
   /* Help */
   .help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}
@@ -195,7 +201,9 @@
     .card{min-height:auto}
     .polaroids{grid-template-columns:repeat(2,1fr)}
     .stats-grid{grid-template-columns:repeat(2,1fr)}
-    .stat{padding-bottom:20px}
+    .stat{padding:32px 20px 36px}
+    .stat:nth-child(odd){border-left:0;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
   }
   @media (max-width:820px){
     .nav-links{position:fixed;inset:68px 0 auto 0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:20px 24px 28px;gap:18px;font-size:18px;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
@@ -283,12 +291,12 @@
 
   <!-- STATS -->
   <section class="stats">
-    <div class="wrap stats-grid reveal">
-      <div class="stat"><b>10+</b><span>years in web development</span></div>
-      <div class="stat"><b>20+</b><span>projects delivered</span></div>
-      <div class="stat"><b>3+</b><span>countries served</span></div>
-      <div class="stat"><b>6</b><span>concurrent projects, teams up to 10</span></div>
-    </div>
+    <div class="wrap"><div class="stats-grid reveal">
+      <div class="stat"><div class="stat-num" aria-label="10+"><span class="count" data-to="10">10</span><i>+</i></div><span class="stat-label">Years</span><span class="stat-note">in web development</span></div>
+      <div class="stat"><div class="stat-num" aria-label="20+"><span class="count" data-to="20">20</span><i>+</i></div><span class="stat-label">Projects</span><span class="stat-note">delivered end to end</span></div>
+      <div class="stat"><div class="stat-num" aria-label="3+"><span class="count" data-to="3">3</span><i>+</i></div><span class="stat-label">Countries</span><span class="stat-note">served, local and international</span></div>
+      <div class="stat"><div class="stat-num" aria-label="6"><span class="count" data-to="6">6</span></div><span class="stat-label">Concurrent projects</span><span class="stat-note">with teams of up to 10</span></div>
+    </div></div>
   </section>
 
   <!-- HELP -->
@@ -481,6 +489,28 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Count-up numbers in the stats strip
+  const counts = document.querySelectorAll(".count");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    counts.forEach(el => { el.textContent = "0"; });
+    const countIO = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        countIO.unobserve(entry.target);
+        entry.target.querySelectorAll(".count").forEach(el => {
+          const to = +el.dataset.to, start = performance.now(), dur = 1400;
+          const tick = now => {
+            const p = Math.min(1, (now - start) / dur);
+            el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: 0.4 });
+    countIO.observe(document.querySelector(".stats-grid"));
+  }
 
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>

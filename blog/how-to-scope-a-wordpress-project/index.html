@@ -8,7 +8,7 @@
 <meta name="author" content="Hendra Trisna Yadi">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ndratris.com/blog/how-to-scope-a-wordpress-project/">
-<meta name="theme-color" content="#FBF8F3">
+<meta name="theme-color" content="#F5F5F3">
 <meta name="color-scheme" content="light">
 <script>(function(d){d.classList.add("rv-on");try{if(localStorage.getItem("theme")==="dark")d.setAttribute("data-theme","dark")}catch(e){}})(document.documentElement)</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -47,7 +47,7 @@
       "datePublished": "2026-12-09",
       "dateModified": "2026-12-09",
       "inLanguage": "en",
-      "wordCount": 333,
+      "wordCount": 335,
       "articleSection": "Project delivery",
       "author": {
         "@type": "Person",
@@ -94,11 +94,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="alternate" hreflang="en" href="https://ndratris.com/blog/how-to-scope-a-wordpress-project/">
+<link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/how-to-scope-a-wordpress-project/">
+<link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/how-to-scope-a-wordpress-project/">
 </head>
 <body class="page-sub">
 <header>
-  <div class="wrap nav">
+  <div class="container nav">
     <a href="/" class="logo" aria-label="ndratris, home">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="/#help">Services</a>
@@ -109,6 +113,7 @@
       <a href="/#contact" class="btn copy-btn">Contact</a>
     </nav>
     <div class="nav-tools">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="/blog/how-to-scope-a-wordpress-project/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/id/blog/how-to-scope-a-wordpress-project/" hreflang="id" lang="id">ID</a></div>
       <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode"><span class="knob" aria-hidden="true"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z"/></svg></span></button>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -117,7 +122,7 @@
 
 <main id="top">
   <article class="post">
-    <div class="wrap post-wrap">
+    <div class="container post-wrap">
       <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a></nav>
       <div class="post-head reveal">
         <span class="tag">Project delivery</span>
@@ -126,16 +131,16 @@
         <div class="byline"><img src="/assets/apple-touch-icon.png" alt="" width="40" height="40"><div><b>Hendra Trisna</b><span><time datetime="2026-12-09">9 December 2026</time> · 2 min read</span></div></div>
       </div>
       <div class="prose reveal">
-<p>Most web projects that launch late were already late on day one. The scope was vague, everyone pictured a different site, and the gaps only showed up during QA. Good scoping is the cheapest way to keep a WordPress project on time and on budget.</p>
+<p>Most web projects that launch late were already late on day one. The scope was vague, everyone pictured a different site, and the gaps only showed up during QA. Sorting that out while scoping costs far less than sorting it out after the build.</p>
 
-<h2>Start with outcomes, not pages</h2>
-<p>Before talking about templates, agree on what the site must achieve: more enquiries, online sales, easier content updates, a faster site. Every later decision gets checked against these outcomes.</p>
+<h2>Agree on the goals first</h2>
+<p>Before talking about templates, agree on what the site must achieve: more enquiries, online sales, easier content updates, a faster site. Later decisions get checked against these goals.</p>
 
 <h2>Write requirements people can test</h2>
-<p>"The site should be fast" can't be tested. "Key pages load in under 2.5 seconds on mobile" can. For each feature, write what it does, who uses it and how you'll know it works. These become your acceptance criteria, and they turn QA from a debate into a checklist.</p>
+<p>"The site should be fast" can't be tested. "The homepage loads in under 2.5 seconds on mobile" can. For each feature, write what it does, who uses it and how you'll know it works. These become your acceptance criteria, so QA means checking each one instead of arguing about whether the site is done.</p>
 
 <h2>List the hidden work</h2>
-<p>The work that sinks timelines is rarely the homepage design. Watch for:</p>
+<p>Projects usually run late because of work nobody listed at the start, such as:</p>
 <ul>
 <li>Content: who writes it, who approves it, and when it's due.</li>
 <li>Multilingual setup and translation workflows.</li>
@@ -146,53 +151,57 @@
 </ul>
 
 <h2>Choose the build approach on purpose</h2>
-<p>Elementor, a block theme, a custom theme or headless WordPress all have trade-offs in speed, flexibility and who can edit later. Pick based on the client's team and the outcomes, not on habit.</p>
+<p>Elementor, a block theme, a custom theme or headless WordPress all have trade-offs in speed, flexibility and who can edit later. Pick the one that suits the client's team and goals, even if it isn't the one you usually use.</p>
 
 <h2>Plan in milestones with sign-offs</h2>
 <ol>
 <li>Requirements and sitemap signed off.</li>
-<li>Design approved for key templates.</li>
+<li>Design approved for the main templates.</li>
 <li>Build complete on staging.</li>
 <li>Content loaded and reviewed.</li>
 <li>QA against acceptance criteria.</li>
 <li>Launch and post-launch support.</li>
 </ol>
-<p>Each milestone has an owner and a date, and the next phase starts only after sign-off. That one rule removes most late-stage surprises.</p>
+<p>Each milestone has an owner and a date, and the next phase starts only after sign-off. This stops changes from piling up at the end.</p>
 
-<h2>Leave room for reality</h2>
-<p>Add a buffer for feedback rounds and content delays. They always happen. A plan that assumes everything goes perfectly isn't a plan.</p>
+<h2>Add a buffer</h2>
+<p>Feedback rounds take longer than planned and content often arrives late, so leave time for both in the schedule.</p>
 
-<p>Clear scope is how I keep developers unblocked and clients confident. If you have a project coming up, let's map it out together.</p>
+<p>If you have a project coming up, we can map out the scope together.</p>
       </div>
       <aside class="post-cta reveal">
         <div><div class="hello">Let’s talk,</div><h2>Have a project like this?</h2><p>Tell me what you’re planning and I’ll help you scope it.</p></div>
-        <a href="/#contact" class="btn btn-accent">Start a conversation</a>
+        <a href="/#contact" class="btn btn-accent" data-contact-open>Start a conversation</a>
       </aside>
     </div>
   </article>
   <section class="blog-list more">
-    <div class="wrap">
-      <div class="eyebrow">Keep reading</div>
-      <div class="post-grid two" data-stagger>
-      <a class="post-card" href="/blog/hubspot-to-wordpress-migration-checklist/">
+    <div class="container">
+      <h2 class="eyebrow">Keep reading</h2>
+      <div class="post-grid row row-cols-1 row-cols-md-2" data-stagger>
+      <div class="col">
+      <a class="post-card h-100" href="/blog/hubspot-to-wordpress-migration-checklist/">
         <div class="post-meta"><span class="tag">CMS migration</span><time datetime="2026-12-09">9 December 2026</time><span>2 min read</span></div>
-        <h2>HubSpot to WordPress migration: a practical checklist</h2>
+        <h3>HubSpot to WordPress migration: a practical checklist</h3>
         <p>A step-by-step checklist for moving a website from HubSpot CMS to WordPress without losing forms, SEO rankings or lead data.</p>
         <span class="post-more">Read article <span aria-hidden="true">→</span></span>
       </a>
-      <a class="post-card" href="/blog/wordpress-maintenance-checklist/">
+      </div>
+      <div class="col">
+      <a class="post-card h-100" href="/blog/wordpress-maintenance-checklist/">
         <div class="post-meta"><span class="tag">Site care</span><time datetime="2026-12-09">9 December 2026</time><span>1 min read</span></div>
-        <h2>WordPress maintenance: what a healthy site needs every month</h2>
+        <h3>WordPress maintenance: what a healthy site needs every month</h3>
         <p>A practical monthly WordPress maintenance checklist covering updates, backups, security, performance and uptime, so your site keeps working after launch.</p>
         <span class="post-more">Read article <span aria-hidden="true">→</span></span>
       </a>
+      </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="container foot">
     <span>© <span id="year">2026</span> Hendra Trisna Yadi · Lombok, Indonesia</span>
     <nav>
       <a href="/#work">Work</a>
@@ -202,6 +211,59 @@
     </nav>
   </div>
 </footer>
+
+<dialog class="contact-modal" id="contactModal" aria-labelledby="contactModalTitle">
+  <div class="contact-modal-card">
+    <button class="contact-modal-close" type="button" data-contact-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="hello">Let’s talk,</div>
+    <h2 id="contactModalTitle">Got a web project?</h2>
+    <p class="contact-modal-intro">Tell me about your project and I’ll help you scope it.</p>
+        <form class="contact-form" id="contactForm" novalidate
+              data-endpoint="https://cms.ndratris.com/wp-json/contact-form-7/v1/contact-forms/FORM_ID/feedback"
+              data-form-id="FORM_ID">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="your-name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name">
+            <small class="err" data-for="your-name"></small>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="your-email" type="email" autocomplete="email" required maxlength="160" placeholder="you@company.com">
+            <small class="err" data-for="your-email"></small>
+          </div>
+          <div class="field">
+            <label for="cf-company">Company <span class="opt">optional</span></label>
+            <input id="cf-company" name="your-company" type="text" autocomplete="organization" maxlength="120" placeholder="Company or website">
+            <small class="err" data-for="your-company"></small>
+          </div>
+          <div class="field">
+            <label for="cf-service">What do you need?</label>
+            <select id="cf-service" name="your-service">
+              <option>Project delivery &amp; PM</option>
+              <option>WordPress or WooCommerce build</option>
+              <option>Website migration</option>
+              <option>Maintenance &amp; performance</option>
+              <option>A full-time or contract role</option>
+              <option>Something else</option>
+            </select>
+            <small class="err" data-for="your-service"></small>
+          </div>
+          <div class="field full">
+            <label for="cf-message">Project details</label>
+            <textarea id="cf-message" name="your-message" rows="5" required maxlength="4000" placeholder="Goals, timeline, budget range, links…"></textarea>
+            <small class="err" data-for="your-message"></small>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Leave this empty</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-foot full">
+            <button class="btn btn-accent btn-send" type="submit"><span class="label">Send message</span><svg class="send-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span class="spinner" aria-hidden="true"></span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+  </div>
+</dialog>
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

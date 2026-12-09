@@ -1,0 +1,31 @@
+---
+// /blog/: WordPress posts, newest first
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import { posts } from "../../lib/data";
+import { SITE, AUTHOR, crumbs, plain } from "../../lib/util";
+const url = `${SITE}/blog/`;
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "Blog", "@id": `${url}#blog`, url, name: "ndratris blog",
+    description: "Notes on web delivery, WordPress and website care by Hendra Trisna, Technical Project Manager.",
+    inLanguage: "en", author: AUTHOR, publisher: AUTHOR,
+    blogPost: posts.map(p => ({ "@type": "BlogPosting", headline: plain(p.title), url: `${SITE}/blog/${p.slug}/`, datePublished: p.date.slice(0, 10) })) },
+  crumbs([["Home", `${SITE}/`], ["Blog", url]])] };
+---
+<Base title="Blog: web delivery and WordPress notes | Hendra Trisna" description="Practical notes on web project delivery, WordPress builds, migrations and website maintenance by Hendra Trisna, Technical Project Manager in Lombok, Indonesia." url={url} ogType="website" ld={ld} rss imageSize>
+
+<main id="top">
+  <section class="blog-hero">
+    <div class="container reveal">
+      <div class="eyebrow">Blog</div>
+      <h1 class="title">Notes on web <em>delivery</em></h1>
+      <p class="lead">What I’ve learned about scoping, building, migrating and maintaining WordPress sites over ten years.</p>
+    </div>
+  </section>
+  <section class="blog-list">
+    <div class="container"><div class="post-grid row row-cols-1 row-cols-md-2 row-cols-lg-3" data-stagger>
+{posts.map(p => <PostCard p={p} />)}
+    </div></div>
+  </section>
+</main>
+</Base>

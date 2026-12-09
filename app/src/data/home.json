@@ -1,0 +1,141 @@
+{
+ "hello": "Halo, friends,",
+ "heading": "I’m Hendra",
+ "headingHidden": " Trisna, a Technical Project Manager in Lombok, Indonesia",
+ "lead": "Technical Project Manager based in Lombok. I plan and run website projects so they launch on time and within scope.",
+ "photoAlt": "Hendra Trisna running along a tree-lined street",
+ "logos": [
+  {
+   "name": "Quantifeed",
+   "src": "/assets/clients/quantifeed.png",
+   "width": 139,
+   "height": 24,
+   "class": null
+  },
+  {
+   "name": "Articus",
+   "src": "/assets/clients/articus.png",
+   "width": 108,
+   "height": 28,
+   "class": null
+  },
+  {
+   "name": "Good City Foundation",
+   "src": "/assets/clients/good-city-foundation.png",
+   "width": 125,
+   "height": 42,
+   "class": "logo-white"
+  },
+  {
+   "name": "bbase Design Group",
+   "src": "/assets/clients/bbase.png",
+   "width": 42,
+   "height": 42,
+   "class": null
+  },
+  {
+   "name": "Kanda Hemp Seeds",
+   "src": "/assets/clients/kanda-hemp-seeds.png",
+   "width": 131,
+   "height": 34,
+   "class": null
+  },
+  {
+   "name": "Z Apartment",
+   "src": "/assets/clients/z-apartment.png",
+   "width": 101,
+   "height": 44,
+   "class": null
+  },
+  {
+   "name": "Oh My Landa",
+   "src": "/assets/clients/oh-my-landa.png",
+   "width": 117,
+   "height": 46,
+   "class": null
+  },
+  {
+   "name": "Taksu Digital",
+   "src": "/assets/clients/taksu-digital.png",
+   "width": 81,
+   "height": 38,
+   "class": null
+  }
+ ],
+ "stats": [
+  {
+   "value": 10,
+   "suffix": "+",
+   "label": "Years",
+   "note": "in web development"
+  },
+  {
+   "value": 20,
+   "suffix": "+",
+   "label": "Projects",
+   "note": "delivered end to end"
+  },
+  {
+   "value": 3,
+   "suffix": "+",
+   "label": "Countries",
+   "note": "served, local and international"
+  },
+  {
+   "value": 6,
+   "suffix": "",
+   "label": "Concurrent projects",
+   "note": "with teams of up to 10"
+  }
+ ],
+ "services": [
+  {
+   "title": "Lead your web delivery",
+   "text": "End-to-end project management from requirements and scope to QA, launch and post-launch support. Remote or hybrid across APAC."
+  },
+  {
+   "title": "Plan &amp; build WordPress sites",
+   "text": "Multilingual sites, WooCommerce, Elementor and custom builds, plus migrations from platforms like HubSpot."
+  },
+  {
+   "title": "Keep your site healthy",
+   "text": "Maintenance, security, performance tuning and troubleshooting, so your site keeps working after launch."
+  }
+ ],
+ "roles": [
+  {
+   "when": "2021 — Present",
+   "title": "Web Technical Project Manager",
+   "company": "Taksu Digital",
+   "text": "End-to-end delivery for local and international clients: technical planning, multilingual and e-commerce builds, integrations, migrations, QA and launch."
+  },
+  {
+   "when": "2019 — 2021",
+   "title": "Web Project Manager",
+   "company": "Taksu Digital",
+   "text": "Scopes, documentation, schedules and acceptance criteria; coordinated designers and developers through release and handover."
+  },
+  {
+   "when": "2016 — 2019",
+   "title": "Full Stack Engineer",
+   "company": "Doomplo Creative",
+   "text": "Custom websites and web systems across front-end, back-end, databases and performance."
+  },
+  {
+   "when": "2016 — 2018",
+   "title": "Full Stack Developer",
+   "company": "The Gili Guide",
+   "text": "Tourism and local-business web platforms, database features and responsive interfaces."
+  },
+  {
+   "when": "2015 — 2016",
+   "title": "Web Developer &amp; Graphic Designer",
+   "company": "Gililife",
+   "text": "Responsive layouts, campaign assets, branding and website maintenance."
+  }
+ ],
+ "seo": {
+  "title": "Hendra Trisna, Technical Project Manager in Lombok, Indonesia | ndratris",
+  "description": "Hendra Trisna Yadi is a Technical Project Manager from Lombok, Indonesia with 10+ years in web development. He leads WordPress, WooCommerce and migration projects for clients across APAC, remote or hybrid."
+ }
+}

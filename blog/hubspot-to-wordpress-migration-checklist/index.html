@@ -8,7 +8,7 @@
 <meta name="author" content="Hendra Trisna Yadi">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/">
-<meta name="theme-color" content="#FBF8F3">
+<meta name="theme-color" content="#F5F5F3">
 <meta name="color-scheme" content="light">
 <script>(function(d){d.classList.add("rv-on");try{if(localStorage.getItem("theme")==="dark")d.setAttribute("data-theme","dark")}catch(e){}})(document.documentElement)</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -47,7 +47,7 @@
       "datePublished": "2026-12-09",
       "dateModified": "2026-12-09",
       "inLanguage": "en",
-      "wordCount": 405,
+      "wordCount": 425,
       "articleSection": "CMS migration",
       "author": {
         "@type": "Person",
@@ -94,11 +94,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="alternate" hreflang="en" href="https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/">
+<link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/hubspot-to-wordpress-migration-checklist/">
+<link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/">
 </head>
 <body class="page-sub">
 <header>
-  <div class="wrap nav">
+  <div class="container nav">
     <a href="/" class="logo" aria-label="ndratris, home">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="/#help">Services</a>
@@ -109,6 +113,7 @@
       <a href="/#contact" class="btn copy-btn">Contact</a>
     </nav>
     <div class="nav-tools">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="/blog/hubspot-to-wordpress-migration-checklist/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/id/blog/hubspot-to-wordpress-migration-checklist/" hreflang="id" lang="id">ID</a></div>
       <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode"><span class="knob" aria-hidden="true"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z"/></svg></span></button>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -117,7 +122,7 @@
 
 <main id="top">
   <article class="post">
-    <div class="wrap post-wrap">
+    <div class="container post-wrap">
       <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a></nav>
       <div class="post-head reveal">
         <span class="tag">CMS migration</span>
@@ -126,33 +131,33 @@
         <div class="byline"><img src="/assets/apple-touch-icon.png" alt="" width="40" height="40"><div><b>Hendra Trisna</b><span><time datetime="2026-12-09">9 December 2026</time> · 2 min read</span></div></div>
       </div>
       <div class="prose reveal">
-<p>Moving a site from HubSpot CMS to WordPress is rarely just a content copy. Forms feed your CRM, landing pages carry years of SEO value, and marketing teams rely on workflows that quietly break if nobody maps them. This is the checklist I use to keep a migration calm and predictable.</p>
+<p>Moving a site from HubSpot CMS to WordPress takes more than copying the content across. HubSpot forms send leads straight into the CRM, older landing pages often bring in much of the search traffic, and marketing workflows can stop working without anyone noticing until the leads dry up. This is the checklist I use on migrations.</p>
 
 <h2>1. Inventory everything before you touch a template</h2>
 <ul>
 <li><strong>Pages and posts:</strong> export a full URL list, including landing pages, thank-you pages and blog posts.</li>
 <li><strong>Forms:</strong> list every form, its fields, where submissions go and which workflows they trigger.</li>
 <li><strong>Assets:</strong> images, PDFs and videos hosted in HubSpot's file manager.</li>
-<li><strong>Tracking and integrations:</strong> note what exists so the client's team can decide what to reconnect. Don't assume.</li>
+<li><strong>Tracking and integrations:</strong> note what exists so the client's team can decide what to reconnect.</li>
 </ul>
 
 <h2>2. Decide what happens to HubSpot</h2>
 <p>Most teams keep HubSpot as their CRM and only move the website. That's the safest path: WordPress handles content, and HubSpot forms or the HubSpot plugin keep feeding contacts into the same pipeline. Agree on this early, because it shapes every form decision that follows.</p>
 
 <h2>3. Map every old URL to a new one</h2>
-<p>Build a redirect map in a spreadsheet: old URL, new URL, status code. Keep slugs identical where you can, and use 301 redirects where you can't. This single document protects more search traffic than anything else in the project.</p>
+<p>Build a redirect map in a spreadsheet: old URL, new URL, status code. Keep slugs identical where you can, and use 301 redirects where you can't. If a URL is missing from the map, old links and search results send people to a 404 page, so this is the document I check most carefully.</p>
 
 <h2>4. Rebuild templates, then content</h2>
 <ul>
 <li>Recreate the design system in WordPress first: blocks, Elementor templates or a custom theme.</li>
 <li>Import blog posts with authors, dates, categories and featured images intact.</li>
-<li>Rebuild key landing pages by hand. They usually deserve a refresh anyway.</li>
+<li>Rebuild the main landing pages by hand, which is also a good moment to update their content.</li>
 </ul>
 
-<h2>5. Test forms like a user, not a developer</h2>
+<h2>5. Test every form the way a visitor would</h2>
 <p>Submit every form with real-looking data and check three things: the visitor sees the right confirmation, the team receives the notification, and the contact lands in the CRM with the right properties. Then test on a phone.</p>
 
-<h2>6. Launch with a checklist, not a feeling</h2>
+<h2>6. Go through a launch checklist</h2>
 <ul>
 <li>Redirects live and spot-checked.</li>
 <li>Titles, meta descriptions and canonical tags carried over.</li>
@@ -162,39 +167,43 @@
 </ul>
 
 <h2>7. Watch the first two weeks closely</h2>
-<p>Check for 404 errors, form drop-offs and ranking changes on your top pages. Small fixes in week one prevent big questions in month three.</p>
+<p>Check for 404 errors, form drop-offs and ranking changes on your top pages. Problems are easier to trace in the first week, while everyone still remembers what changed.</p>
 
-<p>A migration goes well when scope, data and SEO are planned before design starts. If you're weighing a move off HubSpot, I'm happy to help you scope it.</p>
+<p>Plan the scope, data and SEO before design starts. If you're thinking about moving off HubSpot, I'm happy to help you scope it.</p>
       </div>
       <aside class="post-cta reveal">
         <div><div class="hello">Let’s talk,</div><h2>Have a project like this?</h2><p>Tell me what you’re planning and I’ll help you scope it.</p></div>
-        <a href="/#contact" class="btn btn-accent">Start a conversation</a>
+        <a href="/#contact" class="btn btn-accent" data-contact-open>Start a conversation</a>
       </aside>
     </div>
   </article>
   <section class="blog-list more">
-    <div class="wrap">
-      <div class="eyebrow">Keep reading</div>
-      <div class="post-grid two" data-stagger>
-      <a class="post-card" href="/blog/how-to-scope-a-wordpress-project/">
+    <div class="container">
+      <h2 class="eyebrow">Keep reading</h2>
+      <div class="post-grid row row-cols-1 row-cols-md-2" data-stagger>
+      <div class="col">
+      <a class="post-card h-100" href="/blog/how-to-scope-a-wordpress-project/">
         <div class="post-meta"><span class="tag">Project delivery</span><time datetime="2026-12-09">9 December 2026</time><span>2 min read</span></div>
-        <h2>How to scope a WordPress project so it ships on time</h2>
+        <h3>How to scope a WordPress project so it ships on time</h3>
         <p>Most late web projects were late on day one. Here is how to scope a WordPress build with clear requirements, acceptance criteria and realistic timelines.</p>
         <span class="post-more">Read article <span aria-hidden="true">→</span></span>
       </a>
-      <a class="post-card" href="/blog/wordpress-maintenance-checklist/">
+      </div>
+      <div class="col">
+      <a class="post-card h-100" href="/blog/wordpress-maintenance-checklist/">
         <div class="post-meta"><span class="tag">Site care</span><time datetime="2026-12-09">9 December 2026</time><span>1 min read</span></div>
-        <h2>WordPress maintenance: what a healthy site needs every month</h2>
+        <h3>WordPress maintenance: what a healthy site needs every month</h3>
         <p>A practical monthly WordPress maintenance checklist covering updates, backups, security, performance and uptime, so your site keeps working after launch.</p>
         <span class="post-more">Read article <span aria-hidden="true">→</span></span>
       </a>
+      </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="container foot">
     <span>© <span id="year">2026</span> Hendra Trisna Yadi · Lombok, Indonesia</span>
     <nav>
       <a href="/#work">Work</a>
@@ -204,6 +213,59 @@
     </nav>
   </div>
 </footer>
+
+<dialog class="contact-modal" id="contactModal" aria-labelledby="contactModalTitle">
+  <div class="contact-modal-card">
+    <button class="contact-modal-close" type="button" data-contact-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="hello">Let’s talk,</div>
+    <h2 id="contactModalTitle">Got a web project?</h2>
+    <p class="contact-modal-intro">Tell me about your project and I’ll help you scope it.</p>
+        <form class="contact-form" id="contactForm" novalidate
+              data-endpoint="https://cms.ndratris.com/wp-json/contact-form-7/v1/contact-forms/FORM_ID/feedback"
+              data-form-id="FORM_ID">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="your-name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name">
+            <small class="err" data-for="your-name"></small>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="your-email" type="email" autocomplete="email" required maxlength="160" placeholder="you@company.com">
+            <small class="err" data-for="your-email"></small>
+          </div>
+          <div class="field">
+            <label for="cf-company">Company <span class="opt">optional</span></label>
+            <input id="cf-company" name="your-company" type="text" autocomplete="organization" maxlength="120" placeholder="Company or website">
+            <small class="err" data-for="your-company"></small>
+          </div>
+          <div class="field">
+            <label for="cf-service">What do you need?</label>
+            <select id="cf-service" name="your-service">
+              <option>Project delivery &amp; PM</option>
+              <option>WordPress or WooCommerce build</option>
+              <option>Website migration</option>
+              <option>Maintenance &amp; performance</option>
+              <option>A full-time or contract role</option>
+              <option>Something else</option>
+            </select>
+            <small class="err" data-for="your-service"></small>
+          </div>
+          <div class="field full">
+            <label for="cf-message">Project details</label>
+            <textarea id="cf-message" name="your-message" rows="5" required maxlength="4000" placeholder="Goals, timeline, budget range, links…"></textarea>
+            <small class="err" data-for="your-message"></small>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Leave this empty</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-foot full">
+            <button class="btn btn-accent btn-send" type="submit"><span class="label">Send message</span><svg class="send-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span class="spinner" aria-hidden="true"></span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+  </div>
+</dialog>
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

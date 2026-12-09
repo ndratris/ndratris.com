@@ -1,0 +1,117 @@
+---
+// Home page. Hero, client logos, stats, services and experience come from WordPress "Home" settings;
+// project cards come from the "project" post type. The about and contact sections are static partials.
+import Footer from "../components/Footer.astro";
+import ContactForm from "../components/ContactForm.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { home, projects } from "../lib/data";
+import { ASSETS, partial } from "../lib/util";
+const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const head = partial("home-head").replace("%%ASSETS%%", ASSETS)
+  .replace("%%TITLE%%", attr(home.seo.title)).replace("%%DESCRIPTION%%", attr(home.seo.description));
+const [contactBefore, contactAfter] = partial("contact").split("%%FORM%%");
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+<html lang="en">
+<head>
+<Fragment set:html={head} />
+</head>
+<body>
+
+<Fragment set:html={partial("header")} />
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card row g-0">
+        <div class="hero-text col-md-6" data-stagger>
+          <div class="hello" set:html={home.hello} />
+          <h1><Fragment set:html={home.heading} /><span class="visually-hidden" set:html={home.headingHidden} /></h1>
+          <p class="lead" set:html={home.lead} />
+          <div class="hero-ctas">
+            <a href="#work" class="btn btn-light">See my work</a>
+            <a href="https://www.linkedin.com/in/ndratris" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="hero-photo col-md-6 order-first order-md-0" id="heroPhoto" role="img" aria-label={home.photoAlt}>
+          <div class="photo-fallback"><b>HT</b>Add assets/hendra.jpg</div>
+        </div>
+        <div class="marquee" aria-label="Clients and projects">
+          <div class="marquee-track">
+            <ul class="logos">
+{home.logos.map(l => <li><img class={l.class || undefined} src={l.src} alt={l.name} width={l.width} height={l.height} decoding="async" style={`height:${l.height}px`}></li>)}
+            </ul>
+            <ul class="logos" aria-hidden="true">
+{home.logos.map(l => <li><img class={l.class || undefined} src={l.src} alt="" width={l.width} height={l.height} decoding="async" style={`height:${l.height}px`}></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container"><div class="stats-grid row g-0 row-cols-2 row-cols-lg-4" data-stagger>
+{home.stats.map(s => <div class="stat"><div class="stat-num" aria-label={`${s.value}${s.suffix}`}><span class="count" data-to={s.value}>{s.value}</span>{s.suffix && <i>{s.suffix}</i>}</div><span class="stat-label">{s.label}</span><span class="stat-note">{s.note}</span></div>)}
+    </div></div>
+  </section>
+
+  <!-- HELP -->
+  <section id="help">
+    <div class="container"><div class="row split help-grid">
+      <div class="col-lg-5 reveal">
+        <div class="eyebrow">Start here</div>
+        <h2 class="title">How I<br>can <em>help</em></h2>
+      </div>
+      <div class="col-lg-7"><div class="help-list" data-stagger>
+{home.services.map((s, i) => (
+        <a href="#contact" class="help-item">
+          <span class="num">{pad(i + 1)}</span>
+          <div><h3 set:html={s.title} /><p set:html={s.text} /></div>
+          <span class="arrow">→</span>
+        </a>))}
+      </div></div>
+    </div></div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="work">
+    <div class="container">
+      <Fragment set:html={partial("work-head")} /><div class="work-grid row">
+{projects.map(p => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <Fragment set:html={partial("about")} />
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="exp">
+    <div class="container"><div class="row split exp-grid">
+      <div class="col-lg-5 reveal">
+        <div class="eyebrow">Experience</div>
+        <h2 class="title">Ten years<br>on the <em>web</em></h2>
+        <div class="meta-list">
+          <div><b>Based in</b>Lombok, Indonesia</div>
+          <div><b>Open to</b>Remote or hybrid in Indonesia, Singapore, Malaysia &amp; APAC, plus relocation for the right role</div>
+          <div><b>Languages</b>Bahasa Indonesia (native), English (professional), Bahasa Melayu (conversational)</div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="timeline" data-stagger>
+{home.roles.map(r => <div class="role"><div class="when" set:html={r.when} /><div><h3><Fragment set:html={r.title} /> · <span class="co" set:html={r.company} /></h3><p set:html={r.text} /></div></div>)}
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- CTA -->
+  <Fragment set:html={contactBefore} /><ContactForm /><Fragment set:html={contactAfter} />
+</main>
+
+<Footer modal={false} />
+</body>
+</html>

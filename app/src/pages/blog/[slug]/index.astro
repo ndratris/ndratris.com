@@ -1,0 +1,51 @@
+---
+// /blog/{slug}/: one page per WordPress post
+import Base from "../../../layouts/Base.astro";
+import PostCard from "../../../components/PostCard.astro";
+import { posts } from "../../../lib/data";
+import { SITE, AUTHOR, crumbs, words, readMins, humanDate, plain } from "../../../lib/util";
+export function getStaticPaths() { return posts.map((p, i) => ({ params: { slug: p.slug }, props: { i } })); }
+const p = posts[(Astro.props as { i: number }).i];
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const url = `${SITE}/blog/${p.slug}/`;
+const date = p.date.slice(0, 10);
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "BlogPosting", "@id": `${url}#article`, mainEntityOfPage: url, url,
+    headline: plain(p.title), description: plain(p.excerpt), image: `${SITE}/assets/og-image.jpg`,
+    datePublished: date, dateModified: date, inLanguage: "en", wordCount: words(p.content),
+    articleSection: plain(p.tag), author: AUTHOR, publisher: AUTHOR, isPartOf: { "@id": `${SITE}/blog/#blog` } },
+  crumbs([["Home", `${SITE}/`], ["Blog", `${SITE}/blog/`], [plain(p.title), url]])] };
+const extra = `<meta property="article:published_time" content="${date}">\n<meta property="article:author" content="${SITE}/">\n<meta property="article:section" content="${esc(plain(p.tag))}">\n`;
+const others = posts.filter(o => o !== p);
+---
+<Base title={`${plain(p.title)} | Hendra Trisna`} description={plain(p.excerpt)} url={url} ogType="article" ld={ld} rss imageSize extraHead={extra}>
+
+<main id="top">
+  <article class="post">
+    <div class="container post-wrap">
+      <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a></nav>
+      <div class="post-head reveal">
+        <span class="tag" set:html={p.tag} />
+        <h1 set:html={p.title} />
+        <p class="post-lede" set:html={p.excerpt} />
+        <div class="byline"><img src="/assets/apple-touch-icon.png" alt="" width="40" height="40"><div><b>Hendra Trisna</b><span><time datetime={date}>{humanDate(date)}</time> · {readMins(p.content)} min read</span></div></div>
+      </div>
+      <div class="prose reveal">
+<Fragment set:html={p.content} />
+      </div>
+      <aside class="post-cta reveal">
+        <div><div class="hello">Let’s talk,</div><h2>Have a project like this?</h2><p>Tell me what you’re planning and I’ll help you scope it.</p></div>
+        <a href="/#contact" class="btn btn-accent" data-contact-open>Start a conversation</a>
+      </aside>
+    </div>
+  </article>
+  <section class="blog-list more">
+    <div class="container">
+      <h2 class="eyebrow">Keep reading</h2>
+      <div class="post-grid row row-cols-1 row-cols-md-2" data-stagger>
+{others.slice(0, 4).map(o => <PostCard p={o} hl="h3" />)}
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

@@ -1,0 +1,9 @@
+---
+import { partial } from "../lib/util";
+import ContactForm from "./ContactForm.astro";
+const [before, after] = partial("modal").split("%%FORM%%");
+const { modal = true } = Astro.props;
+---
+<Fragment set:html={partial("footer")} />
+{modal && <Fragment><Fragment set:html={"\n" + before} /><ContactForm /><Fragment set:html={after} /></Fragment>}
+<script is:inline src="/assets/js/site.js" defer></script>

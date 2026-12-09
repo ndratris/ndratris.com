@@ -1,0 +1,15 @@
+---
+import type { Post } from "../lib/data";
+import { humanDate, readMins } from "../lib/util";
+interface Props { p: Post; hl?: "h2" | "h3" }
+const { p, hl = "h2" } = Astro.props;
+const H = hl;
+---
+      <div class="col">
+      <a class="post-card h-100" href={`/blog/${p.slug}/`}>
+        <div class="post-meta"><span class="tag" set:html={p.tag} /><time datetime={p.date.slice(0, 10)}>{humanDate(p.date)}</time><span>{readMins(p.content)} min read</span></div>
+        <H set:html={p.title} />
+        <p set:html={p.excerpt} />
+        <span class="post-more">Read article <span aria-hidden="true">→</span></span>
+      </a>
+      </div>

@@ -1,64 +1,204 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ndratris.com/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://ndratris.com/assets/hendra.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/"/>
   </url>
   <url>
     <loc>https://ndratris.com/blog/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/blog/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/"/>
   </url>
   <url>
     <loc>https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/hubspot-to-wordpress-migration-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/blog/hubspot-to-wordpress-migration-checklist/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/hubspot-to-wordpress-migration-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/"/>
   </url>
   <url>
     <loc>https://ndratris.com/blog/how-to-scope-a-wordpress-project/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/blog/how-to-scope-a-wordpress-project/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/how-to-scope-a-wordpress-project/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/how-to-scope-a-wordpress-project/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/blog/how-to-scope-a-wordpress-project/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/blog/how-to-scope-a-wordpress-project/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/how-to-scope-a-wordpress-project/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/how-to-scope-a-wordpress-project/"/>
   </url>
   <url>
     <loc>https://ndratris.com/blog/wordpress-maintenance-checklist/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/blog/wordpress-maintenance-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/wordpress-maintenance-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/wordpress-maintenance-checklist/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/blog/wordpress-maintenance-checklist/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/blog/wordpress-maintenance-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/blog/wordpress-maintenance-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/blog/wordpress-maintenance-checklist/"/>
   </url>
   <url>
     <loc>https://ndratris.com/work/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/work/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/"/>
   </url>
   <url>
     <loc>https://ndratris.com/work/quantifeed/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://ndratris.com/assets/work/quantifeed.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/quantifeed/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/quantifeed/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/quantifeed/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/work/quantifeed/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/quantifeed/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/quantifeed/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/quantifeed/"/>
   </url>
   <url>
     <loc>https://ndratris.com/work/bbase/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://ndratris.com/assets/work/bbase.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/bbase/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/bbase/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/bbase/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/work/bbase/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/bbase/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/bbase/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/bbase/"/>
   </url>
   <url>
     <loc>https://ndratris.com/work/the-bow-index/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://ndratris.com/assets/work/bowindex.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/the-bow-index/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/the-bow-index/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/the-bow-index/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/work/the-bow-index/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/the-bow-index/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/the-bow-index/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/the-bow-index/"/>
   </url>
   <url>
     <loc>https://ndratris.com/work/articus-finance/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://ndratris.com/assets/work/articus.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/articus-finance/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/articus-finance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/articus-finance/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/work/articus-finance/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/articus-finance/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/articus-finance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/articus-finance/"/>
   </url>
   <url>
     <loc>https://ndratris.com/work/kandahemp/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://ndratris.com/assets/work/kandahemp.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/kandahemp/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/kandahemp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/kandahemp/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/work/kandahemp/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/kandahemp/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/kandahemp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/kandahemp/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/work/good-city-foundation/</loc>
+    <image:image><image:loc>https://ndratris.com/assets/work/good-city-foundation.jpg</image:loc><image:title>Good City Foundation team</image:title></image:image>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/good-city-foundation/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/good-city-foundation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/good-city-foundation/"/>
+  </url>
+  <url>
+    <loc>https://ndratris.com/id/work/good-city-foundation/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ndratris.com/work/good-city-foundation/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ndratris.com/id/work/good-city-foundation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ndratris.com/work/good-city-foundation/"/>
   </url>
 </urlset>

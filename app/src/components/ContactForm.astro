@@ -1,0 +1,7 @@
+---
+// The contact form. The Contact Form 7 ID comes from WordPress (Home settings) or the PUBLIC_CF7_FORM_ID env var.
+import { partial } from "../lib/util";
+import { home } from "../lib/data";
+const id = String(home.formId || import.meta.env.PUBLIC_CF7_FORM_ID || "FORM_ID").replace(/\D/g, "") || "FORM_ID";
+---
+<Fragment set:html={partial("form").replaceAll("FORM_ID", id)} />

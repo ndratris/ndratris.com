@@ -182,3 +182,53 @@ if (form) {
     }
   });
 }
+
+// Smooth, eased scrolling for menu and in-page links (/#section or #section)
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const headerOffset = () => (document.querySelector("header")?.offsetHeight || 0) + 24;
+const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // easeInOutCubic
+let scrollAnim = 0;
+const smoothTo = target => {
+  const startY = window.scrollY;
+  const endY = Math.max(0, Math.min(
+    target.getBoundingClientRect().top + startY - headerOffset(),
+    document.documentElement.scrollHeight - innerHeight));
+  if (reduceMotion.matches) { window.scrollTo(0, endY); return; }
+  const dist = endY - startY, dur = Math.min(1100, Math.max(550, Math.abs(dist) * 0.45));
+  const t0 = performance.now();
+  cancelAnimationFrame(scrollAnim);
+  document.documentElement.style.scrollBehavior = "auto"; // let the script drive the motion
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    window.scrollTo(0, startY + dist * ease(p));
+    if (p < 1) scrollAnim = requestAnimationFrame(step);
+    else document.documentElement.style.scrollBehavior = "";
+  };
+  scrollAnim = requestAnimationFrame(step);
+};
+// Stop the animation if the visitor scrolls themselves
+["wheel", "touchstart", "keydown"].forEach(ev => window.addEventListener(ev, () => {
+  if (scrollAnim) { cancelAnimationFrame(scrollAnim); scrollAnim = 0; document.documentElement.style.scrollBehavior = ""; }
+}, { passive: true }));
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
+  const url = new URL(a.href, location.href);
+  if (url.pathname !== location.pathname || url.origin !== location.origin) return; // other page: normal navigation
+  if (!url.hash && url.search !== location.search) return;
+  const toTop = !url.hash || url.hash === "#top";
+  const target = toTop ? document.body : document.getElementById(decodeURIComponent(url.hash.slice(1)));
+  if (!target) return;
+  e.preventDefault();
+  smoothTo(target);
+  history.pushState(null, "", toTop ? url.pathname : url.hash);
+});
+// Coming from another page (e.g. blog → /#contact): glide into place after load
+if (location.hash && document.getElementById(location.hash.slice(1))) {
+  window.addEventListener("load", () => {
+    const t = document.getElementById(location.hash.slice(1));
+    window.scrollTo(0, 0);
+    setTimeout(() => smoothTo(t), 120);
+  });
+}

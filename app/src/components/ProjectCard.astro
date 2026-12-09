@@ -1,0 +1,16 @@
+---
+import type { Project } from "../lib/data";
+interface Props { p: Project; hl?: "h2" | "h3" }
+const { p, hl = "h3" } = Astro.props;
+const col = { lg: "col-12 col-lg-6", sm: "col-12 col-lg-4", xl: "col-12" }[p.size];
+const tone = p.style === "dark" ? "dark" : p.style === "accent" ? "accent" : "";
+const H = hl;
+---
+        <div class={col}>
+        <article class={`card ${p.size} ${tone} h-100 reveal`} data-img={p.image ? "" : undefined} data-bg={p.image || undefined}>
+          <span class="tag">{p.tag}</span>
+          <H><a class="card-link" href={`/work/${p.slug}/`}>{p.name}</a></H>
+          <p>{p.card}</p>
+          <span class="card-more">View case study <span aria-hidden="true">→</span></span>
+        </article>
+        </div>

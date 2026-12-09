@@ -1,0 +1,516 @@
+[
+ {
+  "slug": "quantifeed",
+  "name": "Quantifeed",
+  "tag": "Fintech · Hong Kong",
+  "style": "dark",
+  "size": "lg",
+  "summary": "A redesigned B2B website for a wealth-management fintech, with a page for each core solution and lead forms throughout, plus ongoing maintenance.",
+  "card": "New B2B website for a wealth-management fintech, launched in 3 months, plus ongoing maintenance and three new language sections.",
+  "facts": [
+   {
+    "label": "Client",
+    "value": "Quantifeed"
+   },
+   {
+    "label": "Industry",
+    "value": "B2B fintech, wealth management"
+   },
+   {
+    "label": "Markets",
+    "value": "Hong Kong, Singapore, UK, Australia"
+   },
+   {
+    "label": "Services",
+    "value": "Website design & development, web management & maintenance"
+   },
+   {
+    "label": "My role",
+    "value": "Web development, project management & basic SEO"
+   },
+   {
+    "label": "Delivered with",
+    "value": "Taksu Digital"
+   }
+  ],
+  "site": "https://www.quantifeed.com/",
+  "source": "https://www.taksudigital.com/about-us/case-studies/quantifeed-fintech-b2b-website-development-and-design",
+  "context": "Quantifeed is a B2B fintech company focused on wealth management. Its old website no longer reflected the business, so the brief was a new design, a clearer structure with a page for each core solution, and more enquiries from visitors.",
+  "phases": [
+   {
+    "title": "Website build",
+    "items": [
+     "A new design and site structure, with a page for each core solution.",
+     "An Insights (blog) section the team can update without a developer.",
+     "Mobile-optimised layouts throughout.",
+     "Built with Elementor and moved onto Elementor Cloud hosting.",
+     "A careers page with job listings the team manages themselves.",
+     "Lead forms on every solution page and the contact page, with lead-source tracking.",
+     "Training videos and guides so the team can edit content and features."
+    ]
+   },
+   {
+    "title": "Ongoing care",
+    "items": [
+     "New language sections added as subfolders of the existing site.",
+     "Uptime monitoring with email alerts if the site goes down.",
+     "Monthly plugin updates and audits.",
+     "A staging site for structured testing before every deployment.",
+     "Management of the Elementor Cloud hosting."
+    ]
+   }
+  ],
+  "results": [
+   {
+    "value": "3 months",
+    "label": "from kickoff to the new site going live"
+   },
+   {
+    "value": "3",
+    "label": "core languages added to the site"
+   },
+   {
+    "value": "0",
+    "label": "website downtime during maintenance"
+   },
+   {
+    "value": "24h",
+    "label": "to resolve minor bugs"
+   }
+  ],
+  "extra_results": [
+   "Faster page loads than the previous site.",
+   "A simpler structure that makes each solution easier to find."
+  ],
+  "focus": [
+   "Website redesign",
+   "Elementor",
+   "Lead capture",
+   "Multilingual",
+   "Staging & deployment",
+   "Maintenance"
+  ],
+  "order": 1,
+  "logo": {
+   "src": "/assets/clients/quantifeed.png",
+   "alt": "Quantifeed logo",
+   "width": 196,
+   "height": 34,
+   "class": null
+  },
+  "image": "/assets/work/quantifeed.jpg",
+  "llms": "Quantifeed (B2B fintech, wealth management, Hong Kong): new website built with Elementor and launched in 3 months, lead forms with source tracking, three language sections, ongoing maintenance with no downtime",
+  "title": null,
+  "read": null
+ },
+ {
+  "slug": "articus-finance",
+  "name": "Articus Finance",
+  "title": "Articus Finance: HubSpot to WordPress migration",
+  "tag": "Finance · London",
+  "style": "accent",
+  "size": "lg",
+  "summary": "Moving a London mortgage broker from HubSpot CMS to WordPress and onto a new .com domain without losing traffic, then adding country-specific sections for international clients.",
+  "card": "HubSpot to WordPress migration and a new .com domain for a London mortgage broker, with traffic held steady.",
+  "facts": [
+   {
+    "label": "Client",
+    "value": "Articus Finance"
+   },
+   {
+    "label": "Industry",
+    "value": "Property finance & mortgage broking"
+   },
+   {
+    "label": "Based in",
+    "value": "London, UK"
+   },
+   {
+    "label": "Markets",
+    "value": "UK, Europe, MENA & USA"
+   },
+   {
+    "label": "Services",
+    "value": "Website migration, web design & maintenance, basic SEO"
+   },
+   {
+    "label": "My role",
+    "value": "Web development, project management & basic SEO"
+   },
+   {
+    "label": "Delivered with",
+    "value": "Taksu Digital"
+   }
+  ],
+  "site": null,
+  "source": "https://www.taksudigital.com/about-us/case-studies/articus-finance-property-mortgage-broker-google-search-and-display-paid-ads",
+  "context": "Articus Finance is a London-based mortgage broker specialising in property finance and insurance for high-net-worth clients worldwide. As a newer brand, it wanted regular, relevant enquiries from its website, which meant a more flexible platform and pages tailored to clients in different countries.",
+  "phases": [
+   {
+    "title": "Migration",
+    "items": [
+     "Migrated the website from HubSpot CMS to WordPress.",
+     "Moved the site from a .co.uk to a new .com domain.",
+     "Moved it to a new, faster web host."
+    ]
+   },
+   {
+    "title": "International structure",
+    "items": [
+     "Added country subfolder URLs to reach visitors in specific countries.",
+     "Added localised content to each country section.",
+     "Added testimonials to the main pages, pulled in from the company's Google Maps reviews."
+    ]
+   },
+   {
+    "title": "SEO & care",
+    "items": [
+     "Optimised metadata on the main SEO landing pages.",
+     "Regular maintenance to keep the site free of downtime and bugs."
+    ]
+   }
+  ],
+  "results": [],
+  "extra_results": [
+   "Users and traffic held steady through the platform and domain migration.",
+   "Visitors from specific countries land on localised pages.",
+   "New features released quickly.",
+   "High uptime, with no display errors."
+  ],
+  "focus": [
+   "HubSpot to WordPress",
+   "Domain migration",
+   "Hosting move",
+   "Country subfolders",
+   "Localised content",
+   "Metadata"
+  ],
+  "read": "/blog/hubspot-to-wordpress-migration-checklist/",
+  "order": 2,
+  "logo": {
+   "src": "/assets/clients/articus.png",
+   "alt": "Articus Finance logo",
+   "width": 132,
+   "height": 34,
+   "class": null
+  },
+  "image": "/assets/work/articus.jpg",
+  "llms": "Articus Finance (London mortgage broker): HubSpot CMS to WordPress migration, .co.uk to .com domain move, new host, country subfolders with localised content; traffic held steady through migration"
+ },
+ {
+  "slug": "good-city-foundation",
+  "name": "Good City Foundation",
+  "tag": "Non-profit · Asia & Africa",
+  "style": "dark",
+  "size": "xl",
+  "summary": "As a freelancer, I led the web development team behind the website of Good City Foundation, a non-profit that connects resources and talent between emerging cities across Asia and Africa.",
+  "card": "As a freelancer, led the web development team for a non-profit that supports emerging cities across Asia and Africa.",
+  "facts": [
+   {
+    "label": "Client",
+    "value": "Good City Foundation"
+   },
+   {
+    "label": "Organisation",
+    "value": "Non-governmental, non-profit development organisation"
+   },
+   {
+    "label": "Focus",
+    "value": "Emerging cities in Asia and Africa"
+   },
+   {
+    "label": "My role",
+    "value": "Project Team Lead, web development"
+   },
+   {
+    "label": "Engagement",
+    "value": "Freelance"
+   }
+  ],
+  "site": "https://www.goodcityfoundation.org/",
+  "source": null,
+  "context": "Good City Foundation is a non-governmental, non-profit development organisation that helps local governments, startups and businesses in emerging cities, with a focus on Asia and Africa. Its website presents programmes such as the Future City Summit and PPP By Youth, its network of partner cities, and its reports and videos.",
+  "phases": [
+   {
+    "title": "What I led",
+    "items": [
+     "Led the web development team as a freelance project lead.",
+     "Turned the foundation's requests into scoped, prioritised tasks for the developers.",
+     "Coordinated the team through build, review and release.",
+     "Kept the foundation updated on progress, timelines and decisions."
+    ]
+   }
+  ],
+  "results": [],
+  "extra_results": [],
+  "focus": [
+   "Team leadership",
+   "Web development",
+   "Non-profit",
+   "Freelance"
+  ],
+  "order": 3,
+  "logo": {
+   "src": "/assets/clients/good-city-foundation.png",
+   "alt": "Good City Foundation logo",
+   "width": 101,
+   "height": 34,
+   "class": "logo-white"
+  },
+  "image": "/assets/work/good-city-foundation.jpg",
+  "llms": "Good City Foundation (non-profit, Asia and Africa): freelance Project Team Lead for the web development team",
+  "title": null,
+  "read": null
+ },
+ {
+  "slug": "bbase",
+  "name": "bbase Design Group",
+  "tag": "Eyewear · Hong Kong",
+  "style": "light",
+  "size": "sm",
+  "summary": "Migrating an eyewear designer, manufacturer and distributor from a hard-coded website to WordPress, then looking after it month to month.",
+  "card": "Moved an eyewear designer and manufacturer from a hard-coded site to WordPress, with ongoing maintenance and hosting for Asia.",
+  "facts": [
+   {
+    "label": "Client",
+    "value": "bbase Design Group"
+   },
+   {
+    "label": "Industry",
+    "value": "Eyewear design, manufacturing & distribution"
+   },
+   {
+    "label": "Based in",
+    "value": "Hong Kong"
+   },
+   {
+    "label": "Markets",
+    "value": "Asia Pacific and worldwide"
+   },
+   {
+    "label": "Services",
+    "value": "Website redesign & migration, website maintenance"
+   },
+   {
+    "label": "My role",
+    "value": "Web development, project management & basic SEO"
+   },
+   {
+    "label": "Delivered with",
+    "value": "Taksu Digital"
+   }
+  ],
+  "site": "https://bbase.com.hk/",
+  "source": "https://www.taksudigital.com/about-us/case-studies/eyewear-designer-manufacturer-and-distributor-website-migration-and-redesign",
+  "context": "bbase Design Group designs, manufactures and distributes eyewear around the world from Hong Kong. Its website was hard-coded, so every change needed a developer. The goal was a site the team could manage themselves, with a clearer structure for visitors.",
+  "phases": [
+   {
+    "title": "Migration & rebuild",
+    "items": [
+     "Moved the site from hard-coded pages to WordPress for easy management.",
+     "Expanded the menu so visitors find what they need faster.",
+     "Added password-protected PDF downloads.",
+     "Built an Insights section for publishing and browsing articles.",
+     "Mobile-optimised layouts throughout.",
+     "Training and a guide for managing content and features."
+    ]
+   },
+   {
+    "title": "Ongoing care",
+    "items": [
+     "Hosting in Hong Kong for fast access in Hong Kong, internationally and in Mainland China.",
+     "Monthly reviews of page speed and CMS performance.",
+     "Monthly updates to WordPress core and plugins.",
+     "New pages and layouts as the business needed them.",
+     "Regular design updates to the homepage.",
+     "Third-party integrations such as a flipbook document viewer.",
+     "Daily automated uptime monitoring."
+    ]
+   }
+  ],
+  "results": [],
+  "extra_results": [],
+  "focus": [
+   "Hard-coded to WordPress",
+   "Information architecture",
+   "Protected downloads",
+   "Hosting for Asia",
+   "Performance reviews",
+   "Maintenance"
+  ],
+  "order": 4,
+  "logo": {
+   "src": "/assets/clients/bbase.png",
+   "alt": "bbase Design Group logo",
+   "width": 34,
+   "height": 34,
+   "class": null
+  },
+  "image": "/assets/work/bbase.jpg",
+  "llms": "bbase Design Group (eyewear designer, manufacturer and distributor, Hong Kong): migration from a hard-coded site to WordPress, password-protected downloads, Hong Kong hosting for Asia, monthly maintenance",
+  "title": null,
+  "read": null
+ },
+ {
+  "slug": "the-bow-index",
+  "name": "The Bow Index",
+  "tag": "Sustainable materials · B2B",
+  "style": "light",
+  "size": "sm",
+  "summary": "A brand-new, SEO-ready website for a sustainable-materials brand for eyewear and packaging, part of bbase International Design Group.",
+  "card": "A new SEO-ready site for a sustainable eyewear-materials brand. Organic search traffic grew 24× in 7 months.",
+  "facts": [
+   {
+    "label": "Client",
+    "value": "The Bow Index"
+   },
+   {
+    "label": "Industry",
+    "value": "Sustainable materials for eyewear & packaging, B2B"
+   },
+   {
+    "label": "Based in",
+    "value": "Hong Kong"
+   },
+   {
+    "label": "Markets",
+    "value": "Asia Pacific and worldwide"
+   },
+   {
+    "label": "Services",
+    "value": "Website design & development, SEO, maintenance"
+   },
+   {
+    "label": "My role",
+    "value": "Web development, project management & basic SEO"
+   },
+   {
+    "label": "Delivered with",
+    "value": "Taksu Digital"
+   }
+  ],
+  "site": "https://www.thebowindex.com/",
+  "source": "https://www.taksudigital.com/about-us/case-studies/the-bow-index-b2b-eyewear-sustainable-materials-website-development-design-seo",
+  "context": "The Bow Index creates environmentally friendly materials for eyewear and packaging, and is part of bbase International Design Group. As a new brand, it needed a website to build its online presence globally and speak to business buyers.",
+  "phases": [
+   {
+    "title": "Design & build",
+    "items": [
+     "Turned the design into the live site, following the brand guidelines.",
+     "Presented the materials and explained the brand's circular-economy approach to eyewear.",
+     "Shaped the site around a B2B buyer's journey.",
+     "Built SEO-ready product landing pages with best-practice metadata.",
+     "Tuned the build for fast page loads."
+    ]
+   },
+   {
+    "title": "Ongoing care",
+    "items": [
+     "New pages and content added as needed.",
+     "Uptime monitoring with email alerts.",
+     "Monthly plugin updates and audits.",
+     "Hosting management, with a staging site for testing before deployment."
+    ]
+   }
+  ],
+  "results": [
+   {
+    "value": "24×",
+    "label": "organic search traffic in 7 months (Sep 2019 to Mar 2020)"
+   },
+   {
+    "value": "0",
+    "label": "website downtime"
+   },
+   {
+    "value": "24h",
+    "label": "to resolve minor bugs"
+   }
+  ],
+  "extra_results": [
+   "Built to the brand guidelines, with SEO-ready pages and fast load times."
+  ],
+  "focus": [
+   "New brand website",
+   "B2B journey",
+   "SEO-ready pages",
+   "Page speed",
+   "Maintenance"
+  ],
+  "order": 5,
+  "logo": {
+   "src": "/assets/clients/bbase.png",
+   "alt": "bbase Design Group logo",
+   "width": 34,
+   "height": 34,
+   "class": null
+  },
+  "image": "/assets/work/bowindex.jpg",
+  "llms": "The Bow Index (sustainable materials for eyewear and packaging, part of bbase International Design Group): new SEO-ready B2B website; organic search traffic grew 24x in 7 months",
+  "title": null,
+  "read": null
+ },
+ {
+  "slug": "kandahemp",
+  "name": "KandaHemp",
+  "tag": "E-commerce",
+  "style": "light",
+  "size": "sm",
+  "summary": "WordPress and WooCommerce delivery for an online retailer, from technical planning to issue resolution and performance optimisation.",
+  "card": "Directed WordPress & WooCommerce delivery, issue resolution and performance optimisation for an online retailer.",
+  "facts": [
+   {
+    "label": "Client",
+    "value": "KandaHemp"
+   },
+   {
+    "label": "Industry",
+    "value": "E-commerce / retail"
+   },
+   {
+    "label": "Platform",
+    "value": "WordPress + WooCommerce"
+   },
+   {
+    "label": "My role",
+    "value": "Web development, project management & basic SEO"
+   }
+  ],
+  "site": "https://kandahemp.com/",
+  "source": null,
+  "context": "KandaHemp sells online, so the store has to stay fast and keep taking orders after every plugin and WooCommerce update. The work covered building the shop and maintaining it afterwards.",
+  "phases": [
+   {
+    "title": "What I delivered",
+    "items": [
+     "Directed WordPress and WooCommerce delivery, starting with technical planning.",
+     "Coordinated implementation with the development team.",
+     "Resolved issues affecting the store and its customers.",
+     "Looked after ongoing website maintenance.",
+     "Led the performance work to make the store faster."
+    ]
+   }
+  ],
+  "results": [],
+  "extra_results": [],
+  "focus": [
+   "WooCommerce",
+   "Technical planning",
+   "Issue resolution",
+   "Maintenance",
+   "Performance"
+  ],
+  "order": 6,
+  "logo": {
+   "src": "/assets/clients/kanda-hemp-seeds.png",
+   "alt": "KandaHemp logo",
+   "width": 131,
+   "height": 34,
+   "class": null
+  },
+  "image": "/assets/work/kandahemp.jpg",
+  "llms": "KandaHemp (e-commerce): WordPress and WooCommerce delivery, issue resolution and performance optimisation",
+  "title": null,
+  "read": null
+ }
+]

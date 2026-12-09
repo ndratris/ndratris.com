@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../lib/util";
+---
+<Base title="Page not found | ndratris" description="This page doesn’t exist. Head back to the home page, the case studies or the blog." url={`${SITE}/404.html`} ogType="website" ld={{ "@context": "https://schema.org", "@type": "WebPage", name: "Page not found" }} robots="noindex, follow">
+
+<main id="top">
+  <section class="blog-hero">
+    <div class="container reveal">
+      <div class="eyebrow">404</div>
+      <h1 class="title">This page has <em>moved</em> or never existed</h1>
+      <p class="lead">Try the <a href="/">home page</a>, the <a href="/work/">case studies</a> or the <a href="/blog/">blog</a>.</p>
+    </div>
+  </section>
+</main>
+</Base>

@@ -1,0 +1,44 @@
+<form class="contact-form" id="contactForm" novalidate
+              data-endpoint="https://cms.ndratris.com/wp-json/contact-form-7/v1/contact-forms/FORM_ID/feedback"
+              data-form-id="FORM_ID">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="your-name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name">
+            <small class="err" data-for="your-name"></small>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="your-email" type="email" autocomplete="email" required maxlength="160" placeholder="you@company.com">
+            <small class="err" data-for="your-email"></small>
+          </div>
+          <div class="field">
+            <label for="cf-company">Company <span class="opt">optional</span></label>
+            <input id="cf-company" name="your-company" type="text" autocomplete="organization" maxlength="120" placeholder="Company or website">
+            <small class="err" data-for="your-company"></small>
+          </div>
+          <div class="field">
+            <label for="cf-service">What do you need?</label>
+            <select id="cf-service" name="your-service">
+              <option>Project delivery &amp; PM</option>
+              <option>WordPress or WooCommerce build</option>
+              <option>Website migration</option>
+              <option>Maintenance &amp; performance</option>
+              <option>A full-time or contract role</option>
+              <option>Something else</option>
+            </select>
+            <small class="err" data-for="your-service"></small>
+          </div>
+          <div class="field full">
+            <label for="cf-message">Project details</label>
+            <textarea id="cf-message" name="your-message" rows="5" required maxlength="4000" placeholder="Goals, timeline, budget range, links…"></textarea>
+            <small class="err" data-for="your-message"></small>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Leave this empty</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-foot full">
+            <button class="btn btn-accent btn-send" type="submit"><span class="label">Send message</span><svg class="send-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span class="spinner" aria-hidden="true"></span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>

@@ -1,0 +1,24 @@
+// English sitemap. tools/i18n then adds the /id/ pages and hreflang links.
+import { projects, posts } from "../lib/data";
+import { SITE } from "../lib/util";
+const today = new Date().toISOString().slice(0, 10);
+const newest = posts[0]?.date.slice(0, 10) || today;
+export const GET = () => {
+  const urls: [string, string, string, string?][] = [
+    [`${SITE}/`, today, "1.0", `${SITE}/assets/hendra.jpg`],
+    [`${SITE}/blog/`, newest, "0.8"],
+    ...posts.map(p => [`${SITE}/blog/${p.slug}/`, p.date.slice(0, 10), "0.7"] as [string, string, string]),
+    [`${SITE}/work/`, today, "0.9"],
+    ...projects.map(p => [`${SITE}/work/${p.slug}/`, today, "0.8", p.image ? SITE + p.image : undefined] as [string, string, string, string?]),
+  ];
+  const body = urls.map(([loc, mod, pr, img]) => `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${mod}</lastmod>
+    <priority>${pr}</priority>${img ? `\n    <image:image><image:loc>${img}</image:loc></image:image>` : ""}
+  </url>
+`).join("");
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${body}</urlset>
+`, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
+};

@@ -1,0 +1,74 @@
+# Build the Astro site from WordPress and upload it to IDCloudHost.
+# Runs on push to main, on demand, and when WordPress sends "wordpress_publish" (see cms/ndratris-headless.php).
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [wordpress_publish]
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer publish replaces a queued one
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Opt-in: set the repository variable DEPLOY_ENABLED=true once the server and secrets are ready
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        working-directory: app
+        run: npm ci --ignore-scripts
+
+      - name: Build (fails, and keeps the live site, if WordPress is unreachable)
+        working-directory: app
+        env:
+          WP_GRAPHQL_URL: ${{ vars.WP_GRAPHQL_URL }}
+          WP_AUTH: ${{ secrets.WP_AUTH }}
+          PUBLIC_CF7_FORM_ID: ${{ vars.CF7_FORM_ID }}
+        run: npm run build
+
+      - name: Upload over SSH (rsync)
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -eu
+          test -n "$DEPLOY_PATH" && case "$DEPLOY_PATH" in /*public_html*) ;; *) echo "DEPLOY_PATH must point into public_html"; exit 1;; esac
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          # Pinned host key: the upload stops if the server's identity ever changes
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rlz --checksum --delete-after --delay-updates \
+            --filter='P .well-known/' --filter='P cgi-bin/' \
+            --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy_key -p ${SSH_PORT:-22} -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes" \
+            app/dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+          rm -f ~/.ssh/deploy_key

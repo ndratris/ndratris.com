@@ -150,10 +150,14 @@
   .about-head .eyebrow{margin-bottom:18px}
   .polaroids{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:56px 0 72px}
   .pol{aspect-ratio:3/4;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 24px 40px -28px rgba(0,0,0,.45);transition:transform .35s}
-  .pol:nth-child(1){transform:rotate(-2.5deg);background:#8C7B65}
-  .pol:nth-child(2){transform:rotate(1.5deg) translateY(10px);background:var(--accent)}
-  .pol:nth-child(3){transform:rotate(-1deg);background:var(--ink)}
-  .pol:nth-child(4){transform:rotate(2.5deg) translateY(14px);background:#6F5A47}
+  .pol:nth-child(1){transform:rotate(-2.5deg);background:#8C7B65;--ov:rgba(140,123,101,.72)}
+  .pol:nth-child(2){transform:rotate(1.5deg) translateY(10px);background:var(--accent);--ov:rgba(181,86,46,.74)}
+  .pol:nth-child(3){transform:rotate(-1deg);background:var(--ink);--ov:rgba(42,36,32,.72)}
+  .pol:nth-child(4){transform:rotate(2.5deg) translateY(14px);background:#6F5A47;--ov:rgba(111,90,71,.74)}
+  .pol{position:relative;overflow:hidden;isolation:isolate}
+  .pol::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat;filter:saturate(.75);transition:transform .7s ease}
+  .pol::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,14,0) 45%,rgba(20,16,14,.4) 100%),var(--ov)}
+  .pol:hover::before{transform:scale(1.06)}
   .pol:hover{transform:rotate(0) translateY(-6px)}
   .pol small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
   .pol b{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.05}
@@ -391,10 +395,10 @@
         <h2 class="title">From coding on the Gili Islands<br>to leading delivery <em>across APAC</em></h2>
       </div>
       <div class="polaroids reveal">
-        <div class="pol"><small>2015</small><b>Gili Islands</b><span>Web developer &amp; designer</span></div>
-        <div class="pol"><small>2016</small><b>Lombok</b><span>Full stack engineer</span></div>
-        <div class="pol"><small>2019</small><b>Bali</b><span>Web project manager</span></div>
-        <div class="pol"><small>Today</small><b>Remote</b><span>Technical PM, 3+ countries</span></div>
+        <div class="pol" style="--img:url('assets/about/gili.jpg')"><small>2015</small><b>Gili Islands</b><span>Web developer &amp; designer</span></div>
+        <div class="pol" style="--img:url('assets/about/lombok.jpg')"><small>2016</small><b>Lombok</b><span>Full stack engineer</span></div>
+        <div class="pol" style="--img:url('assets/about/bali.jpg')"><small>2019</small><b>Bali</b><span>Web project manager</span></div>
+        <div class="pol" style="--img:url('assets/about/remote.jpg')"><small>Today</small><b>Remote</b><span>Technical PM, 3+ countries</span></div>
       </div>
       <div class="about-body">
         <p class="pull reveal">I speak both <em>developer</em> and <em>client</em>, and I make sure the two understand each other.</p>

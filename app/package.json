@@ -5,7 +5,7 @@
   "scripts": {
     "prepare-content": "node scripts/prepare.mjs && node scripts/fetch-cms.mjs",
     "dev": "npm run prepare-content && astro dev --port 4321",
-    "build": "npm run prepare-content && astro build && node scripts/check-csp.mjs && python3 ../tools/i18n/i18n.py build --root dist",
+    "build": "npm run prepare-content && astro build && node scripts/optimize.mjs && node scripts/check-csp.mjs && python3 ../tools/i18n/i18n.py build --root dist",
     "preview": "astro preview --port 4322"
   },
   "dependencies": {
@@ -13,6 +13,8 @@
     "@fontsource/instrument-serif": "5.3.1",
     "@fontsource/inter": "5.3.1",
     "astro": "7.4.14",
-    "bootstrap": "5.3.9"
+    "bootstrap": "5.3.9",
+    "purgecss": "9.1.0",
+    "sharp": "0.35.6"
   }
 }

@@ -62,7 +62,7 @@ document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
   if (heroPhoto) {
     const img = new Image();
     img.onload = () => heroPhoto.classList.add("has-photo");
-    img.src = "/assets/hendra.jpg";
+    img.src = heroPhoto.dataset.photo || "/assets/hendra.jpg"; // the build adds a WebP version
   }
 
   // Scroll reveal: children of [data-stagger] animate one by one; items that
@@ -93,9 +93,17 @@ document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
   }, { passive: true });
 
   // Load card photos only when they come near the screen
+  // data-bg-set (added by the build) lists WebP sizes: take the smallest that covers the box on this screen
+  const pickBg = el => {
+    const set = (el.dataset.bgSet || "").split(",").map(x => x.trim().split(/\s+/)).filter(x => x.length === 2)
+      .map(([url, w]) => [url, parseInt(w, 10)]).sort((a, b) => a[1] - b[1]);
+    if (!set.length) return el.dataset.bg;
+    const need = el.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2);
+    return (set.find(([, w]) => w >= need) || set[set.length - 1])[0];
+  };
   const bgIO = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
-    e.target.style.setProperty("--img", `url("${e.target.dataset.bg}")`);
+    e.target.style.setProperty("--img", `url("${pickBg(e.target)}")`);
     bgIO.unobserve(e.target);
   }), { rootMargin: "600px 0px" });
   document.querySelectorAll("[data-bg]").forEach(el => bgIO.observe(el));

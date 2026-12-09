@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hendra Trisna — Technical Project Manager</title>
+  <script>document.documentElement.classList.add("rv-on")</script>
 <meta name="description" content="Hendra Trisna Yadi — Technical Project Manager from Lombok, Indonesia. 10+ years in web development, 20+ web projects delivered for clients across 3+ countries.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,10 +215,16 @@
   .foot a:hover{color:var(--ink)}
 
   /* Reveal */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
-  .reveal.in{opacity:1;transform:none}
+  /* Apple-style: content fades, rises and sharpens into place, staggered per section */
+  html.rv-on .reveal, html.rv-on .rv{opacity:0;translate:0 44px;filter:blur(6px);
+    transition:opacity 1s cubic-bezier(.22,1,.36,1), translate 1.2s cubic-bezier(.22,1,.36,1), filter 1s cubic-bezier(.22,1,.36,1), transform .35s ease, box-shadow .35s ease;
+    transition-delay:var(--d,0ms)}
+  html.rv-on .reveal.in, html.rv-on .rv.in{opacity:1;translate:0 0;filter:none}
+  html.rv-on .hero-photo{scale:1.06;opacity:0;transition:scale 1.6s cubic-bezier(.22,1,.36,1), opacity 1.2s ease}
+  html.rv-on .hero-photo.in{scale:1;opacity:1}
+  @media (max-width:720px){ html.rv-on .reveal, html.rv-on .rv{translate:0 28px} }
   @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
+    html.rv-on .reveal, html.rv-on .rv, html.rv-on .hero-photo{opacity:1;translate:none;scale:none;filter:none;transition:none}
     .marquee-track{animation:none}
     html{scroll-behavior:auto}
   }
@@ -279,7 +286,7 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-card">
-        <div class="hero-text">
+        <div class="hero-text" data-stagger>
           <div class="avail"><i></i>Open to remote &amp; APAC roles</div>
           <div class="hello">Halo, friends,</div>
           <h1>I’m Hendra</h1>
@@ -320,7 +327,7 @@
 
   <!-- STATS -->
   <section class="stats">
-    <div class="wrap"><div class="stats-grid reveal">
+    <div class="wrap"><div class="stats-grid" data-stagger>
       <div class="stat"><div class="stat-num" aria-label="10+"><span class="count" data-to="10">10</span><i>+</i></div><span class="stat-label">Years</span><span class="stat-note">in web development</span></div>
       <div class="stat"><div class="stat-num" aria-label="20+"><span class="count" data-to="20">20</span><i>+</i></div><span class="stat-label">Projects</span><span class="stat-note">delivered end to end</span></div>
       <div class="stat"><div class="stat-num" aria-label="3+"><span class="count" data-to="3">3</span><i>+</i></div><span class="stat-label">Countries</span><span class="stat-note">served, local and international</span></div>
@@ -335,7 +342,7 @@
         <div class="eyebrow">Start here</div>
         <h2 class="title">Here’s how<br>I can <em>help</em></h2>
       </div>
-      <div class="help-list reveal">
+      <div class="help-list" data-stagger>
         <a href="#contact" class="help-item">
           <span class="num">01</span>
           <div><h3>Lead your web delivery</h3><p>End-to-end project management from requirements and scope to QA, launch and post-launch support. Remote or hybrid across APAC.</p></div>
@@ -402,7 +409,7 @@
         <div class="eyebrow">About</div>
         <h2 class="title">From coding on the Gili Islands<br>to leading delivery <em>across APAC</em></h2>
       </div>
-      <div class="polaroids reveal">
+      <div class="polaroids" data-stagger>
         <div class="pol" style="--img:url('assets/about/gili.jpg')"><small>2015</small><b>Gili Islands</b><span>Web developer &amp; designer</span></div>
         <div class="pol" style="--img:url('assets/about/lombok.jpg')"><small>2016</small><b>Lombok</b><span>Full stack engineer</span></div>
         <div class="pol" style="--img:url('assets/about/bali.jpg')"><small>2019</small><b>Bali</b><span>Web project manager</span></div>
@@ -433,15 +440,15 @@
           <div><b>Languages</b>Bahasa Indonesia (native), English (professional), Bahasa Melayu (conversational)</div>
         </div>
       </div>
-      <div class="reveal">
-        <div class="timeline">
+      <div>
+        <div class="timeline" data-stagger>
           <div class="role"><div class="when">2021 — Present</div><div><h3>Web Technical Project Manager · <span class="co">Taksu Digital</span></h3><p>End-to-end delivery for local and international clients: technical planning, multilingual and e-commerce builds, integrations, migrations, QA and launch.</p></div></div>
           <div class="role"><div class="when">2019 — 2021</div><div><h3>Web Project Manager · <span class="co">Taksu Digital</span></h3><p>Scopes, documentation, schedules and acceptance criteria; coordinated designers and developers through release and handover.</p></div></div>
           <div class="role"><div class="when">2016 — 2019</div><div><h3>Full Stack Engineer · <span class="co">Doomplo Creative</span></h3><p>Custom websites and web systems across front-end, back-end, databases and performance.</p></div></div>
           <div class="role"><div class="when">2016 — 2018</div><div><h3>Full Stack Developer · <span class="co">The Gili Guide</span></h3><p>Tourism and local-business web platforms, database features and responsive interfaces.</p></div></div>
           <div class="role"><div class="when">2015 — 2016</div><div><h3>Web Developer &amp; Graphic Designer · <span class="co">Gililife</span></h3><p>Responsive layouts, campaign assets, branding and website maintenance.</p></div></div>
         </div>
-        <div class="tools">
+        <div class="tools reveal">
           <div class="eyebrow">Toolkit</div>
           <div class="chips">
             <span>Asana</span><span>ClickUp</span><span>Trello</span><span>Slack</span><span>Figma</span><span>WordPress</span><span>Elementor</span><span>WooCommerce</span><span>ACF</span><span>WPML</span><span>Crocoblock</span><span>Divi</span><span>HTML / CSS / JS</span><span>PHP &amp; MySQL</span><span>HubSpot forms</span><span>Google Tag Manager</span><span>WP Engine</span><span>SiteGround</span><span>VPS</span>
@@ -519,11 +526,27 @@
   img.onload = () => document.getElementById("heroPhoto").classList.add("has-photo");
   img.src = "assets/hendra.jpg";
 
-  // Scroll reveal
+  // Scroll reveal: children of [data-stagger] animate one by one; items that
+  // enter the screen together are staggered so each section builds up in order
+  document.querySelectorAll("[data-stagger]").forEach(box => [...box.children].forEach(c => c.classList.add("rv")));
+  const show = (el, delay) => {
+    el.style.setProperty("--d", delay + "ms");
+    el.classList.add("in");
+    setTimeout(() => el.style.removeProperty("--d"), delay + 1300); // keep hover effects instant afterwards
+  };
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    let i = 0;
+    entries.filter(e => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach(e => { show(e.target, Math.min(i++, 6) * 110); io.unobserve(e.target); });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal, .rv").forEach(el => { if (!el.closest(".hero")) io.observe(el); });
+
+  // Hero builds in on load
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    show(document.getElementById("heroPhoto"), 0);
+    document.querySelectorAll(".hero-text > .rv").forEach((el, i) => show(el, 150 + i * 110));
+  }));
 
   // Count-up numbers in the stats strip
   const counts = document.querySelectorAll(".count");

@@ -3,10 +3,27 @@
   <url>
     <loc>https://ndratris.com/</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://ndratris.com/assets/hendra.jpg</image:loc>
-    </image:image>
+    <image:image><image:loc>https://ndratris.com/assets/hendra.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ndratris.com/blog/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ndratris.com/blog/how-to-scope-a-wordpress-project/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ndratris.com/blog/wordpress-maintenance-checklist/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

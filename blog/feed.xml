@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>ndratris blog</title>
+  <link>https://ndratris.com/blog/</link>
+  <atom:link href="https://ndratris.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Notes on web delivery, WordPress and website care by Hendra Trisna.</description>
+  <language>en</language>
+  <item>
+    <title>HubSpot to WordPress migration: a practical checklist</title>
+    <link>https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/</link>
+    <guid>https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+    <category>CMS migration</category>
+    <description>A step-by-step checklist for moving a website from HubSpot CMS to WordPress without losing forms, SEO rankings or lead data.</description>
+  </item>
+  <item>
+    <title>How to scope a WordPress project so it ships on time</title>
+    <link>https://ndratris.com/blog/how-to-scope-a-wordpress-project/</link>
+    <guid>https://ndratris.com/blog/how-to-scope-a-wordpress-project/</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+    <category>Project delivery</category>
+    <description>Most late web projects were late on day one. Here is how to scope a WordPress build with clear requirements, acceptance criteria and realistic timelines.</description>
+  </item>
+  <item>
+    <title>WordPress maintenance: what a healthy site needs every month</title>
+    <link>https://ndratris.com/blog/wordpress-maintenance-checklist/</link>
+    <guid>https://ndratris.com/blog/wordpress-maintenance-checklist/</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+    <category>Site care</category>
+    <description>A practical monthly WordPress maintenance checklist covering updates, backups, security, performance and uptime, so your site keeps working after launch.</description>
+  </item>
+</channel>
+</rss>

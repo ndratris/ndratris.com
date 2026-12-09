@@ -39,6 +39,13 @@
 
 Asana, ClickUp, Trello, Slack, Figma, WordPress, Elementor, WooCommerce, ACF, WPML, Crocoblock, Divi, HTML, CSS, JavaScript, PHP, MySQL, HubSpot forms, WP Engine, SiteGround, VPS
 
+## Blog
+
+- [HubSpot to WordPress migration: a practical checklist](https://ndratris.com/blog/hubspot-to-wordpress-migration-checklist/)
+- [How to scope a WordPress project so it ships on time](https://ndratris.com/blog/how-to-scope-a-wordpress-project/)
+- [WordPress maintenance: what a healthy site needs every month](https://ndratris.com/blog/wordpress-maintenance-checklist/)
+- All posts: https://ndratris.com/blog/ (RSS: https://ndratris.com/blog/feed.xml)
+
 ## Contact
 
-Use the contact section at https://ndratris.com/#contact or connect on LinkedIn.
+Use the contact form at https://ndratris.com/#contact or connect on LinkedIn.

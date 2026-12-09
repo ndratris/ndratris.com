@@ -100,7 +100,8 @@
   .help-list{border-top:1px solid var(--line)}
   .help-item{display:grid;grid-template-columns:64px 1fr auto;gap:16px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
   .help-item .num{font-family:var(--serif);font-size:22px;color:var(--muted)}
-  .help-item h3{font-weight:500;font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+  .help-item h3{font-weight:500;font-size:22px;letter-spacing:-.01em;margin-bottom:6px;transition:color .25s}
+  .help-item:hover h3,.help-item:focus-visible h3{color:var(--accent)}
   .help-item p{color:var(--ink-2);font-size:16px}
   .help-item .arrow{font-size:22px;color:var(--muted);transition:transform .25s,color .25s}
   .help-item:hover .arrow{transform:translateX(4px);color:var(--accent)}

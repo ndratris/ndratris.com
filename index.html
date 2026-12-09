@@ -125,6 +125,12 @@
   .work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
   .card{background:var(--card);border-radius:22px;padding:30px;display:flex;flex-direction:column;min-height:280px;border:1px solid var(--line);transition:transform .25s, box-shadow .25s}
   .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.25)}
+  .card{position:relative;overflow:hidden;isolation:isolate;--overlay:rgba(255,253,249,.86)}
+  .card.dark{--overlay:rgba(42,36,32,.9)}
+  .card.accent{--overlay:rgba(181,86,46,.86)}
+  .card[data-img]::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat;filter:saturate(.7);transition:transform .7s ease}
+  .card[data-img]::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--overlay)}
+  .card[data-img]:hover::before{transform:scale(1.05)}
   .card.lg{grid-column:span 3;min-height:340px}
   .card.sm{grid-column:span 2}
   .card .tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--bg-soft);color:var(--ink-2);margin-bottom:auto}
@@ -341,7 +347,7 @@
         <p>Fintech, beauty-tech, e-commerce and professional services for clients in Hong Kong, Europe and Southeast Asia.</p>
       </div>
       <div class="work-grid">
-        <article class="card lg dark reveal">
+        <article class="card lg dark reveal" data-img style="--img:url('assets/work/quantifeed.jpg')">
           <span class="tag">Fintech · Hong Kong</span>
           <h3>Quantifeed</h3>
           <p>Ongoing web delivery for a financial-technology business: WordPress maintenance, QA, analytics and tracking, release readiness and continuous improvements.</p>
@@ -361,7 +367,7 @@
           <h3>HubSpot → WordPress</h3>
           <p>Technical scope and delivery approach covering forms, user data, QA and launch readiness.</p>
         </article>
-        <article class="card sm reveal">
+        <article class="card sm reveal" data-img style="--img:url('assets/work/articus.jpg')">
           <span class="tag">Finance &amp; services</span>
           <h3>Articus Finance &amp; The Bow Index</h3>
           <p>Requirements, coordination, QA, deployment and post-launch support.</p>

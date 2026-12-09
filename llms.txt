@@ -1,0 +1,44 @@
+# Hendra Trisna — Technical Project Manager
+
+> Hendra Trisna Yadi (ndratris) is a Technical Project Manager based in Lombok, Indonesia, with 10+ years in web development and 20+ web projects delivered end to end for clients in 3+ countries. He leads web delivery, WordPress and WooCommerce builds, CMS migrations and website maintenance, working remote or hybrid across APAC.
+
+## Quick facts
+
+- Name: Hendra Trisna Yadi (also Hendra Trisna, ndratris)
+- Role: Web Technical Project Manager at Taksu Digital (2021 to present)
+- Location: Lombok, Indonesia
+- Open to: remote or hybrid roles in Indonesia, Singapore, Malaysia and APAC, plus relocation for the right role
+- Languages: Bahasa Indonesia (native), English (professional), Bahasa Melayu (conversational)
+- Scale: coordinates up to 6 concurrent projects with teams of up to 10 developers, designers and content specialists
+- Website: https://ndratris.com/
+- LinkedIn: https://www.linkedin.com/in/ndratris
+
+## Services
+
+- Lead your web delivery: end-to-end project management from requirements and scope to QA, launch and post-launch support
+- Plan and build WordPress sites: multilingual sites, WooCommerce, Elementor and custom builds, plus migrations from platforms like HubSpot
+- Keep your site healthy: maintenance, security, performance tuning and troubleshooting
+
+## Selected projects
+
+- Quantifeed (fintech, Hong Kong): ongoing web delivery, WordPress maintenance, QA, analytics and tracking, release readiness
+- Bbase (beauty-tech, global B2B): managed website delivery and technical enhancements
+- KandaHemp (e-commerce): directed WordPress and WooCommerce delivery, issue resolution and performance optimization
+- HubSpot to WordPress (CMS migration): technical scope and delivery for forms, user data, QA and launch
+- Articus Finance and The Bow Index (finance and services): requirements, coordination, QA, deployment and post-launch support
+
+## Experience
+
+- 2021 to present: Web Technical Project Manager, Taksu Digital
+- 2019 to 2021: Web Project Manager, Taksu Digital
+- 2016 to 2019: Full Stack Engineer, Doomplo Creative
+- 2016 to 2018: Full Stack Developer, The Gili Guide
+- 2015 to 2016: Web Developer and Graphic Designer, Gililife
+
+## Toolkit
+
+Asana, ClickUp, Trello, Slack, Figma, WordPress, Elementor, WooCommerce, ACF, WPML, Crocoblock, Divi, HTML, CSS, JavaScript, PHP, MySQL, HubSpot forms, WP Engine, SiteGround, VPS
+
+## Contact
+
+Use the contact section at https://ndratris.com/#contact or connect on LinkedIn.

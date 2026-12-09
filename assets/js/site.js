@@ -250,9 +250,14 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
   if (!btn) return;
   btn.addEventListener("click", function () {
     const dark = root.getAttribute("data-theme") !== "dark";
-    root.classList.add("theme-anim");
-    apply(dark);
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
-    setTimeout(function () { root.classList.remove("theme-anim"); }, 400);
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !reduce) {
+      document.startViewTransition(function () { apply(dark); });
+    } else {
+      root.classList.add("theme-anim");
+      apply(dark);
+      setTimeout(function () { root.classList.remove("theme-anim"); }, 550);
+    }
   });
 })();

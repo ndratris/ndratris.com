@@ -1,0 +1,10 @@
+---
+// "Let's talk" box under case studies and blog posts; the button opens the contact form popup
+import { text } from "../lib/data";
+interface Props { kind: "project" | "post" }
+const { kind } = Astro.props;
+---
+<aside class="post-cta reveal">
+        <div><div class="hello" set:html={text("contact_hello")} /><h2 set:html={text(`${kind}_cta_heading`)} /><p set:html={text(`${kind}_cta_text`)} /></div>
+        <a href="/contact/" class="btn btn-accent" data-contact-open>Start a conversation</a>
+      </aside>

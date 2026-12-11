@@ -22,3 +22,6 @@ const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', a
 export const plain = (s: string) => s.replace(/<[^>]+>/g, "")
   .replace(/&#(x[0-9a-f]+|\d+);/gi, (_, n) => String.fromCodePoint(n[0].toLowerCase() === "x" ? parseInt(n.slice(1), 16) : Number(n)))
   .replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? m).trim();
+// Search results cut titles at about 60 characters: the name is added only when it fits
+export const pageTitle = (t: string) => (t.length + 16 <= 60 ? `${t} | Hendra Trisna` : t);
+export const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

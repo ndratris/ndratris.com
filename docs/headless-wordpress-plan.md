@@ -11,7 +11,7 @@
 | Website (frontend) | **Astro**, built as static HTML | Today's `index.html` moves over almost unchanged. It ships plain HTML with no framework JavaScript, which is best for SEO and AI crawlers |
 | Hosting | **IDCloudHost**: WordPress on `cms.ndratris.com`, built site in `ndratris.com`'s `public_html` | One local provider and one bill. Indonesian servers and support |
 | Build server | GitHub Actions (free for public repos) | Builds the Astro site, so the IDCloudHost plan doesn't need Node.js |
-| Auto-publish | WordPress → GitHub (`repository_dispatch`) → Actions builds → uploads to IDCloudHost over SSH (rsync) or FTP | Press **Update** in WordPress and the live site rebuilds in about 1–2 minutes |
+| Auto-publish | WordPress → GitHub (starts the deploy workflow) → Actions builds → uploads to IDCloudHost over SSH (rsync) or FTP | Press **Update** in WordPress and the live site rebuilds in about 1–2 minutes |
 | CDN (optional, free) | Cloudflare in front of IDCloudHost, DNS proxy only | Keeps the site fast for Singapore, Hong Kong and wider APAC visitors, not just Indonesia |
 | SEO fields | Rank Math or Yoast + WPGraphQL SEO add-on | Edit the title, description and share image in WordPress. Astro outputs them |
 

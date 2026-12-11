@@ -1,0 +1,23 @@
+---
+// About section on the home page (WordPress: Site content → About)
+import { home, text, rows, paragraphs } from "../lib/data";
+const cards = rows("about_cards");
+---
+<section id="about">
+    <div class="container">
+      <div class="about-head reveal">
+        <div class="eyebrow">About</div>
+        <h2 class="title" set:html={text("about_heading")} />
+      </div>
+      <div class="polaroids row row-cols-2 row-cols-lg-4" data-stagger>
+{cards.map(([year, place, role], i) => <div class="col"><div class="pol" data-bg={home.aboutImages[i]}><small set:html={year} /><b set:html={place} /><span set:html={role} /></div></div>)}
+      </div>
+      <div class="about-body row split">
+        <p class="pull col-lg-5 reveal" set:html={text("about_quote")} />
+        <div class="story col-lg-7 reveal">
+{paragraphs("about_story").map(p => <p set:html={p} />)}
+          <a href="#experience" class="link-arrow">See my experience →</a>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -2,7 +2,7 @@
 // /blog/: WordPress posts, newest first
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
-import { posts } from "../../lib/data";
+import { posts, text } from "../../lib/data";
 import { SITE, AUTHOR, crumbs, plain } from "../../lib/util";
 const url = `${SITE}/blog/`;
 const ld = { "@context": "https://schema.org", "@graph": [
@@ -18,8 +18,8 @@ const ld = { "@context": "https://schema.org", "@graph": [
   <section class="blog-hero">
     <div class="container reveal">
       <div class="eyebrow">Blog</div>
-      <h1 class="title">Notes on web <em>delivery</em></h1>
-      <p class="lead">What I’ve learned about scoping, building, migrating and maintaining WordPress sites over ten years.</p>
+      <h1 class="title" set:html={text("blog_page_heading")} />
+      <p class="lead" set:html={text("blog_page_lead")} />
     </div>
   </section>
   <section class="blog-list">

@@ -3,11 +3,19 @@
     <a href="/" class="logo" aria-label="ndratris, home">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="/#help">Services</a>
-      <a href="/#work">Work</a>
+      <div class="has-sub">
+        <a href="/#work">Work</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Show projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub-menu" id="workMenu">
+          <a href="/work/articus-finance/">Articus Finance</a>
+          <a href="/work/quantifeed/">Quantifeed</a>
+          <a href="/work/good-city-foundation/">Good City Foundation</a>
+        </div>
+      </div>
       <a href="/#about">About</a>
       <a href="/#experience">Experience</a>
       <a href="/blog/">Blog</a>
-      <a href="/#contact" class="btn copy-btn">Contact</a>
+      <a href="/contact/" class="btn copy-btn">Contact</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-switch" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/id/" hreflang="id" lang="id">ID</a></div>

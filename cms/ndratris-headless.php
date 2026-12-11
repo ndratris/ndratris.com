@@ -2,14 +2,14 @@
 /**
  * Plugin Name: ndratris headless
  * Description: Content model, auto-publish and lockdown for the headless WordPress behind ndratris.com.
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Install as a must-use plugin: copy to wp-content/mu-plugins/ndratris-headless.php
  * Needs: WPGraphQL, Advanced Custom Fields (free is enough), WPGraphQL for ACF, Contact Form 7.
  * In wp-config.php:
  *   define( 'NDRATRIS_SITE', 'https://ndratris.com' );
  *   define( 'NDRATRIS_GH_REPO', 'ndratris/ndratris.com' );
- *   define( 'NDRATRIS_GH_TOKEN', '...' ); // fine-grained token: this repo only, "Contents: read and write"
+ *   define( 'NDRATRIS_GH_TOKEN', '...' ); // fine-grained token: this repo only, "Actions: read and write"
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -43,17 +43,44 @@ add_action( 'init', function () {
 		'rewrite'             => false,
 		'has_archive'         => false,
 	) );
+
+	// Client logos in the moving strip under the banner: title = client name, featured image = logo
+	register_post_type( 'client', array(
+		'labels'              => array( 'name' => 'Client logos', 'singular_name' => 'Client logo', 'add_new_item' => 'Add client logo', 'edit_item' => 'Edit client logo' ),
+		'public'              => true,
+		'publicly_queryable'  => false,
+		'exclude_from_search' => true,
+		'show_in_rest'        => false,
+		'show_in_graphql'     => true,
+		'graphql_single_name' => 'client',
+		'graphql_plural_name' => 'clients',
+		'menu_icon'           => 'dashicons-images-alt2',
+		'menu_position'       => 6,
+		'supports'            => array( 'title', 'thumbnail', 'page-attributes' ),
+		'rewrite'             => false,
+		'has_archive'         => false,
+	) );
 } );
+// Featured images: client logos, and share images for blog posts
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'post-thumbnails', array( 'post', 'client' ) );
+}, 20 );
+// "View post" and permalinks in the editor point at the real site
+add_filter( 'post_link', function ( $url, $post ) {
+	return ( 'publish' === $post->post_status && $post->post_name ) ? NDRATRIS_SITE . '/blog/' . $post->post_name . '/' : $url;
+}, 10, 2 );
 
 // Show the order column so projects can be sorted (lower "Order" = earlier on the site)
-add_filter( 'manage_project_posts_columns', function ( $c ) {
-	return array_slice( $c, 0, 2, true ) + array( 'menu_order' => 'Order' ) + $c;
-} );
-add_action( 'manage_project_posts_custom_column', function ( $col, $id ) {
-	if ( 'menu_order' === $col ) {
-		echo (int) get_post_field( 'menu_order', $id );
-	}
-}, 10, 2 );
+foreach ( array( 'project', 'client' ) as $ndratris_type ) {
+	add_filter( "manage_{$ndratris_type}_posts_columns", function ( $c ) {
+		return array_slice( $c, 0, 2, true ) + array( 'menu_order' => 'Order' ) + $c;
+	} );
+	add_action( "manage_{$ndratris_type}_posts_custom_column", function ( $col, $id ) {
+		if ( 'menu_order' === $col ) {
+			echo (int) get_post_field( 'menu_order', $id );
+		}
+	}, 10, 2 );
+}
 
 /* ------------------------------------------------------------------ *
  * 2. Fields (ACF, registered in code so they live in git)
@@ -102,33 +129,112 @@ add_action( 'acf/include_fields', function () {
 			$t( 'logo_height', 'Logo height (px)', 'number', array( 'default_value' => 34 ) ),
 			$t( 'logo_white', 'White logo (needs a dark background)', 'true_false', array( 'ui' => 1 ) ),
 			$t( 'ai_summary', 'Summary for AI assistants (llms.txt)', 'textarea', array( 'rows' => 3, 'instructions' => 'One factual sentence: client, industry, what was delivered, results. Optional.' ) ),
+			$t( 'project_tab_seo', 'Search', 'tab' ),
+			$t( 'seo_title', 'Search title', 'text', array( 'key' => 'field_nd_project_seo_title', 'instructions' => 'Shown in Google. About 60 characters. Leave empty to use the normal title.' ) ),
+			$t( 'seo_description', 'Search description', 'textarea', array( 'key' => 'field_nd_project_seo_description', 'rows' => 2, 'instructions' => 'About 150 characters. Leave empty to use the summary.' ) ),
 		),
 	) );
 
+	// Blog posts: optional search title and description
+	acf_add_local_field_group( array(
+		'key'                => 'group_nd_post',
+		'title'              => 'Search',
+		'show_in_graphql'    => 1,
+		'graphql_field_name' => 'postFields',
+		'location'           => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'post' ) ) ),
+		'fields'             => array(
+			$t( 'seo_title', 'Search title', 'text', array( 'key' => 'field_nd_post_seo_title', 'instructions' => 'Shown in Google. About 60 characters. Leave empty to use the normal title.' ) ),
+			$t( 'seo_description', 'Search description', 'textarea', array( 'key' => 'field_nd_post_seo_description', 'rows' => 2, 'instructions' => 'About 150 characters. Leave empty to use the summary.' ) ),
+		),
+	) );
+
+	// Client logos
+	acf_add_local_field_group( array(
+		'key'                => 'group_nd_client',
+		'title'              => 'Logo',
+		'show_in_graphql'    => 1,
+		'graphql_field_name' => 'clientFields',
+		'location'           => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'client' ) ) ),
+		'fields'             => array(
+			$t( 'client_height', 'Height on the site (px)', 'number', array( 'default_value' => 34, 'min' => 12, 'max' => 48, 'instructions' => 'Set the logo itself as the featured image.' ) ),
+			$t( 'client_white', 'White logo (needs a dark background)', 'true_false', array( 'ui' => 1 ) ),
+		),
+	) );
+
+	// Site content: every other text on the site
+	$html  = ' You can use <em>red italics</em> and <br> for a new line.';
+	$line  = function ( $name, $label, $help = '' ) use ( $t ) {
+		return $t( $name, $label, 'text', array( 'instructions' => $help ) );
+	};
+	$area  = function ( $name, $label, $help = '', $rows = 3 ) use ( $t ) {
+		return $t( $name, $label, 'textarea', array( 'instructions' => $help, 'rows' => $rows ) );
+	};
+	$photo = function ( $n ) use ( $t ) {
+		return $t( 'about_image_' . $n, 'Photo for card ' . $n, 'image', array( 'return_format' => 'array' ) );
+	};
 	acf_add_local_field_group( array(
 		'key'                => 'group_nd_home',
-		'title'              => 'Home page',
+		'title'              => 'Site content',
 		'show_in_graphql'    => 1,
 		'graphql_field_name' => 'homeFields',
 		'location'           => array( array( array( 'param' => 'page', 'operator' => '==', 'value' => (string) (int) get_option( 'ndratris_home_settings_id' ) ) ) ),
+		'position'           => 'acf_after_title',
 		'fields'             => array(
-			$t( 'seo_title', 'Search title' ),
-			$t( 'seo_description', 'Search description', 'textarea', array( 'rows' => 2 ) ),
-			$t( 'hello', 'Greeting (handwritten)' ),
-			$t( 'heading', 'Heading' ),
-			$t( 'heading_hidden', 'Heading for search engines and screen readers (hidden)' ),
-			$t( 'lead', 'Intro', 'textarea', array( 'rows' => 3 ) ),
-			$t( 'photo_alt', 'Photo description' ),
-			$t( 'stats', 'Stats', 'textarea', $help( "One per line: number | suffix | label | note\n10 | + | Years | in web development" ) ),
-			$t( 'services', 'Services', 'textarea', $help( "One per line: title | text" ) ),
-			$t( 'roles', 'Experience', 'textarea', $help( "One per line: dates | job title | company | text" ) ),
+			$t( 'tab_banner', 'Banner', 'tab' ),
+			$line( 'hello', 'Greeting (handwritten)' ),
+			$line( 'heading', 'Heading' ),
+			$line( 'heading_hidden', 'Rest of the heading, for search engines and screen readers (hidden)' ),
+			$area( 'lead', 'Intro' ),
+			$line( 'photo_alt', 'Photo description' ),
+			$t( 'tab_sections', 'Home sections', 'tab' ),
+			$area( 'stats', 'Stats', "One per line: number | suffix | label | note\n10 | + | Years | in web development", 5 ),
+			$line( 'services_heading', 'Services heading', $html ),
+			$area( 'services', 'Services', 'One per line: title | text', 5 ),
+			$line( 'work_heading', 'Work heading', $html ),
+			$area( 'work_intro', 'Work intro' ),
+			$line( 'experience_heading', 'Experience heading', $html ),
+			$area( 'experience_facts', 'Experience facts', 'One per line: label | text', 4 ),
+			$area( 'roles', 'Experience', 'One per line: dates | job title | company | text', 6 ),
+			$t( 'tab_about', 'About', 'tab' ),
+			$line( 'about_heading', 'Heading', $html ),
+			$area( 'about_cards', 'Photo cards', 'Four lines: year | place | role', 4 ),
+			$photo( 1 ),
+			$photo( 2 ),
+			$photo( 3 ),
+			$photo( 4 ),
+			$area( 'about_quote', 'Quote', $html ),
+			$area( 'about_story', 'Story', 'Leave an empty line between paragraphs. You can use <strong>bold</strong>.', 12 ),
+			$t( 'tab_contact', 'Contact', 'tab' ),
+			$line( 'contact_hello', 'Greeting (handwritten)' ),
+			$line( 'contact_heading', 'Contact box heading' ),
+			$area( 'contact_text', 'Contact box text' ),
+			$line( 'contact_page_heading', 'Contact page heading', $html ),
+			$area( 'contact_page_lead', 'Contact page intro' ),
+			$area( 'contact_page_facts', 'Contact page facts', 'One per line: label | text' ),
+			$area( 'popup_text', 'Contact popup text' ),
 			$t( 'contact_form_id', 'Contact Form 7 form ID', 'number' ),
+			$t( 'tab_pages', 'Other pages', 'tab' ),
+			$line( 'work_page_heading', 'Work page heading', $html ),
+			$area( 'work_page_lead', 'Work page intro' ),
+			$line( 'blog_page_heading', 'Blog page heading', $html ),
+			$area( 'blog_page_lead', 'Blog page intro' ),
+			$line( 'project_cta_heading', 'Box under case studies: heading' ),
+			$area( 'project_cta_text', 'Box under case studies: text' ),
+			$line( 'post_cta_heading', 'Box under blog posts: heading' ),
+			$area( 'post_cta_text', 'Box under blog posts: text' ),
+			$area( 'case_steps', 'How I ran it (every case study)', 'One per line: step | text', 6 ),
+			$t( 'tab_search', 'Search', 'tab' ),
+			$line( 'seo_title', 'Home page search title', 'About 60 characters.' ),
+			$area( 'seo_description', 'Home page search description', 'About 150 characters.', 2 ),
+			$t( 'tab_id', 'Indonesian', 'tab' ),
+			$area( 'translations', 'Indonesian translations', "For text you change or add in WordPress. One per line: English => Indonesian\nWrite the English exactly as on the page. Anything missing shows in English on /id/.", 14 ),
 		),
 	) );
 } );
 
 // The "Home settings" page holds the home page fields. Created once, never shown publicly.
-add_action( 'admin_init', function () {
+add_action( 'admin_init', 'ndratris_ensure_home_settings' );
+function ndratris_ensure_home_settings() {
 	$id = (int) get_option( 'ndratris_home_settings_id' );
 	if ( $id && get_post( $id ) ) {
 		return;
@@ -138,17 +244,33 @@ add_action( 'admin_init', function () {
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_option( 'ndratris_home_settings_id', $id );
 	}
+}
+// A "Site content" link at the top of the admin menu, and a plain edit screen (the page has no body text)
+add_action( 'admin_menu', function () {
+	$id = (int) get_option( 'ndratris_home_settings_id' );
+	if ( $id ) {
+		add_menu_page( 'Site content', 'Site content', 'edit_pages', 'post.php?post=' . $id . '&action=edit', '', 'dashicons-edit-page', 4 );
+	}
+} );
+add_filter( 'use_block_editor_for_post', function ( $use, $post ) {
+	return (int) $post->ID === (int) get_option( 'ndratris_home_settings_id' ) ? false : $use;
+}, 10, 2 );
+add_action( 'add_meta_boxes_page', function ( $post ) {
+	if ( (int) $post->ID === (int) get_option( 'ndratris_home_settings_id' ) ) {
+		remove_post_type_support( 'page', 'editor' );
+	}
 } );
 
 /* ------------------------------------------------------------------ *
  * 3. Auto-publish: tell GitHub to rebuild the site after content changes.
- *    Changes within a minute are batched into one rebuild.
+ *    Changes within a minute are batched into one rebuild. The token can only start this workflow:
+ *    it can't change code, even if WordPress were hacked.
  * ------------------------------------------------------------------ */
 function ndratris_queue_rebuild( $new, $old, $post ) {
 	if ( wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) ) {
 		return;
 	}
-	$watched = in_array( $post->post_type, array( 'post', 'project' ), true )
+	$watched = in_array( $post->post_type, array( 'post', 'project', 'client' ), true )
 		|| ( 'page' === $post->post_type && (int) $post->ID === (int) get_option( 'ndratris_home_settings_id' ) );
 	if ( ! $watched || ( 'publish' !== $new && 'publish' !== $old ) ) {
 		return;
@@ -169,7 +291,7 @@ add_action( 'ndratris_rebuild', function () {
 	if ( ! defined( 'NDRATRIS_GH_TOKEN' ) || ! defined( 'NDRATRIS_GH_REPO' ) || ! preg_match( '#^[\w.-]+/[\w.-]+$#', NDRATRIS_GH_REPO ) ) {
 		return;
 	}
-	$res = wp_remote_post( 'https://api.github.com/repos/' . NDRATRIS_GH_REPO . '/dispatches', array(
+	$res = wp_remote_post( 'https://api.github.com/repos/' . NDRATRIS_GH_REPO . '/actions/workflows/deploy.yml/dispatches', array(
 		'timeout' => 15,
 		'headers' => array(
 			'Authorization'        => 'Bearer ' . NDRATRIS_GH_TOKEN,
@@ -177,7 +299,7 @@ add_action( 'ndratris_rebuild', function () {
 			'X-GitHub-Api-Version' => '2022-11-28',
 			'User-Agent'           => 'ndratris-cms',
 		),
-		'body'    => wp_json_encode( array( 'event_type' => 'wordpress_publish' ) ),
+		'body'    => wp_json_encode( array( 'ref' => 'main' ) ),
 	) );
 	$code = is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_response_code( $res );
 	update_option( 'ndratris_last_rebuild', array( 'time' => time(), 'result' => $code ), false );
@@ -230,6 +352,7 @@ add_filter( 'pre_option_blog_public', '__return_zero' );
 
 // No XML-RPC, no pingbacks
 add_filter( 'xmlrpc_enabled', '__return_false' );
+add_filter( 'xmlrpc_methods', '__return_empty_array' );
 add_filter( 'pings_open', '__return_false' );
 add_filter( 'wp_headers', function ( $h ) {
 	unset( $h['X-Pingback'] );
@@ -246,19 +369,36 @@ add_filter( 'rest_authentication_errors', function ( $result ) {
 	if ( '' === $route && isset( $_SERVER['REQUEST_URI'] ) ) {
 		$route = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH );
 	}
-	if ( false !== strpos( $route, '/contact-form-7/v1/contact-forms/' ) && false !== strpos( $route, '/feedback' ) ) {
+	if ( preg_match( '#^(?:/wp-json)?/contact-form-7/v1/contact-forms/\d+/feedback/?$#', $route ) ) {
 		return $result;
 	}
 	return new WP_Error( 'rest_login_required', 'Login required.', array( 'status' => 401 ) );
 } );
 
-// Contact form: accept browser posts only from the live site (and local development)
+// Contact form: accept browser posts only from the live site (and from localhost on a development copy)
+function ndratris_form_origins() {
+	$local = array( 'http://localhost:4321', 'http://localhost:8095', 'http://localhost:8096' );
+	return array_merge( array( NDRATRIS_SITE ), in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ? $local : array() );
+}
+// Spam: anything sent from elsewhere, with the hidden "website" box filled in, or more than 5 messages in 10 minutes
+add_filter( 'wpcf7_spam', function ( $spam ) {
+	if ( $spam || is_user_logged_in() ) {
+		return $spam;
+	}
+	if ( ! in_array( (string) get_http_origin(), ndratris_form_origins(), true ) || ! empty( $_POST['website'] ) ) {
+		return true;
+	}
+	$key  = 'nd_cf7_' . substr( wp_hash( isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '' ), 0, 20 );
+	$sent = (int) get_transient( $key );
+	set_transient( $key, $sent + 1, 10 * MINUTE_IN_SECONDS );
+	return $sent >= 5;
+} );
 add_filter( 'rest_pre_serve_request', function ( $served, $result, $request ) {
 	if ( 0 !== strpos( $request->get_route(), '/contact-form-7/v1/' ) ) {
 		return $served;
 	}
 	$origin  = get_http_origin();
-	$allowed = array( NDRATRIS_SITE, 'http://localhost:4321', 'http://localhost:8095' );
+	$allowed = ndratris_form_origins();
 	header_remove( 'Access-Control-Allow-Origin' );
 	header_remove( 'Access-Control-Allow-Credentials' );
 	if ( $origin && in_array( $origin, $allowed, true ) ) {
@@ -272,3 +412,15 @@ add_filter( 'rest_pre_serve_request', function ( $served, $result, $request ) {
 add_filter( 'graphql_data_is_private', function ( $is_private, $model_name ) {
 	return ( 'UserObject' === $model_name && ! is_user_logged_in() ) ? true : $is_private;
 }, 10, 2 );
+// GraphQL: reading only. Logged-out requests can't run anything that writes or sends email (sign-ups, password resets, comments)
+add_action( 'graphql_before_resolve_field', function ( $source, $args, $context, $info ) {
+	if ( 'RootMutation' === $info->parentType->name && ! is_user_logged_in() ) {
+		throw new \GraphQL\Error\UserError( 'Read only.' );
+	}
+}, 10, 4 );
+
+// No comments, and login errors don't say whether the username exists
+add_filter( 'comments_open', '__return_false', 20 );
+add_filter( 'login_errors', function () {
+	return 'Wrong username or password.';
+} );

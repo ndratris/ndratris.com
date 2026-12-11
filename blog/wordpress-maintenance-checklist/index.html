@@ -106,7 +106,15 @@
     <a href="/" class="logo" aria-label="ndratris, home">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="/#help">Services</a>
-      <a href="/#work">Work</a>
+      <div class="has-sub">
+        <a href="/#work">Work</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Show projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub-menu" id="workMenu">
+          <a href="/work/articus-finance/">Articus Finance</a>
+          <a href="/work/quantifeed/">Quantifeed</a>
+          <a href="/work/good-city-foundation/">Good City Foundation</a>
+        </div>
+      </div>
       <a href="/#about">About</a>
       <a href="/#experience">Experience</a>
       <a href="/blog/">Blog</a>
@@ -173,25 +181,10 @@
   </article>
   <section class="blog-list more">
     <div class="container">
-      <h2 class="eyebrow">Keep reading</h2>
-      <div class="post-grid row row-cols-1 row-cols-md-2" data-stagger>
-      <div class="col">
-      <a class="post-card h-100" href="/blog/hubspot-to-wordpress-migration-checklist/">
-        <div class="post-meta"><span class="tag">CMS migration</span><time datetime="2026-12-09">9 December 2026</time><span>2 min read</span></div>
-        <h3>HubSpot to WordPress migration: a practical checklist</h3>
-        <p>A step-by-step checklist for moving a website from HubSpot CMS to WordPress without losing forms, SEO rankings or lead data.</p>
-        <span class="post-more">Read article <span aria-hidden="true">→</span></span>
-      </a>
-      </div>
-      <div class="col">
-      <a class="post-card h-100" href="/blog/how-to-scope-a-wordpress-project/">
-        <div class="post-meta"><span class="tag">Project delivery</span><time datetime="2026-12-09">9 December 2026</time><span>2 min read</span></div>
-        <h3>How to scope a WordPress project so it ships on time</h3>
-        <p>Most late web projects were late on day one. Here is how to scope a WordPress build with clear requirements, acceptance criteria and realistic timelines.</p>
-        <span class="post-more">Read article <span aria-hidden="true">→</span></span>
-      </a>
-      </div>
-      </div>
+        <nav class="prev-next reveal" aria-label="More articles">
+          <a class="pn-link" rel="prev" href="/blog/how-to-scope-a-wordpress-project/"><div class="pn-label"><i class="pn-arrow" aria-hidden="true">←</i><div>Previous article</div></div><div class="pn-title">How to scope a WordPress project so it ships on time</div></a>
+          <a class="pn-link pn-next" rel="next" href="/blog/hubspot-to-wordpress-migration-checklist/"><div class="pn-label"><div>Next article</div><i class="pn-arrow" aria-hidden="true">→</i></div><div class="pn-title">HubSpot to WordPress migration: a practical checklist</div></a>
+        </nav>
     </div>
   </section>
 </main>

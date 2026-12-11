@@ -1,15 +1,15 @@
 ---
 // Home page. Hero, client logos, stats, services and experience come from WordPress "Home" settings;
-// project cards come from the "project" post type. The about and contact sections are static partials.
+// project cards come from the "project" post type. All other text comes from "Site content".
 import Footer from "../components/Footer.astro";
-import ContactForm from "../components/ContactForm.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { home, projects } from "../lib/data";
+import { home, projects, text, rows } from "../lib/data";
 import { ASSETS, partial } from "../lib/util";
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const head = partial("home-head").replace("%%ASSETS%%", ASSETS)
   .replace("%%TITLE%%", attr(home.seo.title)).replace("%%DESCRIPTION%%", attr(home.seo.description));
-const [contactBefore, contactAfter] = partial("contact").split("%%FORM%%");
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 <html lang="en">
@@ -63,7 +63,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <div class="container"><div class="row split help-grid">
       <div class="col-lg-5 reveal">
         <div class="eyebrow">Start here</div>
-        <h2 class="title">How I<br>can <em>help</em></h2>
+        <h2 class="title" set:html={text("services_heading")} />
       </div>
       <div class="col-lg-7"><div class="help-list" data-stagger>
 {home.services.map((s, i) => (
@@ -79,25 +79,30 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <!-- WORK -->
   <section id="work" class="work">
     <div class="container">
-      <Fragment set:html={partial("work-head")} /><div class="work-grid row">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Selected work</div>
+          <h2 class="title" set:html={text("work_heading")} />
+        </div>
+        <div><p set:html={text("work_intro")} /><a class="see-all" href="/work/">See all case studies →</a></div>
+      </div>
+      <div class="work-grid row">
 {projects.map(p => <ProjectCard p={p} />)}
       </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <Fragment set:html={partial("about")} />
+  <About />
 
   <!-- EXPERIENCE -->
   <section id="experience" class="exp">
     <div class="container"><div class="row split exp-grid">
       <div class="col-lg-5 reveal">
         <div class="eyebrow">Experience</div>
-        <h2 class="title">Ten years<br>on the <em>web</em></h2>
+        <h2 class="title" set:html={text("experience_heading")} />
         <div class="meta-list">
-          <div><b>Based in</b>Lombok, Indonesia</div>
-          <div><b>Open to</b>Remote or hybrid in Indonesia, Singapore, Malaysia &amp; APAC, plus relocation for the right role</div>
-          <div><b>Languages</b>Bahasa Indonesia (native), English (professional), Bahasa Melayu (conversational)</div>
+{rows("experience_facts").map(([label, value]) => <div><b set:html={label} /><Fragment set:html={value} /></div>)}
         </div>
       </div>
       <div class="col-lg-7">
@@ -109,7 +114,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   </section>
 
   <!-- CTA -->
-  <Fragment set:html={contactBefore} /><ContactForm /><Fragment set:html={contactAfter} />
+  <Contact />
 </main>
 
 <Footer modal={false} />

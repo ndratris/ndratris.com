@@ -48,7 +48,15 @@
   <div class="container nav">
     <a href="/id/" class="logo" aria-label="ndratris, beranda">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Utama">
-      <a href="/id/#help">Layanan</a> <a href="/id/#work">Proyek</a> <a href="/id/#about">Tentang</a> <a href="/id/#experience">Pengalaman</a> <a href="/id/blog/">Blog</a> <a href="/id/#contact" class="btn copy-btn">Kontak</a>
+      <a href="/id/#help">Layanan</a>
+      <div class="has-sub">
+        <a href="/id/#work">Proyek</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Tampilkan proyek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub-menu" id="workMenu">
+          <a href="/id/work/articus-finance/">Articus Finance</a> <a href="/id/work/quantifeed/">Quantifeed</a> <a href="/id/work/good-city-foundation/">Good City Foundation</a>
+        </div>
+      </div>
+      <a href="/id/#about">Tentang</a> <a href="/id/#experience">Pengalaman</a> <a href="/id/blog/">Blog</a> <a href="/id/#contact" class="btn copy-btn">Kontak</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-switch" role="group" aria-label="Bahasa"><a href="/blog/wordpress-maintenance-checklist/" hreflang="en" lang="en">EN</a><a href="/id/blog/wordpress-maintenance-checklist/" hreflang="id" lang="id" aria-current="true">ID</a></div>
@@ -111,23 +119,10 @@
   </article>
   <section class="blog-list more">
     <div class="container">
-      <h2 class="eyebrow">Baca juga</h2>
-      <div class="post-grid row row-cols-1 row-cols-md-2" data-stagger>
-      <div class="col">
-      <a class="post-card h-100" href="/id/blog/hubspot-to-wordpress-migration-checklist/">
-        <div class="post-meta"><span class="tag">Migrasi CMS</span><time datetime="2026-12-09">9 Desember 2026</time><span>2 menit baca</span></div>
-        <h3>Migrasi HubSpot ke WordPress: daftar periksa praktis</h3>
-        <p>Daftar periksa langkah demi langkah untuk memindahkan situs dari HubSpot CMS ke WordPress tanpa kehilangan formulir, peringkat SEO, atau data leads.</p>
-        <span class="post-more">Baca artikel <span aria-hidden="true">→</span></span> </a>
-      </div>
-      <div class="col">
-      <a class="post-card h-100" href="/id/blog/how-to-scope-a-wordpress-project/">
-        <div class="post-meta"><span class="tag">Pengelolaan proyek</span><time datetime="2026-12-09">9 Desember 2026</time><span>2 menit baca</span></div>
-        <h3>Cara menyusun scope proyek WordPress agar selesai tepat waktu</h3>
-        <p>Banyak proyek web yang terlambat sebenarnya sudah terlambat sejak hari pertama. Begini cara menyusun scope proyek WordPress dengan kebutuhan yang jelas, kriteria penerimaan, dan timeline yang realistis.</p>
-        <span class="post-more">Baca artikel <span aria-hidden="true">→</span></span> </a>
-      </div>
-      </div>
+        <nav class="prev-next reveal" aria-label="Artikel lainnya">
+          <a class="pn-link" rel="prev" href="/id/blog/how-to-scope-a-wordpress-project/"><div class="pn-label"><i class="pn-arrow" aria-hidden="true">←</i><div>Artikel sebelumnya</div></div><div class="pn-title">Cara menyusun scope proyek WordPress agar selesai tepat waktu</div></a>
+          <a class="pn-link pn-next" rel="next" href="/id/blog/hubspot-to-wordpress-migration-checklist/"><div class="pn-label"><div>Artikel berikutnya</div><i class="pn-arrow" aria-hidden="true">→</i></div><div class="pn-title">Migrasi HubSpot ke WordPress: daftar periksa praktis</div></a>
+        </nav>
     </div>
   </section>
 </main>

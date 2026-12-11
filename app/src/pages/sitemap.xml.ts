@@ -7,9 +7,10 @@ export const GET = () => {
   const urls: [string, string, string, string?][] = [
     [`${SITE}/`, today, "1.0", `${SITE}/assets/hendra.jpg`],
     [`${SITE}/blog/`, newest, "0.8"],
-    ...posts.map(p => [`${SITE}/blog/${p.slug}/`, p.date.slice(0, 10), "0.7"] as [string, string, string]),
+    ...posts.map(p => [`${SITE}/blog/${p.slug}/`, (p.modified || p.date).slice(0, 10), "0.7"] as [string, string, string]),
     [`${SITE}/work/`, today, "0.9"],
-    ...projects.map(p => [`${SITE}/work/${p.slug}/`, today, "0.8", p.image ? SITE + p.image : undefined] as [string, string, string, string?]),
+    [`${SITE}/contact/`, today, "0.8"],
+    ...projects.map(p => [`${SITE}/work/${p.slug}/`, (p.modified || today).slice(0, 10), "0.8", p.image ? SITE + p.image : undefined] as [string, string, string, string?]),
   ];
   const body = urls.map(([loc, mod, pr, img]) => `  <url>
     <loc>${loc}</loc>

@@ -28,20 +28,27 @@ ErrorDocument 404 /404.html
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-3ukjHAc38XeRYUHkoHEdEYiOyu/pUPwJaRNbtBNyXvA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cms.ndratris.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
   Header unset X-Powered-By
 
-  # Caching: pages always revalidate; fonts and images for 30 days; CSS and JS for a day
+  # Caching: pages always revalidate; images for 30 days. CSS, JS (hashed names) and fonts for a year:
+  # a change gets a new file name, so visitors never see an old style with a new page.
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(woff2|jpg|jpeg|png|webp|avif|svg|ico|gif)$">
+  <FilesMatch "\.(jpg|jpeg|png|webp|avif|svg|ico|gif)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
-  <FilesMatch "\.(css|js|webmanifest)$">
-    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.webmanifest$">
+    Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
 </IfModule>
 
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/javascript text/javascript application/xml application/rss+xml application/manifest+json image/svg+xml
+</IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/xml application/rss+xml application/manifest+json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/xml application/rss+xml application/manifest+json image/svg+xml
 </IfModule>
 
 AddType application/manifest+json .webmanifest

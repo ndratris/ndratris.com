@@ -26,17 +26,19 @@ define( 'WP_AUTO_UPDATE_CORE', 'minor' );
 
 ## 2. Import the current content
 
-The import copies the 6 projects, 3 blog posts and the home page text into WordPress, including images taken from the live site:
+The import copies everything on the site into WordPress: 6 projects, 3 blog posts, the client logos, and the text and photos of every page. Run it from a copy of this project on the server, so it can use the images in `assets/` (otherwise it takes them from the live site):
 
 ```bash
-wp eval-file import-seed.php /path/to/app/src/data
+wp eval-file /path/to/ndratris.com/cms/import-seed.php /path/to/ndratris.com/app/src/data
 ```
 
-Afterwards: **Projects** lists the case studies, **Posts** has the blog, and **Pages → Home settings** holds the home page text, stats, services and experience.
+Run it once. Running it again puts the original text back over your edits.
+
+Afterwards: **Site content** holds the text of every page, **Projects** lists the case studies, **Client logos** is the moving strip under the banner, and **Posts** has the blog.
 
 ## 3. Connect GitHub
 
-1. Create a fine-grained GitHub token: only the `ndratris/ndratris.com` repository, permission **Contents: Read and write**. Put it in `wp-config.php` as `NDRATRIS_GH_TOKEN`. WordPress uses it only to say "rebuild now".
+1. Create a fine-grained GitHub token: only the `ndratris/ndratris.com` repository, permission **Actions: Read and write** (not Contents, so the token can't change code). Put it in `wp-config.php` as `NDRATRIS_GH_TOKEN`. WordPress uses it only to say "rebuild now".
 2. Create an SSH key for deploys and add the public half to IDCloudHost (cPanel → SSH Access → Manage SSH Keys → Import, then Authorize).
 3. In the GitHub repository, go to **Settings → Environments → production** and add:
 
@@ -47,15 +49,17 @@ Afterwards: **Projects** lists the case studies, **Posts** has the blog, and **P
 | `SSH_HOST`, `SSH_USER`, `SSH_PORT` | secrets | from cPanel |
 | `DEPLOY_PATH` | secret | the absolute path of `ndratris.com`'s `public_html` |
 | `WP_GRAPHQL_URL` | variable | `https://cms.ndratris.com/graphql` |
-| `CF7_FORM_ID` | variable | the contact form ID (optional; the Home settings field wins) |
+| `CF7_FORM_ID` | variable | the contact form ID (optional; the Site content field wins) |
 | `DEPLOY_ENABLED` | repository variable | `true`, once everything above is set |
 
 Deploys stay switched off until `DEPLOY_ENABLED` is `true`.
 
 ## 4. Day to day
 
+- **Change text on a page:** Site content in the left menu. The tabs follow the site: Banner, Home sections, About, Contact, Other pages, Search, Indonesian. A field left empty shows the original text.
+- **Add a client logo:** Client logos → Add. The title is the client's name and the featured image is the logo (PNG, JPG or WebP; SVG isn't accepted).
 - **Add a project:** Projects → Add new project. Fill in the Card tab (that's the card on the home page and `/work/`), then the Case study tab (the project's own page). Set **Order** under Page Attributes: lower numbers come first. Publish, and about two minutes later the site has a new `/work/your-project/` page, a card on the home page and `/work/`, a sitemap entry and a line in `llms.txt`.
-- **Write a post:** Posts → Add new. The excerpt is the card text and search description; the first category is the tag.
+- **Write a post:** Posts → Add new. The excerpt is the card text and search description; the first category is the tag. Pictures in the post are copied to the site and converted to WebP. A featured image becomes the picture shown when the post is shared. Videos and other embeds are removed.
 - **Rebuild by hand:** the **Rebuild site** button in the admin bar. It also shows the result of the last rebuild (204 means GitHub accepted it).
 - If a build fails (WordPress down, a required field empty), the live site doesn't change. The failure shows in GitHub → Actions.
 
@@ -63,14 +67,16 @@ List fields (facts, phases, results, stats) are plain text with one item per lin
 
 ## 5. Indonesian pages
 
-The `/id/` pages are translated from `tools/i18n/id.json`. New WordPress text appears in English on the Indonesian pages until it's added there: run `python3 tools/i18n/i18n.py extract --root app/dist` after a build to list what's missing.
+The `/id/` pages are translated from `tools/i18n/id.json`. Text you change or add in WordPress appears in English there until you translate it: **Site content → Indonesian**, one line each, `English => Indonesian`. To list what's missing, run `python3 tools/i18n/i18n.py extract --root app/dist` after a build.
 
 ## What the plugin locks down
 
 - Visiting `cms.ndratris.com` sends visitors to `ndratris.com`. Every CMS response is `noindex`.
 - No XML-RPC or pingbacks; the WordPress version is hidden.
 - Logged-out visitors can't use the REST API except to send the contact form, and the form only accepts posts from `ndratris.com` (and `localhost` for development).
-- GraphQL hides user details from logged-out requests.
+- The contact form rejects messages with the hidden spam field filled in, and more than 5 messages in 10 minutes from one address.
+- GraphQL hides user details from logged-out requests and only lets them read.
+- Everything typed in WordPress is cleaned during the build: no scripts, iframes, styles or `javascript:` links reach the site, even if the CMS is hacked.
 - The build only downloads images from `cms.ndratris.com`, drops links that aren't `http(s)` or site paths, and refuses to publish an empty `/work/` or `/blog/`.
 
 Also worth adding: a security plugin with login rate limiting (Wordfence or Limit Login Attempts Reloaded) and two-factor login for your account.

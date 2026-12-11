@@ -119,7 +119,15 @@
     <a href="/" class="logo" aria-label="ndratris, home">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="/#help">Services</a>
-      <a href="/#work">Work</a>
+      <div class="has-sub">
+        <a href="/#work">Work</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Show projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub-menu" id="workMenu">
+          <a href="/work/articus-finance/">Articus Finance</a>
+          <a href="/work/quantifeed/">Quantifeed</a>
+          <a href="/work/good-city-foundation/">Good City Foundation</a>
+        </div>
+      </div>
       <a href="/#about">About</a>
       <a href="/#experience">Experience</a>
       <a href="/blog/">Blog</a>
@@ -141,59 +149,57 @@
       <p class="lead">Fintech, eyewear, sustainable materials, finance, e-commerce and non-profit work, for clients in Hong Kong, the UK, APAC and beyond. Most were delivered with the team at Taksu Digital, where I handled web development, project management and basic SEO. For Good City Foundation, I led the web development team as a freelancer.</p>
     </div>
   </section>
-  <section class="work work-page">
-    <div class="container">
-      <div class="work-grid row">
-        <div class="col-12 col-lg-6">
-        <article class="card lg dark h-100 reveal" data-img data-bg="/assets/work/quantifeed.jpg">
-          <span class="tag">Fintech · Hong Kong</span>
-          <h2><a class="card-link" href="/work/quantifeed/">Quantifeed</a></h2>
-          <p>New B2B website for a wealth-management fintech, launched in 3 months, plus ongoing maintenance and three new language sections.</p>
-          <span class="card-more">View case study <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12 col-lg-6">
-        <article class="card lg accent h-100 reveal" data-img data-bg="/assets/work/articus.jpg">
-          <span class="tag">Finance · London</span>
-          <h2><a class="card-link" href="/work/articus-finance/">Articus Finance</a></h2>
-          <p>HubSpot to WordPress migration and a new .com domain for a London mortgage broker, with traffic held steady.</p>
-          <span class="card-more">View case study <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12">
-        <article class="card xl dark h-100 reveal" data-img data-bg="/assets/work/good-city-foundation.jpg">
-          <span class="tag">Non-profit · Asia &amp; Africa</span>
-          <h2><a class="card-link" href="/work/good-city-foundation/">Good City Foundation</a></h2>
-          <p>As a freelancer, led the web development team for a non-profit that supports emerging cities across Asia and Africa.</p>
-          <span class="card-more">View case study <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12 col-lg-4">
-        <article class="card sm  h-100 reveal" data-img data-bg="/assets/work/bbase.jpg">
-          <span class="tag">Eyewear · Hong Kong</span>
-          <h2><a class="card-link" href="/work/bbase/">bbase Design Group</a></h2>
-          <p>Moved an eyewear designer and manufacturer from a hard-coded site to WordPress, with ongoing maintenance and hosting for Asia.</p>
-          <span class="card-more">View case study <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12 col-lg-4">
-        <article class="card sm  h-100 reveal" data-img data-bg="/assets/work/bowindex.jpg">
-          <span class="tag">Sustainable materials · B2B</span>
-          <h2><a class="card-link" href="/work/the-bow-index/">The Bow Index</a></h2>
-          <p>A new SEO-ready site for a sustainable eyewear-materials brand. Organic search traffic grew 24× in 7 months.</p>
-          <span class="card-more">View case study <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12 col-lg-4">
-        <article class="card sm  h-100 reveal" data-img data-bg="/assets/work/kandahemp.jpg">
-          <span class="tag">E-commerce</span>
-          <h2><a class="card-link" href="/work/kandahemp/">KandaHemp</a></h2>
-          <p>Directed WordPress &amp; WooCommerce delivery, issue resolution and performance optimisation for an online retailer.</p>
-          <span class="card-more">View case study <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
+  <section class="blog-list">
+    <div class="container"><div class="post-grid row row-cols-1 row-cols-md-2 row-cols-lg-3" data-stagger>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Fintech · Hong Kong</span></div>
+        <h2><a class="card-link" href="/work/quantifeed/">Quantifeed</a></h2>
+        <p>New B2B website for a wealth-management fintech, launched in 3 months, plus ongoing maintenance and three new language sections.</p>
+        <span class="post-more">View case study <span aria-hidden="true">→</span></span>
+      </article>
       </div>
-    </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Finance · London</span></div>
+        <h2><a class="card-link" href="/work/articus-finance/">Articus Finance</a></h2>
+        <p>HubSpot to WordPress migration and a new .com domain for a London mortgage broker, with traffic held steady.</p>
+        <span class="post-more">View case study <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Non-profit · Asia &amp; Africa</span></div>
+        <h2><a class="card-link" href="/work/good-city-foundation/">Good City Foundation</a></h2>
+        <p>As a freelancer, led the web development team for a non-profit that supports emerging cities across Asia and Africa.</p>
+        <span class="post-more">View case study <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Eyewear · Hong Kong</span></div>
+        <h2><a class="card-link" href="/work/bbase/">bbase Design Group</a></h2>
+        <p>Moved an eyewear designer and manufacturer from a hard-coded site to WordPress, with ongoing maintenance and hosting for Asia.</p>
+        <span class="post-more">View case study <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Sustainable materials · B2B</span></div>
+        <h2><a class="card-link" href="/work/the-bow-index/">The Bow Index</a></h2>
+        <p>A new SEO-ready site for a sustainable eyewear-materials brand. Organic search traffic grew 24× in 7 months.</p>
+        <span class="post-more">View case study <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">E-commerce</span></div>
+        <h2><a class="card-link" href="/work/kandahemp/">KandaHemp</a></h2>
+        <p>Directed WordPress &amp; WooCommerce delivery, issue resolution and performance optimisation for an online retailer.</p>
+        <span class="post-more">View case study <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+    </div></div>
   </section>
 </main>
 

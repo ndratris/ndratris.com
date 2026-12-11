@@ -122,7 +122,37 @@ def load():
     D = json.load(open(DICT)) if os.path.exists(DICT) else {}
     # Astro writes apostrophes as &#39; where Python wrote &#x27;: accept both spellings
     D.update({k.replace("&#x27;", "&#39;"): v.replace("&#x27;", "&#39;") for k, v in D.items() if "&#x27;" in k})
-    return D
+    # Translations typed in WordPress (Site content -> Indonesian), saved by app/scripts/fetch-cms.mjs. They win.
+    cms = os.path.join(os.path.dirname(__file__), "..", "..", "app", "src", "data", "cms", "translations.json")
+    if os.path.exists(cms):
+        D.update(json.load(open(cms)))
+    # WordPress turns straight quotes into curly ones, "--" into dashes and so on: match those too
+    plain = {}
+    for k, v in D.items():
+        plain.setdefault(canon(k), v)
+    return Dictionary(D, plain)
+
+
+def canon(s):
+    s = re.sub(r"&(?:#39|#x27|apos|#8217|#8216|rsquo|lsquo);|[\u2018\u2019]", "'", s)
+    s = re.sub(r"&(?:quot|#34|#8220|#8221|ldquo|rdquo);|[\u201c\u201d]", '"', s)
+    s = re.sub(r"&(?:#8211|#8212|ndash|mdash);|[\u2013\u2014]", "-", s)
+    s = s.replace("\u2026", "...").replace("&#8230;", "...").replace("\u00a0", " ").replace("&nbsp;", " ")
+    s = s.replace("&#038;", "&amp;")
+    # links: what counts is where they go, not target/rel
+    s = re.sub(r' (?:target|rel)="[^"]*"', "", re.sub(r"<br\s*/>", "<br>", s))
+    return norm(s)
+
+
+class Dictionary:
+    def __init__(self, exact, plain):
+        self.exact, self.plain = exact, plain
+
+    def __contains__(self, k):
+        return k in self.exact or canon(k) in self.plain
+
+    def __getitem__(self, k):
+        return self.exact[k] if k in self.exact else self.plain[canon(k)]
 
 
 def localise_href(h):

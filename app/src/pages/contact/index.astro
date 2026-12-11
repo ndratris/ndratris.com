@@ -1,0 +1,46 @@
+---
+// /contact/: the contact form, plus a link to the Google Maps listing for Ndratris Web Developer.
+import Base from "../../layouts/Base.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import { text, rows } from "../../lib/data";
+import { SITE, AUTHOR, crumbs } from "../../lib/util";
+const url = `${SITE}/contact/`;
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "ContactPage", "@id": `${url}#page`, url, name: "Contact Hendra Trisna", inLanguage: "en", about: AUTHOR },
+  crumbs([["Home", `${SITE}/`], ["Contact", url]])] };
+const listing = "https://www.google.com/maps/place/Ndratris+Web+Developer/@-8.631599,116.116696,17z/data=!4m6!3m5!1s0x2dcdc12abd7916e7:0xb6f54bbbcf297adf!8m2!3d-8.631599!4d116.116696!16s%2Fg%2F11gj0wjnmf";
+---
+<Base title="Contact | Hendra Trisna, Technical Project Manager" description="Get in touch with Hendra Trisna, Technical Project Manager in Lombok, Indonesia, about web delivery, WordPress builds, migrations and website maintenance." url={url} ogType="website" ld={ld} modal={false}>
+
+<main id="top">
+  <section class="blog-hero">
+    <div class="container reveal">
+      <div class="eyebrow">Contact</div>
+      <h1 class="title" set:html={text("contact_page_heading")} />
+      <p class="lead" set:html={text("contact_page_lead")} />
+    </div>
+  </section>
+
+  <section class="cta contact-main" id="contact">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div class="row split cta-row">
+          <div class="cta-intro col-lg-5">
+            <div class="hello" set:html={text("contact_hello")} />
+            <h2 set:html={text("contact_heading")} />
+            <p set:html={text("contact_text")} />
+            <div class="meta-list">
+{rows("contact_page_facts").map(([label, value]) => <div><b set:html={label} /><Fragment set:html={value} /></div>)}
+            </div>
+            <div class="hero-ctas">
+              <a href="#contactForm" class="btn btn-light" data-form-focus>Free consultation</a>
+              <a href={listing} target="_blank" rel="noopener" class="btn btn-ghost">Find me in Google Maps ↗</a>
+            </div>
+          </div>
+          <div class="col-lg-7"><ContactForm /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

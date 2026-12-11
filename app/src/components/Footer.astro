@@ -1,7 +1,9 @@
 ---
 import { partial } from "../lib/util";
+import { text } from "../lib/data";
 import ContactForm from "./ContactForm.astro";
-const [before, after] = partial("modal").split("%%FORM%%");
+const [before, after] = partial("modal").replace("%%HELLO%%", () => text("contact_hello")).replace("%%HEADING%%", () => text("contact_heading"))
+  .replace("%%TEXT%%", () => text("popup_text")).split("%%FORM%%");
 const { modal = true } = Astro.props;
 ---
 <Fragment set:html={partial("footer")} />

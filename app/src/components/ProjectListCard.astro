@@ -1,0 +1,14 @@
+---
+// Project card on /work/, in the same style as the blog cards (the home page uses ProjectCard)
+import type { Project } from "../lib/data";
+interface Props { p: Project }
+const { p } = Astro.props;
+---
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">{p.tag}</span></div>
+        <h2><a class="card-link" href={`/work/${p.slug}/`}>{p.name}</a></h2>
+        <p>{p.card}</p>
+        <span class="post-more">View case study <span aria-hidden="true">→</span></span>
+      </article>
+      </div>

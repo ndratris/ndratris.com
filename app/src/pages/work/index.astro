@@ -1,8 +1,8 @@
 ---
 // /work/: every project from WordPress (custom post type "project"), in menu order
 import Base from "../../layouts/Base.astro";
-import ProjectCard from "../../components/ProjectCard.astro";
-import { projects } from "../../lib/data";
+import ProjectListCard from "../../components/ProjectListCard.astro";
+import { projects, text } from "../../lib/data";
 import { SITE, AUTHOR, crumbs } from "../../lib/util";
 const url = `${SITE}/work/`;
 const ld = { "@context": "https://schema.org", "@graph": [
@@ -10,22 +10,20 @@ const ld = { "@context": "https://schema.org", "@graph": [
     mainEntity: { "@type": "ItemList", itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/work/${p.slug}/`, name: p.title || p.name })) } },
   crumbs([["Home", `${SITE}/`], ["Work", url]])] };
 ---
-<Base title="Projects & case studies | Hendra Trisna, Technical Project Manager" description="Case studies of web projects led by Hendra Trisna: fintech, eyewear, sustainable materials, mortgage broking, e-commerce and non-profit websites for clients in Hong Kong, the UK, APAC and beyond." url={url} ogType="website" ld={ld} image={`${SITE}/assets/og-image.jpg`}>
+<Base title="Web project case studies | Hendra Trisna" description="Case studies of web projects led by Hendra Trisna: fintech, eyewear, finance, e-commerce and non-profit websites for Hong Kong, the UK and APAC." url={url} ogType="website" ld={ld} image={`${SITE}/assets/og-image.jpg`}>
 
 <main id="top">
   <section class="blog-hero">
     <div class="container reveal">
       <div class="eyebrow">Selected work</div>
-      <h1 class="title">Projects I’ve <em>led</em></h1>
-      <p class="lead">Fintech, eyewear, sustainable materials, finance, e-commerce and non-profit work, for clients in Hong Kong, the UK, APAC and beyond. Most were delivered with the team at Taksu Digital, where I handled web development, project management and basic SEO. For Good City Foundation, I led the web development team as a freelancer.</p>
+      <h1 class="title" set:html={text("work_page_heading")} />
+      <p class="lead" set:html={text("work_page_lead")} />
     </div>
   </section>
-  <section class="work work-page">
-    <div class="container">
-      <div class="work-grid row">
-{projects.map(p => <ProjectCard p={p} hl="h2" />)}
-      </div>
-    </div>
+  <section class="blog-list">
+    <div class="container"><div class="post-grid row row-cols-1 row-cols-md-2 row-cols-lg-3" data-stagger>
+{projects.map(p => <ProjectListCard p={p} />)}
+    </div></div>
   </section>
 </main>
 </Base>

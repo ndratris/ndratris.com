@@ -1,25 +1,26 @@
 ---
 // /work/{slug}/: one case study per WordPress project. A new project in WordPress becomes a new page here.
 import Base from "../../../layouts/Base.astro";
-import { projects } from "../../../lib/data";
-import { SITE, AUTHOR, crumbs } from "../../../lib/util";
+import Cta from "../../../components/Cta.astro";
+import PrevNext from "../../../components/PrevNext.astro";
+import { projects, rows } from "../../../lib/data";
+import { SITE, AUTHOR, crumbs, escapeHtml, pageTitle } from "../../../lib/util";
 export function getStaticPaths() {
   return projects.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
 }
 const { i } = Astro.props as { i: number };
 const p = projects[i];
-const nxt = projects[(i + 1) % projects.length];
 const t = p.title || p.name;
 const url = `${SITE}/work/${p.slug}/`;
 const img = p.image ? `${SITE}${p.image}` : `${SITE}/assets/og-image.jpg`;
 const ld = { "@context": "https://schema.org", "@graph": [
   { "@type": "CreativeWork", "@id": `${url}#case`, url, name: `${t} case study`, headline: `${t}: case study`,
-    description: p.summary, image: img, inLanguage: "en", genre: "Case study", keywords: p.focus.join(", "),
+    description: p.summary, image: img, ...(p.modified && { dateModified: p.modified.slice(0, 10) }), inLanguage: "en", genre: "Case study", keywords: p.focus.join(", "),
     author: AUTHOR, creator: AUTHOR, about: { "@type": "Thing", name: t } },
   crumbs([["Home", `${SITE}/`], ["Work", `${SITE}/work/`], [t, url]])] };
 const hasResults = p.results.length || p.extra_results.length;
 ---
-<Base title={`${t} case study | Hendra Trisna`} description={p.summary} url={url} ogType="article" ld={ld} image={img}>
+<Base title={p.seo?.title || pageTitle(`${t} case study`)} description={p.seo?.description || p.summary} url={url} ogType="article" ld={ld} image={img}>
 
 <main id="top">
   <article class="case">
@@ -69,11 +70,7 @@ const hasResults = p.results.length || p.extra_results.length;
           <div class="case-block reveal">
             <h2 class="eyebrow">How I ran it</h2>
             <ol class="case-steps" data-stagger>
-              <li><b>Understand the goal.</b> Clarify what the business needs and agree on priorities with stakeholders.</li>
-              <li><b>Scope it clearly.</b> Turn requests into tasks with acceptance criteria the team can build and test.</li>
-              <li><b>Build and coordinate.</b> Develop the site and keep designers, developers and the client aligned with regular updates.</li>
-              <li><b>QA before launch.</b> Test functionality, responsiveness, speed and SEO basics before anything goes live.</li>
-              <li><b>Launch and support.</b> Check release readiness, deploy, then monitor and improve.</li>
+{rows("case_steps").map(([step, detail]) => <li><b set:html={step} />{" "}<Fragment set:html={detail} /></li>)}
             </ol>
           </div>
           <div class="case-block reveal">
@@ -87,14 +84,8 @@ const hasResults = p.results.length || p.extra_results.length;
 
     <section class="case-nav">
       <div class="container">
-        <a class="case-next reveal" href={`/work/${nxt.slug}/`}>
-          <span class="eyebrow">Next project</span>
-          <span class="case-next-title">{nxt.title || nxt.name} <span aria-hidden="true">→</span></span>
-        </a>
-        <aside class="post-cta reveal">
-          <div><div class="hello">Let’s talk,</div><h2>Planning something similar?</h2><p>Tell me about your project and I’ll help you scope it.</p></div>
-          <a href="/#contact" class="btn btn-accent" data-contact-open>Start a conversation</a>
-        </aside>
+        <PrevNext kind="project" index={i} items={projects.map(x => ({ href: `/work/${x.slug}/`, title: escapeHtml(x.title || x.name) }))} />
+        <Cta kind="project" />
       </div>
     </section>
   </article>

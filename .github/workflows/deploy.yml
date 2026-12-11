@@ -1,13 +1,12 @@
 # Build the Astro site from WordPress and upload it to IDCloudHost.
-# Runs on push to main, on demand, and when WordPress sends "wordpress_publish" (see cms/ndratris-headless.php).
+# Runs on push to main, by hand, and when WordPress asks for a rebuild (see cms/ndratris-headless.php).
+# Actions are pinned to exact commits, so a hijacked tag can't run in the deploy.
 name: Build and deploy
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  repository_dispatch:
-    types: [wordpress_publish]
 
 permissions:
   contents: read
@@ -25,17 +24,17 @@ jobs:
     timeout-minutes: 15
     environment: production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: app/package-lock.json
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
@@ -67,7 +66,7 @@ jobs:
           # Pinned host key: the upload stops if the server's identity ever changes
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           rsync -rlz --checksum --delete-after --delay-updates \
-            --filter='P .well-known/' --filter='P cgi-bin/' \
+            --filter='P .well-known/' --filter='P cgi-bin/' --filter='P /cms/' --filter='P /cms.*/' \
             --chmod=D755,F644 \
             -e "ssh -i ~/.ssh/deploy_key -p ${SSH_PORT:-22} -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes" \
             app/dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"

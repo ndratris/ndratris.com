@@ -1,47 +1,51 @@
 // Shared script for ndratris.com pages
+document.documentElement.classList.add("js-ready"); // turns off the CSS fallback that shows everything if this file fails
 const IS_ID = document.documentElement.lang === "id";
 const t = (en, id) => (IS_ID ? id : en);
 
-// Hover roll on the header Contact button and the contact form Send button: split the label into letters
-// (screen readers still get the plain text)
-document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
+// Hover on the header Contact, contact form Send and "See my work" buttons: a fill rises from the bottom while the label
+// rolls up (styles in site.css). Screen readers still get the plain text.
+// Mouse only: phones and tablets keep the plain buttons.
+const HAS_MOUSE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero-ctas .btn-light").forEach(btn => {
+  const span = (cls, hidden) => {
+    const el = document.createElement("span");
+    el.className = cls; if (hidden) el.setAttribute("aria-hidden", "true");
+    return el;
+  };
   const host = btn.querySelector(".label") || btn;
   [...host.childNodes].forEach(node => {
     if (node.nodeType !== 3 || !node.textContent.trim()) return;
-    const text = node.textContent.trim();
-    const wrap = document.createElement("span");
-    wrap.className = "roll"; wrap.setAttribute("aria-hidden", "true");
-    [...text].forEach((ch, i) => {
-      const c = document.createElement("span");
-      c.className = "roll-ch"; c.style.setProperty("--i", i);
-      c.textContent = ch === " " ? "\u00a0" : ch;
-      wrap.appendChild(c);
-    });
-    const sr = document.createElement("span");
-    sr.className = "visually-hidden"; sr.textContent = text;
-    node.replaceWith(sr, wrap);
+    const sr = span("visually-hidden"), roll = span("roll", true), label = span("roll-text");
+    sr.textContent = label.textContent = label.dataset.label = node.textContent.trim();
+    roll.append(label);
+    node.replaceWith(sr, roll);
   });
+  const fill = span("btn-fill", true);
+  fill.append(span("btn-wave"));
+  btn.prepend(fill);
 });
   const EMAIL = "teknikhendra@gmail.com";
 
-  // Copy email buttons (fallback to mailto)
-  document.querySelectorAll("[data-copy]").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(EMAIL);
-        btn.classList.add("copied");
-        setTimeout(() => btn.classList.remove("copied"), 1800);
-      } catch (e) {
-        window.location.href = "mailto:" + EMAIL;
-      }
-    });
-  });
-
-  // Shrink the header into a floating bar once the page scrolls
+  // Scrolling down past 10% of the page shrinks the header into a floating bar. Scrolling back up into the top
+  // half returns it to normal; 40px of travel is needed to switch there, so small movements don't make it flicker.
   const headerEl = document.querySelector("header");
-  const onScroll = () => headerEl.classList.toggle("scrolled", window.scrollY > 24);
+  let pageMax = 0; // measured once and again when the page changes size, not on every scroll step
+  const measure = () => { pageMax = document.documentElement.scrollHeight - innerHeight; };
+  let small = false, turnY = 0; // turnY: where the current scroll direction started
+  const onScroll = () => {
+    const y = window.scrollY, max = pageMax;
+    const at = max > 0 ? y / max : 0;
+    turnY = small ? Math.max(turnY, y) : Math.min(turnY, y);
+    const want = at < 0.1 ? false : at >= 0.5 ? true : small ? turnY - y < 40 : y - turnY >= 40;
+    if (want !== small) { small = want; turnY = y; }
+    headerEl.classList.toggle("scrolled", small);
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  const onSize = () => { measure(); onScroll(); };
+  window.addEventListener("resize", onSize, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(onSize).observe(document.body);
+  onSize();
 
   // Mobile menu
   const toggle = document.getElementById("menuToggle");
@@ -56,6 +60,29 @@ document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
     document.body.classList.remove("menu-open");
     toggle.setAttribute("aria-expanded", false);
   }));
+
+  // Work submenu: opens on mouse hover, or with its arrow button (keyboard, touch)
+  links.querySelectorAll(".has-sub").forEach(sub => {
+    const btn = sub.querySelector(".sub-toggle");
+    let timer;
+    const set = open => {
+      clearTimeout(timer);
+      sub.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open);
+    };
+    sub.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") set(true); });
+    sub.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") timer = setTimeout(() => set(false), 150); });
+    // a mouse has already opened it by hovering, so a mouse click keeps it open
+    btn.addEventListener("click", e => set(e.pointerType === "mouse" || !sub.classList.contains("open")));
+    sub.addEventListener("focusout", e => { if (e.relatedTarget && !sub.contains(e.relatedTarget)) set(false); });
+    sub.querySelectorAll(".sub-menu a").forEach(a => a.addEventListener("click", () => set(false)));
+    document.addEventListener("click", e => { if (!sub.contains(e.target)) set(false); });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !sub.classList.contains("open")) return;
+      if (sub.querySelector(".sub-menu").contains(document.activeElement)) btn.focus();
+      set(false);
+    });
+  });
 
   // Hide the placeholder once a real photo exists
   const heroPhoto = document.getElementById("heroPhoto");
@@ -81,14 +108,13 @@ document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
   }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal, .rv").forEach(el => { if (!el.closest(".hero")) io.observe(el); });
   // Safety net: after fast scrolls or menu jumps, show anything already scrolled past
-  let sweep = 0;
+  let sweep = 0, waiting = [...document.querySelectorAll(".reveal, .rv")].filter(el => !el.closest(".hero"));
   window.addEventListener("scroll", () => {
-    if (sweep) return;
+    if (sweep || !waiting.length) return;
     sweep = requestAnimationFrame(() => {
       sweep = 0;
-      document.querySelectorAll(".reveal:not(.in), .rv:not(.in)").forEach(el => {
-        if (!el.closest(".hero") && el.getBoundingClientRect().top < innerHeight * 0.9) { show(el, 0); io.unobserve(el); }
-      });
+      waiting = waiting.filter(el => !el.classList.contains("in"));
+      waiting.forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 0.9) { show(el, 0); io.unobserve(el); } });
     });
   }, { passive: true });
 
@@ -117,12 +143,12 @@ document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
   // Count-up numbers in the stats strip
   const counts = document.querySelectorAll(".count");
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    counts.forEach(el => { el.textContent = "0"; });
     const countIO = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         countIO.unobserve(entry.target);
         entry.target.querySelectorAll(".count").forEach(el => {
+          el.textContent = "0"; // until now the real number stays in the page, for search engines
           const to = +el.dataset.to, start = performance.now(), dur = 1400;
           const tick = now => {
             const p = Math.min(1, (now - start) / dur);
@@ -147,12 +173,45 @@ document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let opener = null;
+
+  // Stop the page scrolling behind the popup. Where the scrollbar takes up space it stays visible, so the page
+  // doesn't jump sideways; phones and overlay scrollbars have no width to lose, so there it's plain overflow:hidden.
+  let lockY = null;
+  const canScroll = (el, dy) => {
+    for (; el && modal.contains(el); el = el.parentElement) {
+      if (/auto|scroll/.test(getComputedStyle(el).overflowY) &&
+        (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true;
+    }
+    return false;
+  };
+  const onWheel = e => { if (!e.ctrlKey && !canScroll(e.target, e.deltaY)) e.preventDefault(); }; // ctrl+wheel is zoom
+  const onKey = e => {
+    if (e.target.closest("input, textarea, select, button, a")) return;
+    const dy = { ArrowDown: 1, PageDown: 1, End: 1, " ": 1, ArrowUp: -1, PageUp: -1, Home: -1 }[e.key];
+    if (dy && !canScroll(modal, dy)) e.preventDefault();
+  };
+  const holdScroll = () => { if (window.scrollY !== lockY) window.scrollTo({ top: lockY, behavior: "instant" }); };
+  const lock = () => {
+    if (innerWidth - root.clientWidth <= 0) { root.classList.add("modal-open"); return; }
+    lockY = window.scrollY;
+    document.addEventListener("wheel", onWheel, { passive: false });
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", holdScroll); // dragging the scrollbar, or any other way
+  };
+  const unlock = () => {
+    root.classList.remove("modal-open");
+    document.removeEventListener("wheel", onWheel);
+    document.removeEventListener("keydown", onKey);
+    window.removeEventListener("scroll", holdScroll);
+    lockY = null;
+  };
+
   const open = e => {
     e.preventDefault();
     opener = e.currentTarget;
     modal.classList.remove("closing");
+    lock();
     modal.showModal();
-    root.classList.add("modal-open");
     const first = modal.querySelector("input:not([tabindex='-1'])");
     if (first) first.focus({ preventScroll: true });
   };
@@ -160,7 +219,7 @@ document.querySelectorAll(".nav-links .copy-btn, .btn-send").forEach(btn => {
   // Runs however the dialog closes (button, outside click, Esc, or the browser closing it itself)
   modal.addEventListener("close", () => {
     modal.classList.remove("closing");
-    root.classList.remove("modal-open");
+    unlock();
     if (opener) { opener.focus({ preventScroll: true }); opener = null; }
   });
   const close = () => {
@@ -299,6 +358,7 @@ document.addEventListener("click", e => {
   e.preventDefault();
   smoothTo(target);
   history.pushState(null, "", toTop ? url.pathname : url.hash);
+  if (a.hasAttribute("data-form-focus")) target.querySelector("input")?.focus({ preventScroll: true }); // "Free consultation": ready to type
 });
 // Coming from another page (e.g. blog → /#contact): glide into place after load
 if (location.hash && document.getElementById(location.hash.slice(1))) {
@@ -324,12 +384,21 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
   }
   apply(root.getAttribute("data-theme") === "dark");
   if (!btn) return;
-  btn.addEventListener("click", function () {
+  btn.addEventListener("click", function (e) {
     const dark = root.getAttribute("data-theme") !== "dark";
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (document.startViewTransition && !reduce) {
-      document.startViewTransition(function () { apply(dark); });
+      // From the click point, or the switch's centre when it's pressed with the keyboard
+      const box = btn.getBoundingClientRect(), mouse = e.detail > 0;
+      const x = mouse ? e.clientX : box.left + box.width / 2, y = mouse ? e.clientY : box.top + box.height / 2;
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const swap = document.startViewTransition(function () { root.classList.add("theme-swap"); apply(dark); });
+      swap.finished.finally(function () { root.classList.remove("theme-swap"); });
+      swap.ready.then(function () {
+        root.animate({ clipPath: ["circle(0 at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
+          { duration: 750, easing: "cubic-bezier(.77,0,.175,1)", pseudoElement: "::view-transition-new(root)" });
+      }, function () {});
     } else {
       root.classList.add("theme-anim");
       apply(dark);
@@ -348,7 +417,11 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
   if (here !== "/") {
     const a = links.find(a => !sectionOf(a) && here.startsWith(a.getAttribute("href").replace(/^\/id/, "")))
       || (here.startsWith("/work/") && links.find(a => sectionOf(a) === "work"));
-    if (a) a.setAttribute("aria-current", "page");
+    if (a) {
+      a.setAttribute("aria-current", "page");
+      const sub = a.closest(".sub-menu"); // a submenu page also highlights its parent
+      if (sub) sub.parentElement.querySelector("a").classList.add("is-active");
+    }
     return;
   }
   const map = new Map();
@@ -365,4 +438,49 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
     update();
   }, { rootMargin: "-45% 0px -50% 0px" });
   map.forEach((a, el) => io.observe(el));
+})();
+
+/* ---------- Title lens: follows the mouse over big titles and the banner text, and inverts their colours (mouse only) ---------- */
+(function () {
+  // Never on phones or tablets: needs a real mouse and a desktop-size window
+  const mouse = matchMedia("(hover:hover) and (pointer:fine) and (min-width:821px)");
+  if (!HAS_MOUSE || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const TITLES = ".hero h1, .hero p.lead, .title, .case-hero h1, .post-head h1, .cta-card h2";
+  const lens = document.createElement("div");
+  lens.className = "title-lens";
+  lens.setAttribute("aria-hidden", "true");
+  document.body.append(lens);
+  const range = document.createRange();
+  let mx = 0, my = 0, x = 0, y = 0, on = false, frame = 0;
+  const follow = () => {
+    x += (mx - x) * 0.2; y += (my - y) * 0.2;
+    lens.style.translate = x + "px " + y + "px";
+    frame = Math.abs(mx - x) > 0.1 || Math.abs(my - y) > 0.1 ? requestAnimationFrame(follow) : 0;
+  };
+  // Over the words themselves (not the empty space beside them, and not the red word)
+  const overTitle = el => {
+    const title = el instanceof Element && el.closest(TITLES);
+    if (!title) return false;
+    return [...title.childNodes].some(node => { // plain text only: skips the red <em> word and screen-reader text
+      if (node.nodeType !== 3) return false;
+      range.selectNode(node);
+      return [...range.getClientRects()].some(r => mx >= r.left && mx <= r.right && my >= r.top - 6 && my <= r.bottom + 6); // 6px bridges the gap between lines
+    });
+  };
+  const update = el => {
+    const now = mouse.matches && overTitle(el);
+    if (!now && !on) return;
+    if (now && !on) { x = mx; y = my; }
+    on = now;
+    lens.classList.toggle("on", on);
+    if (!frame) frame = requestAnimationFrame(follow);
+  };
+  let seen = false;
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    seen = true; mx = e.clientX; my = e.clientY;
+    update(e.target);
+  }, { passive: true });
+  addEventListener("scroll", () => { if (seen) update(document.elementFromPoint(mx, my)); }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => update(null));
 })();

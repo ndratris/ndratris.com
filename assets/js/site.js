@@ -163,6 +163,81 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
     if (statsGrid) countIO.observe(statsGrid);
   }
 
+  // Footer: the time in Lombok, today's weather there (Open-Meteo, free and keyless; no visitor data is sent) 
+  const nowEl = document.querySelector("[data-foot-now]");
+  if (nowEl) {
+    const TZ = "Asia/Makassar";
+    // Each icon is split into parts that animate once (site.css: weather icon)
+    const ICONS = {
+      sun: '<g class="w-sun"><circle cx="24" cy="24" r="8"/><path class="w-rays" d="M24 6v4M24 38v4M6 24h4M38 24h4M11.3 11.3l2.8 2.8M33.9 33.9l2.8 2.8M11.3 36.7l2.8-2.8M33.9 14.1l2.8-2.8"/></g>',
+      moon: '<path class="w-moon" d="M37 29.5A14 14 0 1 1 22.5 11 11 11 0 0 0 37 29.5z"/><path class="w-star" d="M36 9v4M34 11h4"/>',
+      partly: '<g class="w-sun"><circle cx="19" cy="17" r="6"/><path class="w-rays" d="M19 5v2M8.4 9.4l1.4 1.4M29.6 9.4l-1.4 1.4M5 17h2"/></g><path class="w-cloud" d="M15 40h20a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0-1 15z"/>',
+      cloud: '<path class="w-cloud" d="M14 37h21a8 8 0 0 0 0-16 11 11 0 0 0-21-1.5A8.8 8.8 0 0 0 14 37z"/>',
+      fog: '<path class="w-cloud" d="M14 29h21a8 8 0 0 0 0-16 11 11 0 0 0-21-1.5A8.8 8.8 0 0 0 14 29z"/><path class="w-fog" d="M10 36h28"/><path class="w-fog w-fog2" d="M14 42h20"/>',
+      rain: '<path class="w-cloud" d="M14 30h21a8 8 0 0 0 0-16 11 11 0 0 0-21-1.5A8.8 8.8 0 0 0 14 30z"/><path class="w-drop" d="M17 36l-2 5"/><path class="w-drop w-d2" d="M25 36l-2 5"/><path class="w-drop w-d3" d="M33 36l-2 5"/>',
+      storm: '<path class="w-cloud" d="M14 30h21a8 8 0 0 0 0-16 11 11 0 0 0-21-1.5A8.8 8.8 0 0 0 14 30z"/><path class="w-bolt" d="M25 32l-4 7h6l-4 7"/>',
+    };
+    // WMO weather codes -> words and icon
+    const sky = (code, day) => code <= 1 ? [t(day ? "Sunny" : "Clear", "Cerah"), day ? "sun" : "moon"]
+      : code === 2 ? [t("Partly cloudy", "Cerah berawan"), day ? "partly" : "cloud"]
+      : code === 3 ? [t("Cloudy", "Berawan"), "cloud"]
+      : code <= 48 ? [t("Foggy", "Berkabut"), "fog"]
+      : code <= 57 ? [t("Drizzling", "Gerimis"), "rain"]
+      : code <= 82 ? [t("Rainy", "Hujan"), "rain"]
+      : [t("Stormy", "Badai"), "storm"];
+    let weather = null, shown = null, seen = false, playTimer = 0;
+    // Play the icon's animation once (about 2.5 s) when it's on screen, and again if the weather changes
+    const iconEl = document.querySelector("[data-foot-icon]");
+    const play = () => {
+      if (!seen || reduceMotionNow()) return;
+      iconEl.classList.remove("play"); void iconEl.offsetWidth; iconEl.classList.add("play");
+      clearTimeout(playTimer); playTimer = setTimeout(() => iconEl.classList.remove("play"), 3000);
+    };
+    const reduceMotionNow = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window) {
+      const seenIo = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        seenIo.disconnect(); seen = true;
+        setTimeout(play, weather ? 200 : 1200); // give the live weather a moment to arrive first
+      }, { threshold: 1 });
+      seenIo.observe(iconEl);
+    }
+    const render = () => {
+      const d = new Date();
+      const time = d.toLocaleTimeString(t("en-US", "id-ID"), { timeZone: TZ, hour: "numeric", minute: "2-digit" });
+      const [words, icon] = weather ? sky(weather.code, weather.day) : [null, null];
+      const temp = weather ? `, <b>${weather.temp}°</b>` : "";
+      nowEl.innerHTML = t(`It’s <b>${time}</b> in Lombok${temp}`, `Sekarang <b>${time}</b> di Lombok${temp}`) + (words ? ` · <b>${words}</b>` : "");
+      if (icon && icon !== shown) { shown = icon; iconEl.querySelector("svg").innerHTML = ICONS[icon]; play(); }
+    };
+    render();
+    setInterval(render, 30000);
+    const show = w => { weather = w; render(); };
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem("lombok-weather")); } catch { /* private mode */ }
+    if (cached && Date.now() - cached.at < 20 * 60000) show(cached);
+    else fetch("https://api.open-meteo.com/v1/forecast?latitude=-8.63&longitude=116.12&current=temperature_2m,weather_code,is_day&timezone=Asia%2FMakassar",
+      { signal: AbortSignal.timeout(8000), credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(j => {
+        const w = { temp: Math.round(Number(j.current.temperature_2m)), code: Number(j.current.weather_code) || 0, day: j.current.is_day === 1, at: Date.now() };
+        if (!Number.isFinite(w.temp)) return;
+        try { sessionStorage.setItem("lombok-weather", JSON.stringify(w)); } catch { /* private mode */ }
+        show(w);
+      }).catch(() => { /* time only */ });
+  }
+
+  // Footer wordmark: show the letters once it scrolls into view
+  const markEl = document.querySelector("[data-foot-mark]");
+  if (markEl) {
+    if ("IntersectionObserver" in window) {
+      const markIo = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) { markEl.setAttribute("data-shown", ""); markIo.disconnect(); }
+      }, { threshold: .35 });
+      markIo.observe(markEl);
+    } else markEl.setAttribute("data-shown", "");
+  }
+
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -393,8 +468,10 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
       const box = btn.getBoundingClientRect(), mouse = e.detail > 0;
       const x = mouse ? e.clientX : box.left + box.width / 2, y = mouse ? e.clientY : box.top + box.height / 2;
       const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      // The page snapshots drop the navbar's frosted blur, so it goes solid for the switch (site.css: theme-solid)
+      root.classList.add("theme-solid");
       const swap = document.startViewTransition(function () { root.classList.add("theme-swap"); apply(dark); });
-      swap.finished.finally(function () { root.classList.remove("theme-swap"); });
+      swap.finished.finally(function () { root.classList.remove("theme-swap", "theme-solid"); });
       swap.ready.then(function () {
         root.animate({ clipPath: ["circle(0 at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
           { duration: 750, easing: "cubic-bezier(.77,0,.175,1)", pseudoElement: "::view-transition-new(root)" });
@@ -440,12 +517,12 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
   map.forEach((a, el) => io.observe(el));
 })();
 
-/* ---------- Title lens: follows the mouse over big titles and the banner text, and inverts their colours (mouse only) ---------- */
+/* ---------- Title lens: follows the mouse over the banner heading and text and the contact box heading, and inverts their colours (mouse only) ---------- */
 (function () {
   // Never on phones or tablets: needs a real mouse and a desktop-size window
   const mouse = matchMedia("(hover:hover) and (pointer:fine) and (min-width:821px)");
   if (!HAS_MOUSE || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const TITLES = ".hero h1, .hero p.lead, .title, .case-hero h1, .post-head h1, .cta-card h2";
+  const TITLES = ".hero h1, .hero p.lead, .cta-card h2"; // home banner heading and text, and the contact box above the footer
   const lens = document.createElement("div");
   lens.className = "title-lens";
   lens.setAttribute("aria-hidden", "true");

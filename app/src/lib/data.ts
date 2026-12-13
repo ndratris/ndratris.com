@@ -18,12 +18,13 @@ export type Project = {
   facts: Fact[]; phases: Phase[]; results: Result[]; extra_results: string[]; focus: string[];
   site: string | null; source: string | null; read: string | null;
   image: string | null; logo: Logo | null; llms: string | null;
-  seo?: Seo; modified?: string;
+  seo?: Seo; modified?: string; shots?: Shot[];
 };
-export type Seo = { title: string | null; description: string | null };
+export type Shot = { src: string; alt: string; caption: string; width: number; height: number };
+export type Seo = { title: string | null; description: string | null; image?: string | null; noindex?: boolean };
 export type Post = { slug: string; tag: string; title: string; excerpt: string; content: string; date: string; modified?: string; image?: string | null; seo?: Seo };
 export type Home = {
-  seo: { title: string; description: string };
+  seo: { title: string; description: string; image?: string | null };
   hello: string; heading: string; headingHidden: string; lead: string; photoAlt: string;
   logos: { name: string; src: string; width: number; height: number; class: string | null }[];
   stats: { value: number; suffix: string; label: string; note: string }[];

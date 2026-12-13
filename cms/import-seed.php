@@ -77,6 +77,14 @@ foreach ( $read( 'projects' ) as $p ) {
 	if ( ! get_field( 'field_nd_card_image', $id ) ) {
 		$f['card_image'] = $image( $p['image'], $id );
 	}
+	foreach ( $p['shots'] as $i => $s ) {
+		$k = 'shot_' . ( $i + 1 );
+		$f[ $k . '_caption' ] = $s['caption'];
+		if ( ! get_field( 'field_nd_' . $k, $id ) && ( $img = $image( $s['src'], $id ) ) ) {
+			update_post_meta( $img, '_wp_attachment_image_alt', wp_slash( $s['alt'] ) );
+			$f[ $k ] = $img;
+		}
+	}
 	foreach ( $f as $k => $v ) {
 		update_field( 'field_nd_' . $k, $v, $id ); // field keys work before any value exists
 	}

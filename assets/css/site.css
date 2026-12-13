@@ -170,11 +170,15 @@
   }
   .help-grid{--bs-gutter-x:0;--bs-gutter-y:36px;align-items:flex-start;--split:.4444}
   .help-grid .eyebrow{margin-bottom:18px}
+  .help-intro{margin-top:28px;max-width:30rem;color:var(--ink-2);font-size:16px;line-height:1.65}
+  .help-intro p{margin-bottom:14px}
+  .help-intro p:last-child{margin-bottom:0}
   .help-list{border-top:1px solid var(--line)}
-  .help-item{display:grid;grid-template-columns:84px 1fr auto;gap:16px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
-  .help-item .num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--muted);transition:color .45s var(--ease-soft)}
+  .help-item{display:grid;grid-template-columns:132px 1fr auto;gap:16px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start}
+  .help-item .num{font-family:var(--serif);font-size:76px;line-height:.82;letter-spacing:-.03em;color:var(--muted);transform-origin:0 100%;transition:color .45s var(--ease-soft),transform .6s var(--ease-soft)}
+  .help-item > div{transition:transform .6s var(--ease-soft)}
   .help-item:focus-visible .num{color:var(--accent-text)}
-  @media (hover:hover) and (pointer:fine){.help-item:hover .num{color:var(--accent-text)}}
+  @media (hover:hover) and (pointer:fine){.help-item:hover .num{color:var(--accent-text);transform:translateY(-3px) scale(1.06)}.help-item:hover > div{transform:translateX(6px)}}
   .help-item h3{font-weight:600;font-size:24px;line-height:1.17;letter-spacing:-.02em;margin-bottom:8px;transition:color .45s var(--ease-soft)}
   .help-item:focus-visible h3{color:var(--accent-text)}
   @media (hover:hover) and (pointer:fine){.help-item:hover h3{color:var(--accent-text)}}
@@ -278,12 +282,64 @@
   .contact-main .meta-list{margin-top:30px}
   @media (max-width:720px){.contact-main{padding-top:24px}}
 
-  footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
-  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
-  /* Footer menu: same text style as the main menu */
-  .foot nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
-  .foot nav a{transition:color .2s ease}
-  @media (hover:hover) and (pointer:fine){.foot nav a:hover{color:var(--accent-text)}}
+  /* Footer: live Lombok time and weather (site.js) and the links on one line, then a big wordmark cut off at the bottom */
+  footer{color:var(--muted);font-size:14px}
+  .site-foot{overflow:hidden;padding-top:72px}
+  .foot{container-type:inline-size;border-top:1px solid var(--line);padding-top:64px}
+  .foot-grid{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+  .foot-now{display:flex;align-items:center;gap:14px}
+  /* Same text style as the main menu, all on one line */
+  .foot-links,.foot-line{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+  .foot-links{display:flex;flex-wrap:wrap;gap:10px 26px}
+  .foot-links a{transition:color .3s var(--ease-soft)}
+  .foot-top{color:var(--accent-text)}
+  .foot-li{display:inline-flex;align-self:center;padding:2px}
+  @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--accent-text)}}
+  .foot-sky{display:block;flex:none;width:26px;height:26px;color:var(--ink-2)}
+  .foot-sky svg{width:100%;height:100%}
+  .foot-line b{font-weight:600;color:var(--ink)}
+  /* Weather icon: plays once for about 2.5 s (site.js adds .play), matching the live weather */
+  .foot-sky svg *{transform-box:fill-box;transform-origin:center}
+  .foot-sky.play .w-rays{animation:w-rays 2.4s cubic-bezier(.3,0,.2,1)}
+  .foot-sky.play .w-sun{animation:w-turn 2.4s cubic-bezier(.45,0,.2,1)}
+  .foot-sky.play .w-cloud{animation:w-drift 2.6s ease-in-out}
+  .foot-sky.play .w-moon{animation:w-rock 2.6s ease-in-out}
+  .foot-sky.play .w-star{animation:w-twinkle 2.4s ease-in-out}
+  .foot-sky.play .w-drop{animation:w-drop .8s cubic-bezier(.5,0,.75,0) 3}
+  .foot-sky.play .w-d2{animation-delay:.27s}
+  .foot-sky.play .w-d3{animation-delay:.53s}
+  .foot-sky.play .w-bolt{animation:w-flash 2.4s steps(1,end)}
+  .foot-sky.play .w-fog{animation:w-fog 2.6s ease-in-out}
+  .foot-sky.play .w-fog2{animation-direction:reverse}
+  @keyframes w-rays{0%{scale:1}30%{scale:.7;opacity:.4}65%{scale:1.12;opacity:1}100%{scale:1}}
+  @keyframes w-turn{to{rotate:45deg}}
+  @keyframes w-drift{0%,100%{translate:0}35%{translate:4px 0}70%{translate:-2px 0}}
+  @keyframes w-rock{0%,100%{rotate:0deg}35%{rotate:-14deg}70%{rotate:6deg}}
+  @keyframes w-twinkle{0%,100%{opacity:1;scale:1}25%,75%{opacity:.2;scale:.6}50%{opacity:1;scale:1.2}}
+  @keyframes w-drop{0%{translate:1px -6px;opacity:0}30%{opacity:1}100%{translate:-1px 4px;opacity:0}}
+  @keyframes w-flash{0%,30%,48%,100%{opacity:1}22%,40%,56%{opacity:.1}}
+  @keyframes w-fog{0%,100%{translate:0}50%{translate:5px 0}}
+  @media (prefers-reduced-motion:reduce){.foot-sky.play *{animation:none!important}}
+  .foot-copy{margin:72px 0 0;text-align:right;font-size:15px}
+  .foot-mark{font-family:Inter,var(--sans,sans-serif);font-weight:600;font-size:28.4cqw;line-height:.74;letter-spacing:-.065em;color:var(--sand-2);white-space:nowrap;
+    height:.7em;overflow:hidden;margin:10px 0 0 -.04em;user-select:none}
+  .foot-mark span{display:inline-block}
+  .foot-mark .foot-dot{color:var(--accent)}
+  /* Letters spring up one by one, in a shuffled order, when the footer comes into view (site.js sets data-shown) */
+  @media (prefers-reduced-motion:no-preference){
+    html.js-ready .foot-mark span{transform-origin:50% 100%;opacity:0;transform:translateY(.3em) rotate(12deg) skew(-10deg);
+      transition:transform .8s cubic-bezier(.34,1.3,.64,1),opacity .5s cubic-bezier(.215,.61,.355,1);transition-delay:calc(var(--i) * 50ms + .1s)}
+    html.js-ready .foot-mark[data-shown] span{opacity:1;transform:none}
+    html.js-ready .foot-copy{opacity:0;transition:opacity .5s cubic-bezier(.215,.61,.355,1) .4s}
+    html.js-ready .foot:has([data-shown]) .foot-copy{opacity:1}
+  }
+  html[data-theme="dark"] .foot-mark{color:#232323}
+  @media (max-width:820px){
+    .foot{padding-top:44px}
+    .foot-grid{flex-direction:column;align-items:flex-start}
+    .foot-line{white-space:normal}
+    .foot-copy{margin-top:44px;text-align:left}
+  }
 
   /* Reveal */
   /* Apple-style: content fades, rises and sharpens into place, staggered per section */
@@ -332,7 +388,8 @@
     .container{--bs-gutter-x:32px}
     .hello{font-size:36px}
     .role{grid-template-columns:1fr;gap:4px}
-    .help-item{grid-template-columns:64px 1fr}
+    .help-item{grid-template-columns:78px 1fr}
+    .help-item .num{font-size:52px}
     .help-item .arrow{display:none}
     .cta-card{padding:48px 20px}
     .polaroids{--bs-gutter-x:14px;--bs-gutter-y:14px}
@@ -534,6 +591,11 @@
   html.theme-swap *:not(.theme-toggle,.theme-toggle *),
   html.theme-swap *:not(.theme-toggle,.theme-toggle *)::before,html.theme-swap *:not(.theme-toggle,.theme-toggle *)::after{transition:none !important}
   ::view-transition-old(theme-toggle){display:none}
+  /* Navbar stays solid while the theme switches (the snapshots can't show its blur, so the page would show through) */
+  html.theme-solid header:not(.scrolled){background:#F5F5F3;transition:none}
+  html.theme-solid header.scrolled .container{background:#F5F5F3;transition:none}
+  html.theme-solid[data-theme="dark"] header:not(.scrolled){background:#111}
+  html.theme-solid[data-theme="dark"] header.scrolled .container{background:#1A1A1A}
   ::view-transition-new(theme-toggle),::view-transition-group(theme-toggle){animation:none}
   /* Fallback for browsers without View Transitions */
   html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after{
@@ -602,8 +664,8 @@
   .btn{transition:transform .2s var(--ease-out),background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,scale .16s var(--ease-out)}
   .nav-links .copy-btn{transition:background-color .5s var(--ease-soft),color .5s var(--ease-soft),border-color .5s var(--ease-soft),box-shadow .5s var(--ease-soft)}
   .nav-links .copy-btn:active{scale:1}
-  /* LinkedIn logo on the LinkedIn buttons (takes the text colour) */
-  .btn-ghost[href*="linkedin.com"]::before{content:"";flex:none;width:16px;height:16px;background:currentColor;
+  /* LinkedIn logo on the LinkedIn buttons and in the footer (takes the text colour) */
+  .btn-ghost[href*="linkedin.com"]::before,.foot-li::before{content:"";flex:none;width:16px;height:16px;background:currentColor;
     --logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z'/%3E%3C/svg%3E");
     -webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
   /* "See my work": same look and hover as the Contact button, plus an arrow */
@@ -633,10 +695,30 @@
     .polaroids > :nth-child(2) .pol:hover{transform:rotate(1.5deg) translateY(10px)}
     .polaroids > :nth-child(3) .pol:hover{transform:rotate(-1deg)}
     .polaroids > :nth-child(4) .pol:hover{transform:rotate(2.5deg) translateY(14px)}
-    .help-item:hover .arrow,.card:hover .card-more span,.post-card:hover .post-more span,.pn-link:hover .pn-arrow{transform:none}
+    .help-item:hover .arrow,.help-item:hover .num,.help-item:hover > div,.card:hover .card-more span,.post-card:hover .post-more span,.pn-link:hover .pn-arrow{transform:none}
     .btn:active,.theme-toggle:active,.card:active,.post-card:active{scale:none}
     header,header .container{transition:background .3s ease,box-shadow .3s ease,border-color .3s ease}
     .theme-toggle .knob,.theme-toggle svg{transition:opacity .2s ease}
+  }
+
+  /* ---------- Case study screenshots ---------- */
+  .shot{margin:0}
+  .shot-frame{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -38px rgba(17,17,17,.35)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot-bar{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line)}
+  .shot-bar i{width:9px;height:9px;border-radius:50%;background:var(--sand-2)}
+  .shot figcaption{margin-top:14px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+  .shot-phone{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:center;background:var(--sand);border-radius:22px;padding:44px 44px 0;overflow:hidden}
+  .shot-phone .shot-frame{border-radius:30px 30px 0 0;border:7px solid #111;border-bottom:0;max-height:440px}
+  .shot-phone figcaption{margin:0 0 44px;font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--ink)}
+  html[data-theme="dark"] .shot-frame{box-shadow:0 30px 60px -38px rgba(0,0,0,.9)}
+  html[data-theme="dark"] .shot-phone .shot-frame{border-color:#000}
+  html[data-theme="dark"] .shot img{filter:brightness(.92)}
+  @media (max-width:620px){
+    .shot-frame{border-radius:14px}
+    .shot-phone{grid-template-columns:1fr;gap:26px;padding:30px 24px 0;justify-items:center}
+    .shot-phone figcaption{order:-1;margin:0;font-size:26px;text-align:center}
+    .shot-phone .shot-frame{width:min(240px,100%);max-height:400px}
   }
 
   /* ---------- Case study client logo ---------- */

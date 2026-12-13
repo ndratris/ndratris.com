@@ -53,6 +53,16 @@ async function localImage(url) {
   fetched.set(u.pathname, `/assets/cms/${name}`);
   return `/assets/cms/${name}`;
 }
+// Search title, description, social image and noindex: Yoast SEO first (when filled in on that item),
+// then the item's own "Search" fields, then the page's default wording
+async function seo(y, title, description) {
+  let image = null;
+  if (y?.image) {
+    try { image = await localImage(y.image); }
+    catch (e) { console.warn(`Yoast social image skipped (${e.message}): upload it to the WordPress media library`); }
+  }
+  return { title: text(y?.title) || text(title) || null, description: text(y?.description) || text(description) || null, image, noindex: !!y?.noindex };
+}
 // Blog post body: cleaned, with its pictures copied to the site (and loaded only when scrolled to)
 async function body(html) {
   let out = article(html, CMS_HOST);
@@ -85,16 +95,17 @@ const TEXTS = Object.keys(seedHome.text);
 const IMAGE = "node { sourceUrl mediaDetails { width height } altText }";
 const data = await gql(`{
   projects(first: 100, where: { status: PUBLISH, orderby: { field: MENU_ORDER, order: ASC } }) {
-    nodes { slug title menuOrder modified
+    nodes { slug title menuOrder modified yoast { title description image noindex }
       projectFields { displayTitle tag style size cardText summary context facts phases results extraResults focus
         websiteUrl caseStudyUrl readMoreUrl aiSummary logoAlt logoHeight logoWhite seoTitle seoDescription
+        ${[1, 2, 3].map(k => `shot${k} { ${IMAGE} } shot${k}Caption`).join(" ")}
         cardImage { ${IMAGE} } logo { ${IMAGE} } } } }
   posts(first: 100, where: { status: PUBLISH }) {
     nodes { slug title excerpt content date modified categories(first: 1) { nodes { name } }
-      featuredImage { node { sourceUrl } } postFields { seoTitle seoDescription } } }
+      featuredImage { node { sourceUrl } } postFields { seoTitle seoDescription } yoast { title description image noindex } } }
   clients(first: 100, where: { status: PUBLISH, orderby: { field: MENU_ORDER, order: ASC } }) {
     nodes { title clientFields { clientHeight clientWhite } featuredImage { ${IMAGE} } } }
-  homeSettings: page(id: "/home-settings/", idType: URI) { homeFields { seoTitle seoDescription hello heading headingHidden lead photoAlt stats services roles contactFormId translations
+  homeSettings: page(id: "/home-settings/", idType: URI) { yoast { title description image noindex } homeFields { seoTitle seoDescription hello heading headingHidden lead photoAlt stats services roles contactFormId translations
     ${TEXTS.map(camel).join(" ")}
     ${[1, 2, 3, 4].map(n => `aboutImage${n} { ${IMAGE} }`).join(" ")} } }
 }`);
@@ -104,6 +115,12 @@ for (const [i, n] of data.projects.nodes.entries()) {
   const f = n.projectFields || {};
   const logo = f.logo?.node;
   const h = Number(f.logoHeight) || 34;
+  const shots = [];
+  for (const k of [1, 2, 3]) {
+    const s = f[`shot${k}`]?.node;
+    if (s) shots.push({ src: await localImage(s.sourceUrl), alt: text(s.altText) || `${text(n.title)} website`, caption: text(f[`shot${k}Caption`]),
+      width: s.mediaDetails?.width || 1440, height: s.mediaDetails?.height || 900 });
+  }
   projects.push({
     slug: n.slug, name: text(n.title), title: text(f.displayTitle) || null, tag: text(f.tag),
     style: ["light", "dark", "accent"].includes(one(f.style)) ? one(f.style) : "light",
@@ -115,8 +132,8 @@ for (const [i, n] of data.projects.nodes.entries()) {
     image: await localImage(f.cardImage?.node?.sourceUrl),
     logo: logo ? { src: await localImage(logo.sourceUrl), alt: f.logoAlt || `${text(n.title)} logo`, height: h,
       width: Math.round((logo.mediaDetails?.width || h) * h / (logo.mediaDetails?.height || h)), class: f.logoWhite ? "logo-white" : null } : null,
-    llms: text(f.aiSummary) || null, modified: n.modified,
-    seo: { title: text(f.seoTitle) || null, description: text(f.seoDescription) || null },
+    shots, llms: text(f.aiSummary) || null, modified: n.modified,
+    seo: await seo(n.yoast, f.seoTitle, f.seoDescription),
   });
 }
 const posts = [];
@@ -124,7 +141,7 @@ for (const n of data.posts.nodes) posts.push({
   slug: n.slug, title: inline(n.title), tag: inline(n.categories?.nodes?.[0]?.name || "Notes"),
   excerpt: inline(n.excerpt), content: await body(n.content), date: n.date, modified: n.modified,
   image: await localImage(n.featuredImage?.node?.sourceUrl),
-  seo: { title: text(n.postFields?.seoTitle) || null, description: text(n.postFields?.seoDescription) || null },
+  seo: await seo(n.yoast, n.postFields?.seoTitle, n.postFields?.seoDescription),
 });
 const logos = [];
 for (const n of data.clients.nodes) {
@@ -141,9 +158,10 @@ const cells = (s, keys) => pairs(s, keys).map(r => Object.fromEntries(Object.ent
 const texts = Object.fromEntries(TEXTS.map(k => [k, (h[camel(k)] || "").trim() ? h[camel(k)].split(/\r?\n/).map(inline).join("\n").trim() : seedHome.text[k]]));
 const aboutImages = [];
 for (const n of [1, 2, 3, 4]) aboutImages.push(await localImage(h[`aboutImage${n}`]?.node?.sourceUrl) || seedHome.aboutImages[n - 1]);
+const homeSeo = await seo(data.homeSettings.yoast, h.seoTitle, h.seoDescription);
 const home = {
   ...seedHome, text: texts, aboutImages, logos: logos.length ? logos : seedHome.logos,
-  seo: { title: text(h.seoTitle) || seedHome.seo.title, description: text(h.seoDescription) || seedHome.seo.description },
+  seo: { title: homeSeo.title || seedHome.seo.title, description: homeSeo.description || seedHome.seo.description, image: homeSeo.image },
   hello: inline(h.hello) || seedHome.hello, heading: inline(h.heading) || seedHome.heading,
   headingHidden: h.headingHidden ? " " + inline(h.headingHidden) : seedHome.headingHidden,
   lead: inline(h.lead) || seedHome.lead, photoAlt: text(h.photoAlt) || seedHome.photoAlt,

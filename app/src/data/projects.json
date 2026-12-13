@@ -105,7 +105,30 @@
     "seo": {
       "title": null,
       "description": null
-    }
+    },
+    "shots": [
+      {
+        "src": "/assets/work/shots/quantifeed-1.jpg",
+        "alt": "Quantifeed homepage on a desktop screen",
+        "caption": "The new homepage opens with what Quantifeed does and one clear next step.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/quantifeed-2.jpg",
+        "alt": "Quantifeed advisor platform page with a product view on a tablet",
+        "caption": "Each core solution has its own page. This is the advisor platform, with a demo button at the top.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/quantifeed-3.jpg",
+        "alt": "Quantifeed homepage on a phone",
+        "caption": "The same homepage on a phone: the message and the button come first.",
+        "width": 780,
+        "height": 1688
+      }
+    ]
   },
   {
     "slug": "articus-finance",
@@ -203,7 +226,30 @@
     "seo": {
       "title": null,
       "description": "How I moved a London mortgage broker from HubSpot to WordPress and a new .com domain without losing traffic, then added country sections."
-    }
+    },
+    "shots": [
+      {
+        "src": "/assets/work/shots/articus-finance-1.jpg",
+        "alt": "Articus Finance homepage with an enquiry form",
+        "caption": "The site on its new .com domain, with the enquiry form in the first screen.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/articus-finance-2.jpg",
+        "alt": "Hong Kong section of the Articus Finance website",
+        "caption": "The Hong Kong section has its own services and copy for clients there.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/articus-finance-3.jpg",
+        "alt": "Articus Finance mortgages page on a phone",
+        "caption": "The mortgages page on a phone, with a call button always close by.",
+        "width": 780,
+        "height": 1688
+      }
+    ]
   },
   {
     "slug": "good-city-foundation",
@@ -272,7 +318,30 @@
     "seo": {
       "title": null,
       "description": "How I led the web development team, as a freelancer, for Good City Foundation, a non-profit linking cities across Asia and Africa."
-    }
+    },
+    "shots": [
+      {
+        "src": "/assets/work/shots/good-city-foundation-1.jpg",
+        "alt": "Good City Foundation homepage",
+        "caption": "The homepage introduces the foundation's work with cities.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/good-city-foundation-2.jpg",
+        "alt": "Good City Foundation reports and publications page",
+        "caption": "The media section, where the foundation publishes its reports.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/good-city-foundation-3.jpg",
+        "alt": "Good City Foundation news on a phone",
+        "caption": "News and articles, easy to browse on a phone.",
+        "width": 780,
+        "height": 1688
+      }
+    ]
   },
   {
     "slug": "bbase",
@@ -365,7 +434,30 @@
     "seo": {
       "title": null,
       "description": null
-    }
+    },
+    "shots": [
+      {
+        "src": "/assets/work/shots/bbase-1.jpg",
+        "alt": "bbase Design Group homepage with an eyewear banner",
+        "caption": "The homepage, now in WordPress, so the team can change it without a developer.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/bbase-2.jpg",
+        "alt": "bbase Design Group news page with article cards",
+        "caption": "The Insights section, where the team publishes its own news and articles.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/bbase-3.jpg",
+        "alt": "bbase Design Group services page on a phone",
+        "caption": "The services page on a phone.",
+        "width": 780,
+        "height": 1688
+      }
+    ]
   },
   {
     "slug": "the-bow-index",
@@ -468,7 +560,30 @@
     "seo": {
       "title": null,
       "description": null
-    }
+    },
+    "shots": [
+      {
+        "src": "/assets/work/shots/the-bow-index-1.jpg",
+        "alt": "The Bow Index homepage showing eyewear materials",
+        "caption": "The homepage follows the brand guidelines and lets the materials lead.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/the-bow-index-2.jpg",
+        "alt": "The Bow Index materials page",
+        "caption": "The materials index links each material to its own product page.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/the-bow-index-3.jpg",
+        "alt": "The Bow Index materials page on a phone",
+        "caption": "The same materials index on a phone.",
+        "width": 780,
+        "height": 1688
+      }
+    ]
   },
   {
     "slug": "kandahemp",
@@ -535,6 +650,29 @@
     "seo": {
       "title": null,
       "description": null
-    }
+    },
+    "shots": [
+      {
+        "src": "/assets/work/shots/kandahemp-1.jpg",
+        "alt": "KandaHemp homepage",
+        "caption": "The KandaHemp homepage, built on WordPress.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/kandahemp-2.jpg",
+        "alt": "KandaHemp product page for K-Shama seeds",
+        "caption": "A product page with the seed details and an order button.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/kandahemp-3.jpg",
+        "alt": "KandaHemp homepage on a phone",
+        "caption": "The homepage on a phone.",
+        "width": 780,
+        "height": 1688
+      }
+    ]
   }
 ]

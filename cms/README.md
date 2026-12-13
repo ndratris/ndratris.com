@@ -11,6 +11,7 @@ WordPress at `cms.ndratris.com` holds the content. The public site is the static
    - WPGraphQL for ACF
    - Contact Form 7
    - WP Mail SMTP
+   - Yoast SEO (optional, see "SEO with Yoast" below)
 3. Copy `ndratris-headless.php` to `wp-content/mu-plugins/` (create the folder if it doesn't exist). Must-use plugins can't be switched off by accident.
 4. Add this to `wp-config.php`, above "That's all, stop editing!":
 
@@ -58,12 +59,31 @@ Deploys stay switched off until `DEPLOY_ENABLED` is `true`.
 
 - **Change text on a page:** Site content in the left menu. The tabs follow the site: Banner, Home sections, About, Contact, Other pages, Search, Indonesian. A field left empty shows the original text.
 - **Add a client logo:** Client logos → Add. The title is the client's name and the featured image is the logo (PNG, JPG or WebP; SVG isn't accepted).
-- **Add a project:** Projects → Add new project. Fill in the Card tab (that's the card on the home page and `/work/`), then the Case study tab (the project's own page). Set **Order** under Page Attributes: lower numbers come first. Publish, and about two minutes later the site has a new `/work/your-project/` page, a card on the home page and `/work/`, a sitemap entry and a line in `llms.txt`.
+- **Add a project:** Projects → Add new project. Fill in the Card tab (that's the card on the home page and `/work/`), then the Case study tab (the project's own page) and the Screenshots tab (up to three pictures of the client's site, placed through the text). Set **Order** under Page Attributes: lower numbers come first. Publish, and about two minutes later the site has a new `/work/your-project/` page, a card on the home page and `/work/`, a sitemap entry and a line in `llms.txt`.
 - **Write a post:** Posts → Add new. The excerpt is the card text and search description; the first category is the tag. Pictures in the post are copied to the site and converted to WebP. A featured image becomes the picture shown when the post is shared. Videos and other embeds are removed.
 - **Rebuild by hand:** the **Rebuild site** button in the admin bar. It also shows the result of the last rebuild (204 means GitHub accepted it).
 - If a build fails (WordPress down, a required field empty), the live site doesn't change. The failure shows in GitHub → Actions.
 
 List fields (facts, phases, results, stats) are plain text with one item per line. The help text under each field shows the format.
+
+## SEO with Yoast
+
+Yoast SEO works on posts, projects and the **Home settings** page (Site content). In the Yoast box you can set:
+
+- **SEO title** and **Meta description**: used as the page's title and description on ndratris.com. Yoast variables like `%%title%%` and `%%sep%%` work.
+- **Social image** (Social tab, Facebook image, or the X image): the picture shown when the page is shared. Pick it from the media library.
+- **Advanced → Allow search engines to show this in search results? → No**: the page gets `noindex` and is left out of the sitemap.
+
+A Yoast field left empty falls back to the item's own **Search** fields, then to the normal wording. The rest of Yoast doesn't reach the site: ndratris.com keeps its own canonical URLs, schema and sitemap (Yoast's would point at `cms.ndratris.com`). Yoast will warn that search engines are discouraged; that is on purpose for the CMS address only. Changes in Yoast need a rebuild like any other edit.
+
+## Security plugins
+
+Wordfence, Solid Security, Limit Login Attempts Reloaded, two-factor login and a changed login address all work. Two settings break the site, so leave them off:
+
+- "Disable REST API" or "hide wp-json": the contact form stops sending.
+- Blocking `/graphql` (in a firewall rule or a "disable GraphQL" option): the site can't be built.
+
+Caching and optimisation plugins are harmless but do nothing for ndratris.com, which is already static.
 
 ## 5. Indonesian pages
 

@@ -2,7 +2,7 @@
   "hello": "Halo, friends,",
   "heading": "I’m Hendra",
   "headingHidden": " Trisna, a Technical Project Manager in Lombok, Indonesia",
-  "lead": "Technical Project Manager based in Lombok. I plan and run website projects so they launch on time and within scope.",
+  "lead": "I build websites, manage your web project from plan to launch, and look after your site once it’s live. Based in Lombok, working with clients across APAC, America, Europe and Australia.",
   "photoAlt": "Hendra Trisna running along a tree-lined street",
   "logos": [
     {
@@ -90,16 +90,24 @@
   ],
   "services": [
     {
-      "title": "Lead your web delivery",
-      "text": "End-to-end project management from requirements and scope to QA, launch and post-launch support. Remote or hybrid across APAC."
+      "title": "Lead your web project",
+      "text": "I run the project from first brief to launch: scope, timeline, the dev team, QA and sign-off. You get one person to talk to and a clear update every week."
     },
     {
-      "title": "Plan &amp; build WordPress sites",
-      "text": "Multilingual sites, WooCommerce, Elementor and custom builds, plus migrations from platforms like HubSpot."
+      "title": "Build your website",
+      "text": "Company sites, online stores and multilingual sites, built on WordPress, a headless setup or custom code. I choose the stack your team can still run after handover."
+    },
+    {
+      "title": "Get a stuck project moving",
+      "text": "Deadline slipped, the vendor went quiet, or the scope keeps growing? I check where things really stand, agree a new plan with you and get the work back on track."
+    },
+    {
+      "title": "Move to a new platform",
+      "text": "Migrations from HubSpot, Wix, Squarespace or an old CMS. Content, redirects and SEO get checked before launch, so you keep your traffic."
     },
     {
       "title": "Keep your site healthy",
-      "text": "Maintenance, security, performance tuning and troubleshooting, so your site keeps working after launch."
+      "text": "Monthly care for live sites: updates, backups, security checks, speed fixes, and someone to call when something breaks."
     }
   ],
   "roles": [
@@ -140,6 +148,7 @@
   },
   "text": {
     "services_heading": "How I<br>can <em>help</em>",
+    "services_intro": "I’m Hendra Trisna, a web developer and Technical Project Manager in Lombok, Indonesia. Since 2015 I’ve built websites, run web projects and looked after live sites on WordPress, headless setups and custom code, for clients in APAC, America, Europe and Australia.",
     "work_heading": "Projects I’ve <em>led</em>",
     "work_intro": "Fintech, eyewear, sustainable materials, finance, e-commerce and non-profit work, for clients in Hong Kong, the UK, APAC and beyond.",
     "about_heading": "From coding on the Gili Islands<br>to leading delivery <em>across APAC</em>",

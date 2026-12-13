@@ -74,6 +74,11 @@ for (const p of pages) {
   }
   // <img> tags (logos, pictures in blog posts): the WebP copy, full size
   s = s.replace(/(<img\b[^>]*\ssrc=")(\/assets\/[^"]+)(")/g, (m, a, url, b) => sets[url] ? a + sets[url].split(", ").pop().split(" ")[0] + b : m);
+  // Screenshots (they have a sizes attribute): phones get the smaller copy
+  s = s.replace(/(<img\b[^>]*?\ssrc="([^"]+)")([^>]*\ssizes=")/g, (m, a, url, b) => {
+    const set = sets[url.replace(/\.webp$/, ".jpg")] || sets[url.replace(/\.webp$/, ".png")];
+    return set?.includes(", ") ? `${a} srcset="${set}"${b}` : m;
+  });
   if (s !== o) writeFileSync(p, s);
 }
 // Hero photo is a CSS background: browsers that understand image-set() get WebP, the rest keep the JPEG

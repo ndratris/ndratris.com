@@ -2,10 +2,11 @@
 /**
  * Plugin Name: ndratris headless
  * Description: Content model, auto-publish and lockdown for the headless WordPress behind ndratris.com.
- * Version: 1.1.0
+ * Version: 1.2.0
  *
  * Install as a must-use plugin: copy to wp-content/mu-plugins/ndratris-headless.php
  * Needs: WPGraphQL, Advanced Custom Fields (free is enough), WPGraphQL for ACF, Contact Form 7.
+ * Optional: Yoast SEO. Its title, meta description, social image and "noindex" are used by the site (section 2b).
  * In wp-config.php:
  *   define( 'NDRATRIS_SITE', 'https://ndratris.com' );
  *   define( 'NDRATRIS_GH_REPO', 'ndratris/ndratris.com' );
@@ -120,6 +121,13 @@ add_action( 'acf/include_fields', function () {
 			$t( 'results', 'Result numbers', 'textarea', $help( "One per line: Number | label\n3 months | from kickoff to launch" ) ),
 			$t( 'extra_results', 'Other results', 'textarea', $help( 'One result per line.' ) ),
 			$t( 'focus', 'Focus areas', 'text', array( 'instructions' => 'Comma separated, e.g. WordPress, Elementor, Maintenance' ) ),
+			$t( 'tab_shots', 'Screenshots', 'tab' ),
+			$t( 'shot_1', 'Screenshot 1: after the context', 'image', array( 'return_format' => 'array', 'instructions' => 'Wide pictures get a browser frame, tall ones a phone frame. About 1440 px wide (phone: 780). Describe the picture in its Alt Text.' ) ),
+			$t( 'shot_1_caption', 'Caption 1', 'text' ),
+			$t( 'shot_2', 'Screenshot 2: after the first part of What we delivered', 'image', array( 'return_format' => 'array' ) ),
+			$t( 'shot_2_caption', 'Caption 2', 'text' ),
+			$t( 'shot_3', 'Screenshot 3: before How I ran it', 'image', array( 'return_format' => 'array' ) ),
+			$t( 'shot_3_caption', 'Caption 3', 'text' ),
 			$t( 'tab_links', 'Links & logo', 'tab' ),
 			$t( 'website_url', 'Website', 'url' ),
 			$t( 'case_study_url', 'Taksu Digital case study', 'url' ),
@@ -189,6 +197,7 @@ add_action( 'acf/include_fields', function () {
 			$t( 'tab_sections', 'Home sections', 'tab' ),
 			$area( 'stats', 'Stats', "One per line: number | suffix | label | note\n10 | + | Years | in web development", 5 ),
 			$line( 'services_heading', 'Services heading', $html ),
+			$area( 'services_intro', 'Services intro', 'Shown under the heading. Leave an empty line between paragraphs.', 8 ),
 			$area( 'services', 'Services', 'One per line: title | text', 5 ),
 			$line( 'work_heading', 'Work heading', $html ),
 			$area( 'work_intro', 'Work intro' ),
@@ -258,6 +267,57 @@ add_filter( 'use_block_editor_for_post', function ( $use, $post ) {
 add_action( 'add_meta_boxes_page', function ( $post ) {
 	if ( (int) $post->ID === (int) get_option( 'ndratris_home_settings_id' ) ) {
 		remove_post_type_support( 'page', 'editor' );
+	}
+} );
+
+/* ------------------------------------------------------------------ *
+ * 2b. Yoast SEO: what an editor types in the Yoast box reaches the site.
+ *     Only values set on that post are sent (empty when left at Yoast's default), so the site's
+ *     own wording is kept unless Yoast is filled in. Yoast's variables (%%title%%, %%sep%%...) are resolved.
+ *     Canonical URLs, schema and the sitemap stay the site's own: Yoast's would point at this CMS address.
+ * ------------------------------------------------------------------ */
+add_action( 'graphql_register_types', function () {
+	register_graphql_object_type( 'NdratrisYoast', array(
+		'description' => 'Yoast SEO values set on this item (null when left empty)',
+		'fields'      => array(
+			'title'       => array( 'type' => 'String', 'description' => 'SEO title' ),
+			'description' => array( 'type' => 'String', 'description' => 'Meta description' ),
+			'image'       => array( 'type' => 'String', 'description' => 'Social (Facebook/LinkedIn) image URL, or the X image' ),
+			'noindex'     => array( 'type' => 'Boolean', 'description' => '"Allow search engines to show this in search results?" set to No' ),
+		),
+	) );
+	foreach ( array( 'Post', 'Project', 'Page' ) as $type ) {
+		register_graphql_field( $type, 'yoast', array(
+			'type'        => 'NdratrisYoast',
+			'description' => 'Yoast SEO values for the site build',
+			'resolve'     => function ( $model ) {
+				if ( ! defined( 'WPSEO_VERSION' ) ) {
+					return null;
+				}
+				$id   = (int) $model->databaseId;
+				$post = get_post( $id );
+				if ( ! $post || ! current_user_can( 'read_post', $id ) && 'publish' !== $post->post_status ) {
+					return null;
+				}
+				$raw = function ( $key ) use ( $id, $post ) {
+					$v = trim( (string) get_post_meta( $id, '_yoast_wpseo_' . $key, true ) );
+					if ( '' !== $v && function_exists( 'wpseo_replace_vars' ) ) {
+						$v = trim( wpseo_replace_vars( $v, $post ) );
+					}
+					return '' === $v ? null : wp_strip_all_tags( html_entity_decode( $v, ENT_QUOTES, 'UTF-8' ) );
+				};
+				$image = trim( (string) get_post_meta( $id, '_yoast_wpseo_opengraph-image', true ) );
+				if ( '' === $image ) {
+					$image = trim( (string) get_post_meta( $id, '_yoast_wpseo_twitter-image', true ) );
+				}
+				return array(
+					'title'       => $raw( 'title' ),
+					'description' => $raw( 'metadesc' ),
+					'image'       => '' === $image ? null : esc_url_raw( $image ),
+					'noindex'     => '1' === (string) get_post_meta( $id, '_yoast_wpseo_meta-robots-noindex', true ),
+				);
+			},
+		) );
 	}
 } );
 

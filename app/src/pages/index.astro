@@ -5,11 +5,14 @@ import Footer from "../components/Footer.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { home, projects, text, rows } from "../lib/data";
+import { home, projects, text, rows, paragraphs } from "../lib/data";
 import { ASSETS, partial } from "../lib/util";
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const head = partial("home-head").replace("%%ASSETS%%", ASSETS)
-  .replace("%%TITLE%%", attr(home.seo.title)).replace("%%DESCRIPTION%%", attr(home.seo.description));
+  .replace("%%TITLE%%", attr(home.seo.title)).replace("%%DESCRIPTION%%", attr(home.seo.description))
+  // A social image set in Yoast on "Home settings" replaces the default card (its size isn't known, so no width/height)
+  .replace(/\n<meta property="og:image:(width|height)"[^\n]*/g, m => home.seo.image ? "" : m)
+  .replaceAll("https://ndratris.com/assets/og-image.jpg", m => home.seo.image ? `https://ndratris.com${attr(home.seo.image)}` : m);
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 <html lang="en">
@@ -64,6 +67,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <div class="col-lg-5 reveal">
         <div class="eyebrow">Start here</div>
         <h2 class="title" set:html={text("services_heading")} />
+        <div class="help-intro">{paragraphs("services_intro").map(p => <p set:html={p} />)}</div>
       </div>
       <div class="col-lg-7"><div class="help-list" data-stagger>
 {home.services.map((s, i) => (

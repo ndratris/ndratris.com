@@ -188,7 +188,10 @@
 
   /* FAQ: native <details>, so answers are in the page for search engines and work without JavaScript.
      Browsers that can animate to height:auto open and close smoothly; others open instantly. */
+  .faq{padding-bottom:16px}
   .faq-cols{--bs-gutter-x:56px;align-items:flex-start}
+  /* Side by side, every question gets room for two lines, so the rows of both columns line up */
+  @media (min-width:992px){.faq-item h3{display:flex;align-items:center;min-height:2.5em}}
   @media (max-width:991.98px){.faq-cols > :last-child .faq-list{border-top:0}}
   .faq-list{border-top:1px solid var(--line);interpolate-size:allow-keywords}
   .faq-item{border-bottom:1px solid var(--line)}

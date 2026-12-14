@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ndratris headless
  * Description: Content model, auto-publish and lockdown for the headless WordPress behind ndratris.com.
- * Version: 1.3.0
+ * Version:     1.4.0
  *
  * Install as a must-use plugin: copy to wp-content/mu-plugins/ndratris-headless.php
  * Needs: WPGraphQL, Advanced Custom Fields (free is enough), WPGraphQL for ACF, Contact Form 7.
@@ -407,7 +407,7 @@ add_action( 'graphql_register_types', function () {
 
 /* ------------------------------------------------------------------ *
  * 3. Auto-publish: tell GitHub to rebuild the site after content changes.
- *    Changes within a minute are batched into one rebuild. The token can only start this workflow:
+ *    Changes within half a minute are batched into one rebuild. The token can only start this workflow:
  *    it can't change code, even if WordPress were hacked.
  * ------------------------------------------------------------------ */
 function ndratris_queue_rebuild( $new, $old, $post ) {
@@ -420,8 +420,10 @@ function ndratris_queue_rebuild( $new, $old, $post ) {
 		return;
 	}
 	if ( ! wp_next_scheduled( 'ndratris_rebuild' ) ) {
-		wp_schedule_single_event( time() + 60, 'ndratris_rebuild' );
+		wp_schedule_single_event( time() + 30, 'ndratris_rebuild' );
 	}
+	// For the "Publishing…" status in the admin (section 3b)
+	update_option( 'ndratris_publish', array( 'saved' => time() ), false );
 }
 add_action( 'transition_post_status', 'ndratris_queue_rebuild', 10, 3 );
 add_action( 'acf/save_post', function ( $id ) {
@@ -447,6 +449,204 @@ add_action( 'ndratris_rebuild', function () {
 	) );
 	$code = is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_response_code( $res );
 	update_option( 'ndratris_last_rebuild', array( 'time' => time(), 'result' => $code ), false );
+	$state = (array) get_option( 'ndratris_publish', array() );
+	update_option( 'ndratris_publish', array( 'saved' => $state['saved'] ?? time(), 'sent' => time(), 'result' => $code ), false );
+} );
+
+/* ------------------------------------------------------------------ *
+ * 3b. Publishing status in the admin: a spinner as soon as you click Update, then
+ *     "Sending → Building → Live" in the admin bar (and a notice on the edit screen),
+ *     read from GitHub every few seconds while a publish is under way.
+ * ------------------------------------------------------------------ */
+function ndratris_publish_status() {
+	$state = (array) get_option( 'ndratris_publish', array() );
+	if ( ! defined( 'NDRATRIS_GH_TOKEN' ) || ! defined( 'NDRATRIS_GH_REPO' ) ) {
+		return array( 'stage' => 'off' );
+	}
+	if ( empty( $state['saved'] ) ) {
+		return array( 'stage' => 'idle' );
+	}
+	$next = wp_next_scheduled( 'ndratris_rebuild' );
+	if ( $next ) {
+		if ( $next < time() ) {
+			spawn_cron(); // WordPress runs its timed jobs on page loads: give it a nudge
+		}
+		return array( 'stage' => 'queued', 'eta' => max( 0, $next - time() ) );
+	}
+	if ( empty( $state['sent'] ) ) {
+		return array( 'stage' => time() - $state['saved'] > 600 ? 'idle' : 'queued', 'eta' => 0 );
+	}
+	if ( 204 !== (int) $state['result'] ) {
+		return array( 'stage' => 'error', 'message' => 'GitHub refused the publish (' . $state['result'] . '). Check the token in wp-config.php.' );
+	}
+	// The newest run started by WordPress, asked of GitHub at most every 6 seconds
+	$run = get_transient( 'ndratris_publish_run' );
+	if ( false === $run || ( $run['created'] ?? 0 ) < $state['sent'] - 60 ) {
+		$res = wp_remote_get( 'https://api.github.com/repos/' . NDRATRIS_GH_REPO . '/actions/workflows/deploy.yml/runs?event=workflow_dispatch&per_page=3', array(
+			'timeout' => 8,
+			'headers' => array(
+				'Authorization'        => 'Bearer ' . NDRATRIS_GH_TOKEN,
+				'Accept'               => 'application/vnd.github+json',
+				'X-GitHub-Api-Version' => '2022-11-28',
+				'User-Agent'           => 'ndratris-cms',
+			),
+		) );
+		$run = array();
+		foreach ( (array) ( json_decode( wp_remote_retrieve_body( $res ), true )['workflow_runs'] ?? array() ) as $r ) {
+			$created = strtotime( $r['created_at'] ?? '' );
+			if ( $created >= $state['sent'] - 60 ) {
+				$run = array( 'created' => $created, 'status' => $r['status'], 'conclusion' => $r['conclusion'], 'url' => esc_url_raw( $r['html_url'] ), 'updated' => strtotime( $r['updated_at'] ) );
+				break;
+			}
+		}
+		set_transient( 'ndratris_publish_run', $run, 6 );
+	}
+	if ( ! $run ) {
+		return array( 'stage' => time() - $state['sent'] > 600 ? 'idle' : 'starting' );
+	}
+	if ( 'completed' !== $run['status'] ) {
+		return array( 'stage' => 'building', 'url' => $run['url'], 'since' => time() - $run['created'] );
+	}
+	if ( time() - $run['updated'] > 900 ) {
+		return array( 'stage' => 'idle' );
+	}
+	return 'success' === $run['conclusion']
+		? array( 'stage' => 'live', 'site' => NDRATRIS_SITE . '/' )
+		: array( 'stage' => 'failed', 'url' => $run['url'] );
+}
+add_action( 'wp_ajax_ndratris_publish_status', function () {
+	check_ajax_referer( 'ndratris_publish', 'nonce' );
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_send_json_error( null, 403 );
+	}
+	wp_send_json_success( ndratris_publish_status() );
+} );
+add_action( 'admin_bar_menu', function ( $bar ) {
+	if ( is_admin() && current_user_can( 'edit_posts' ) ) {
+		$bar->add_node( array( 'id' => 'nd-publish', 'title' => '<span class="nd-pub-dot"></span><span class="nd-pub-text">ndratris.com</span>', 'href' => NDRATRIS_SITE . '/', 'meta' => array( 'target' => '_blank' ) ) );
+	}
+}, 100 );
+add_action( 'admin_notices', function () {
+	$screen = get_current_screen();
+	if ( $screen && 'post' === $screen->base && current_user_can( 'edit_posts' ) ) {
+		echo '<div id="nd-publish-notice" class="notice nd-pub" hidden><div class="nd-pub-row"><span class="nd-pub-spin"></span><div><strong class="nd-pub-title"></strong><span class="nd-pub-sub"></span></div></div><div class="nd-pub-bar"><i></i></div></div>';
+	}
+} );
+add_action( 'admin_footer', function () {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+	$cfg = array(
+		'ajax'  => admin_url( 'admin-ajax.php' ),
+		'nonce' => wp_create_nonce( 'ndratris_publish' ),
+	);
+	?>
+<style>
+#wp-admin-bar-nd-publish .ab-item{display:flex!important;align-items:center;gap:7px}
+.nd-pub-dot{width:9px;height:9px;border-radius:50%;background:#8c8f94;display:inline-block;flex:none}
+#wp-admin-bar-nd-publish.is-busy .nd-pub-dot{background:transparent;border:2px solid #72aee6;border-top-color:transparent;width:8px;height:8px;animation:nd-spin .8s linear infinite}
+#wp-admin-bar-nd-publish.is-live .nd-pub-dot{background:#00a32a;box-shadow:0 0 0 0 rgba(0,163,42,.6);animation:nd-ping 1.4s ease-out 3}
+#wp-admin-bar-nd-publish.is-failed .nd-pub-dot{background:#d63638}
+.nd-pub{border-left-color:#72aee6;padding:12px 14px 0;overflow:hidden}
+.nd-pub.is-live{border-left-color:#00a32a}.nd-pub.is-failed{border-left-color:#d63638}
+.nd-pub-row{display:flex;gap:12px;align-items:center;padding-bottom:12px}
+.nd-pub-row strong{display:block;font-size:14px;margin-bottom:2px}
+.nd-pub-sub{color:#50575e}
+.nd-pub-spin{width:20px;height:20px;flex:none;border-radius:50%;border:3px solid #c5d9ed;border-top-color:#2271b1;animation:nd-spin .8s linear infinite}
+.nd-pub.is-live .nd-pub-spin{animation:none;border:none;background:#00a32a;position:relative}
+.nd-pub.is-live .nd-pub-spin::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.nd-pub.is-failed .nd-pub-spin{animation:none;border-color:#d63638}
+.nd-pub-bar{height:3px;margin:0 -14px;background:#e5eff8}
+.nd-pub-bar i{display:block;height:100%;width:0;background:#2271b1;transition:width .9s ease}
+.nd-pub.is-live .nd-pub-bar i{background:#00a32a}.nd-pub.is-failed .nd-pub-bar i{background:#d63638}
+.nd-pub-toast{position:fixed;right:24px;bottom:24px;z-index:100000;display:flex;gap:10px;align-items:center;background:#1d2327;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:13px;animation:nd-up .25s ease-out}
+.nd-pub-toast .nd-pub-spin{width:16px;height:16px;border-width:2px;border-color:rgba(255,255,255,.3);border-top-color:#fff}
+@keyframes nd-spin{to{transform:rotate(360deg)}}
+@keyframes nd-ping{to{box-shadow:0 0 0 8px rgba(0,163,42,0)}}
+@keyframes nd-up{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.nd-pub-spin,#wp-admin-bar-nd-publish .nd-pub-dot{animation:none!important}.nd-pub-bar i{transition:none}}
+</style>
+<script>
+(function () {
+	var cfg = <?php echo wp_json_encode( $cfg ); ?>;
+	var bar = document.getElementById('wp-admin-bar-nd-publish');
+	var note = document.getElementById('nd-publish-notice');
+	var timer = null, started = Date.now();
+	var TEXT = {
+		queued:   ['Publishing to ndratris.com…', 'Saved. Getting ready to publish, usually live in 1–2 minutes.', 15],
+		starting: ['Publishing to ndratris.com…', 'Sent. The build is starting, usually live in 1–2 minutes.', 30],
+		building: ['Publishing to ndratris.com…', 'Building and uploading the site. Almost there.', 60],
+		live:     ['Live on ndratris.com ✓', 'Your update is on the site. A hard refresh may be needed to see it.', 100],
+		failed:   ['Publishing failed', 'The live site was not changed. ', 100],
+		error:    ['Publishing failed', '', 100],
+		off:      ['Auto-publish is off', 'Add the GitHub token to wp-config.php to publish automatically.', 0]
+	};
+	function show(s) {
+		var t = TEXT[s.stage];
+		if (bar) {
+			bar.className = bar.className.replace(/\bis-\w+/g, '').trim();
+			var label = bar.querySelector('.nd-pub-text');
+			if (t && s.stage !== 'off') {
+				bar.classList.add(s.stage === 'live' ? 'is-live' : (s.stage === 'failed' || s.stage === 'error') ? 'is-failed' : 'is-busy');
+				label.textContent = s.stage === 'live' ? 'Live ✓' : (s.stage === 'failed' || s.stage === 'error') ? 'Publish failed' : 'Publishing…';
+			} else {
+				label.textContent = 'ndratris.com';
+			}
+			if (s.url && (s.stage === 'failed' || s.stage === 'building')) bar.querySelector('a').href = s.url;
+		}
+		if (!note) return;
+		if (!t || s.stage === 'idle' || s.stage === 'off') { note.hidden = true; return; }
+		note.hidden = false;
+		note.className = 'notice nd-pub' + (s.stage === 'live' ? ' is-live' : (s.stage === 'failed' || s.stage === 'error') ? ' is-failed' : '');
+		note.querySelector('.nd-pub-title').textContent = t[0];
+		var sub = note.querySelector('.nd-pub-sub');
+		sub.textContent = s.stage === 'error' ? s.message : t[1];
+		if (s.url && s.stage === 'failed') { var a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.textContent = 'See what went wrong'; sub.appendChild(a); }
+		if (s.stage === 'live') { var b = document.createElement('a'); b.href = s.site; b.target = '_blank'; b.textContent = ' View the site →'; sub.appendChild(b); }
+		// The bar creeps forward while waiting, so it never looks stuck
+		var creep = Math.min(t[2] + (Date.now() - started) / 4000, s.stage === 'live' || s.stage === 'failed' ? 100 : 92);
+		note.querySelector('.nd-pub-bar i').style.width = (s.stage === 'live' || s.stage === 'failed' || s.stage === 'error' ? 100 : creep) + '%';
+	}
+	function poll() {
+		clearTimeout(timer);
+		fetch(cfg.ajax + '?action=ndratris_publish_status&nonce=' + cfg.nonce, { credentials: 'same-origin' })
+			.then(function (r) { return r.json(); })
+			.then(function (j) {
+				if (!j || !j.success) return;
+				show(j.data);
+				if (['queued', 'starting', 'building'].indexOf(j.data.stage) > -1) timer = setTimeout(poll, 4000);
+			})
+			.catch(function () { timer = setTimeout(poll, 8000); });
+	}
+	function toast() {
+		if (document.querySelector('.nd-pub-toast')) return;
+		var el = document.createElement('div');
+		el.className = 'nd-pub-toast';
+		el.innerHTML = '<span class="nd-pub-spin"></span><span>Saving… then publishing to ndratris.com, usually live in 1–2 minutes.</span>';
+		document.body.appendChild(el);
+		return el;
+	}
+	// Classic edit screens (Site content, projects, client logos): feedback the moment Update is clicked
+	var form = document.getElementById('post');
+	if (form) form.addEventListener('submit', function () { toast(); if (bar) { bar.classList.add('is-busy'); bar.querySelector('.nd-pub-text').textContent = 'Saving…'; } });
+	// Block editor (blog posts): saves without reloading, so watch for the save to finish
+	if (window.wp && wp.data && wp.data.select('core/editor')) {
+		var was = false;
+		wp.data.subscribe(function () {
+			var ed = wp.data.select('core/editor'), saving = ed.isSavingPost() && !ed.isAutosavingPost();
+			if (was && !saving && ed.didPostSaveRequestSucceed() && ed.getEditedPostAttribute('status') === 'publish') {
+				started = Date.now();
+				var el = toast();
+				if (el) setTimeout(function () { el.remove(); }, 6000);
+				setTimeout(poll, 1500);
+			}
+			was = saving;
+		});
+	}
+	poll(); // once per admin page; it keeps going only while a publish is under way
+})();
+</script>
+	<?php
 } );
 
 // "Rebuild site now" button in the admin bar, and the last result

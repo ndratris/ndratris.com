@@ -1,4 +1,5 @@
-# Build the Astro site from WordPress and upload it to IDCloudHost.
+# Build the Astro site from WordPress and upload it to Hostinger, and keep the WordPress
+# plugin (cms/ndratris-headless.php) on cms.ndratris.com up to date.
 # Runs on push to main, by hand, and when WordPress asks for a rebuild (see cms/ndratris-headless.php).
 # Actions are pinned to exact commits, so a hijacked tag can't run in the deploy.
 name: Build and deploy
@@ -42,6 +43,42 @@ jobs:
         working-directory: app
         run: npm ci --ignore-scripts
 
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          # Pinned host key: the upload stops if the server's identity ever changes
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # Runs before the site build, so a plugin fix still goes out when WordPress is struggling.
+      # A plugin with a PHP error would take WordPress down, so it's checked twice (here and with the
+      # server's own PHP) and swapped in only once it passes; the old file stays otherwise.
+      - name: Update the WordPress plugin
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -eu
+          php -l cms/ndratris-headless.php
+          ssh_cmd() { ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-22}" -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes "$SSH_USER@$SSH_HOST" "$@"; }
+          dir="$DEPLOY_PATH/cms/wp-content/mu-plugins"
+          if ! ssh_cmd "test -f '$dir/ndratris-headless.php'"; then
+            echo "::error::$dir/ndratris-headless.php not found, so the plugin was not updated. Install it there once by hand (see cms/README.md)."
+            exit 1
+          fi
+          if [ "$(ssh_cmd "sha256sum '$dir/ndratris-headless.php'" | cut -d' ' -f1)" = "$(sha256sum cms/ndratris-headless.php | cut -d' ' -f1)" ]; then
+            echo "Plugin already up to date"; exit 0
+          fi
+          ssh_cmd "cat > '$dir/.ndratris-headless.new'" < cms/ndratris-headless.php
+          ssh_cmd "cd '$dir' && php -l .ndratris-headless.new && chmod 644 .ndratris-headless.new && mv -f .ndratris-headless.new ndratris-headless.php || { rm -f .ndratris-headless.new; exit 1; }"
+          echo "Plugin updated"
+
       - name: Build (fails, and keeps the live site, if WordPress is unreachable)
         working-directory: app
         env:
@@ -52,8 +89,6 @@ jobs:
 
       - name: Upload over SSH (rsync)
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PORT: ${{ secrets.SSH_PORT }}
@@ -61,13 +96,12 @@ jobs:
         run: |
           set -eu
           test -n "$DEPLOY_PATH" && case "$DEPLOY_PATH" in /*public_html*) ;; *) echo "DEPLOY_PATH must point into public_html"; exit 1;; esac
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          # Pinned host key: the upload stops if the server's identity ever changes
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           rsync -rlz --checksum --delete-after --delay-updates \
             --filter='P .well-known/' --filter='P cgi-bin/' --filter='P /cms/' --filter='P /cms.*/' \
             --chmod=D755,F644 \
             -e "ssh -i ~/.ssh/deploy_key -p ${SSH_PORT:-22} -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes" \
             app/dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
-          rm -f ~/.ssh/deploy_key
+
+      - name: Remove the SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

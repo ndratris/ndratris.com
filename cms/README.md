@@ -16,7 +16,7 @@ WordPress at `cms.ndratris.com` holds the content. The public site is the static
    - Contact Form 7
    - WP Mail SMTP
    - Yoast SEO (optional, see "SEO with Yoast" below)
-3. Copy `ndratris-headless.php` to `wp-content/mu-plugins/` (create the folder if it doesn't exist). Must-use plugins can't be switched off by accident.
+3. Copy `ndratris-headless.php` to `wp-content/mu-plugins/` (create the folder if it doesn't exist). Must-use plugins can't be switched off by accident. After that, every push to `main` updates it automatically (checked for PHP errors first).
 4. Add this to `wp-config.php`, above "That's all, stop editing!":
 
 ```php

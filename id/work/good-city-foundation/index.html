@@ -42,7 +42,15 @@
   <div class="container nav">
     <a href="/id/" class="logo" aria-label="ndratris, beranda">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Utama">
-      <a href="/id/#help">Layanan</a> <a href="/id/#work">Proyek</a> <a href="/id/#about">Tentang</a> <a href="/id/#experience">Pengalaman</a> <a href="/id/blog/">Blog</a> <a href="/id/#contact" class="btn copy-btn">Kontak</a>
+      <a href="/id/#help">Layanan</a>
+      <div class="has-sub">
+        <a href="/id/#work">Proyek</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Tampilkan proyek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub-menu" id="workMenu">
+          <a href="/id/work/articus-finance/">Articus Finance</a> <a href="/id/work/quantifeed/">Quantifeed</a> <a href="/id/work/good-city-foundation/">Good City Foundation</a>
+        </div>
+      </div>
+      <a href="/id/#about">Tentang</a> <a href="/id/#experience">Pengalaman</a> <a href="/id/blog/">Blog</a> <a href="/id/#contact" class="btn copy-btn">Kontak</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-switch" role="group" aria-label="Bahasa"><a href="/work/good-city-foundation/" hreflang="en" lang="en">EN</a><a href="/id/work/good-city-foundation/" hreflang="id" lang="id" aria-current="true">ID</a></div>
@@ -118,7 +126,10 @@
 
     <section class="case-nav">
       <div class="container">
-        <a class="case-next reveal" href="/id/work/bbase/"> <span class="eyebrow">Proyek berikutnya</span> <span class="case-next-title">bbase Design Group <span aria-hidden="true">→</span></span> </a>
+        <nav class="prev-next reveal" aria-label="Proyek lainnya">
+          <a class="pn-link" rel="prev" href="/id/work/articus-finance/"><div class="pn-label"><i class="pn-arrow" aria-hidden="true">←</i><div>Proyek sebelumnya</div></div><div class="pn-title">Articus Finance: migrasi HubSpot ke WordPress</div></a>
+          <a class="pn-link pn-next" rel="next" href="/id/work/bbase/"><div class="pn-label"><div>Proyek berikutnya</div><i class="pn-arrow" aria-hidden="true">→</i></div><div class="pn-title">bbase Design Group</div></a>
+        </nav>
         <aside class="post-cta reveal">
           <div><div class="hello">Yuk, ngobrol,</div><h2>Merencanakan sesuatu yang serupa?</h2><p>Ceritakan proyek Anda, dan saya bantu menyusun scope-nya.</p></div>
           <a href="/id/#contact" class="btn btn-accent" data-contact-open>Mulai obrolan</a>

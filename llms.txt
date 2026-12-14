@@ -53,4 +53,4 @@ Asana, ClickUp, Trello, Slack, Figma, WordPress, Elementor, WooCommerce, ACF, WP
 
 ## Contact
 
-Use the contact form at https://ndratris.com/#contact or connect on LinkedIn.
+Use the contact form at https://ndratris.com/contact/ or connect on LinkedIn.

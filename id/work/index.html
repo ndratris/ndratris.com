@@ -42,7 +42,15 @@
   <div class="container nav">
     <a href="/id/" class="logo" aria-label="ndratris, beranda">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Utama">
-      <a href="/id/#help">Layanan</a> <a href="/id/#work">Proyek</a> <a href="/id/#about">Tentang</a> <a href="/id/#experience">Pengalaman</a> <a href="/id/blog/">Blog</a> <a href="/id/#contact" class="btn copy-btn">Kontak</a>
+      <a href="/id/#help">Layanan</a>
+      <div class="has-sub">
+        <a href="/id/#work">Proyek</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Tampilkan proyek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub-menu" id="workMenu">
+          <a href="/id/work/articus-finance/">Articus Finance</a> <a href="/id/work/quantifeed/">Quantifeed</a> <a href="/id/work/good-city-foundation/">Good City Foundation</a>
+        </div>
+      </div>
+      <a href="/id/#about">Tentang</a> <a href="/id/#experience">Pengalaman</a> <a href="/id/blog/">Blog</a> <a href="/id/#contact" class="btn copy-btn">Kontak</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-switch" role="group" aria-label="Bahasa"><a href="/work/" hreflang="en" lang="en">EN</a><a href="/id/work/" hreflang="id" lang="id" aria-current="true">ID</a></div>
@@ -60,59 +68,57 @@
       <p class="lead">Fintech, kacamata, material berkelanjutan, keuangan, e-commerce, dan organisasi nirlaba, untuk klien di Hong Kong, Inggris, APAC, dan negara lainnya. Sebagian besar dikerjakan bersama tim Taksu Digital, tempat saya menangani pengembangan web, manajemen proyek, dan SEO dasar. Untuk Good City Foundation, saya memimpin tim pengembangan web sebagai freelancer.</p>
     </div>
   </section>
-  <section class="work work-page">
-    <div class="container">
-      <div class="work-grid row">
-        <div class="col-12 col-lg-6">
-        <article class="card lg dark h-100 reveal" data-img data-bg="/assets/work/quantifeed.jpg">
-          <span class="tag">Fintech · Hong Kong</span>
-          <h2><a class="card-link" href="/id/work/quantifeed/">Quantifeed</a></h2>
-          <p>Situs B2B baru untuk fintech manajemen kekayaan, meluncur dalam 3 bulan, lengkap dengan maintenance berkelanjutan dan tiga bagian bahasa baru.</p>
-          <span class="card-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12 col-lg-6">
-        <article class="card lg accent h-100 reveal" data-img data-bg="/assets/work/articus.jpg">
-          <span class="tag">Keuangan · London</span>
-          <h2><a class="card-link" href="/id/work/articus-finance/">Articus Finance</a></h2>
-          <p>Migrasi HubSpot ke WordPress dan domain .com baru untuk broker KPR di London, dengan trafik yang tetap stabil.</p>
-          <span class="card-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12">
-        <article class="card xl dark h-100 reveal" data-img data-bg="/assets/work/good-city-foundation.jpg">
-          <span class="tag">Nirlaba · Asia &amp; Afrika</span>
-          <h2><a class="card-link" href="/id/work/good-city-foundation/">Good City Foundation</a></h2>
-          <p>Sebagai freelancer, memimpin tim pengembangan web untuk organisasi nirlaba yang mendukung kota-kota berkembang di Asia dan Afrika.</p>
-          <span class="card-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12 col-lg-4">
-        <article class="card sm  h-100 reveal" data-img data-bg="/assets/work/bbase.jpg">
-          <span class="tag">Kacamata · Hong Kong</span>
-          <h2><a class="card-link" href="/id/work/bbase/">bbase Design Group</a></h2>
-          <p>Memindahkan situs desainer dan produsen kacamata dari situs hard-coded ke WordPress, dengan maintenance berkelanjutan dan hosting untuk Asia.</p>
-          <span class="card-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12 col-lg-4">
-        <article class="card sm  h-100 reveal" data-img data-bg="/assets/work/bowindex.jpg">
-          <span class="tag">Material berkelanjutan · B2B</span>
-          <h2><a class="card-link" href="/id/work/the-bow-index/">The Bow Index</a></h2>
-          <p>Situs baru yang siap SEO untuk brand material kacamata berkelanjutan. Trafik pencarian organik naik 24× dalam 7 bulan.</p>
-          <span class="card-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
-        <div class="col-12 col-lg-4">
-        <article class="card sm  h-100 reveal" data-img data-bg="/assets/work/kandahemp.jpg">
-          <span class="tag">E-commerce</span>
-          <h2><a class="card-link" href="/id/work/kandahemp/">KandaHemp</a></h2>
-          <p>Memimpin delivery WordPress &amp; WooCommerce, penyelesaian masalah, dan optimasi performa untuk toko online.</p>
-          <span class="card-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
-        </article>
-        </div>
+  <section class="blog-list">
+    <div class="container"><div class="post-grid row row-cols-1 row-cols-md-2 row-cols-lg-3" data-stagger>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Fintech · Hong Kong</span></div>
+        <h2><a class="card-link" href="/id/work/quantifeed/">Quantifeed</a></h2>
+        <p>Situs B2B baru untuk fintech manajemen kekayaan, meluncur dalam 3 bulan, lengkap dengan maintenance berkelanjutan dan tiga bagian bahasa baru.</p>
+        <span class="post-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
+      </article>
       </div>
-    </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Keuangan · London</span></div>
+        <h2><a class="card-link" href="/id/work/articus-finance/">Articus Finance</a></h2>
+        <p>Migrasi HubSpot ke WordPress dan domain .com baru untuk broker KPR di London, dengan trafik yang tetap stabil.</p>
+        <span class="post-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Nirlaba · Asia &amp; Afrika</span></div>
+        <h2><a class="card-link" href="/id/work/good-city-foundation/">Good City Foundation</a></h2>
+        <p>Sebagai freelancer, memimpin tim pengembangan web untuk organisasi nirlaba yang mendukung kota-kota berkembang di Asia dan Afrika.</p>
+        <span class="post-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Kacamata · Hong Kong</span></div>
+        <h2><a class="card-link" href="/id/work/bbase/">bbase Design Group</a></h2>
+        <p>Memindahkan situs desainer dan produsen kacamata dari situs hard-coded ke WordPress, dengan maintenance berkelanjutan dan hosting untuk Asia.</p>
+        <span class="post-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">Material berkelanjutan · B2B</span></div>
+        <h2><a class="card-link" href="/id/work/the-bow-index/">The Bow Index</a></h2>
+        <p>Situs baru yang siap SEO untuk brand material kacamata berkelanjutan. Trafik pencarian organik naik 24× dalam 7 bulan.</p>
+        <span class="post-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">E-commerce</span></div>
+        <h2><a class="card-link" href="/id/work/kandahemp/">KandaHemp</a></h2>
+        <p>Memimpin delivery WordPress &amp; WooCommerce, penyelesaian masalah, dan optimasi performa untuk toko online.</p>
+        <span class="post-more">Lihat studi kasus <span aria-hidden="true">→</span></span>
+      </article>
+      </div>
+    </div></div>
   </section>
 </main>
 

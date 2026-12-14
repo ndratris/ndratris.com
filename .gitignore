@@ -1,0 +1,6 @@
+# Upload zips made from app/dist for manual hosting
+release/
+
+# Mac and Python clutter
+.DS_Store
+__pycache__/

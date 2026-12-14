@@ -1,12 +1,15 @@
 ---
 // Shared <head> and page frame for work and blog pages (the home page has its own head in partials/home-head.html)
+import Header from "../components/Header.astro";
 import { ASSETS, THEME_BOOT, SITE, jsonLd, partial } from "../lib/util";
 import Footer from "../components/Footer.astro";
 interface Props {
   title: string; description: string; url: string; ogType: string; ld: unknown;
-  image?: string; imageSize?: boolean; rss?: boolean; extraHead?: string; modal?: boolean; robots?: string;
+  image?: string; imageSize?: boolean; rss?: boolean; extraHead?: string; modal?: boolean; robots?: string; noindex?: boolean;
 }
-const { title, description, url, ogType, ld, image = `${SITE}/assets/og-image.jpg`, imageSize = false, rss = false, extraHead = "", modal = true, robots = "index, follow, max-image-preview:large, max-snippet:-1" } = Astro.props;
+const { title, description, url, ogType, ld, image = `${SITE}/assets/og-image.jpg`, imageSize = false, rss = false, extraHead = "", modal = true, robots: robotsIn = "index, follow, max-image-preview:large, max-snippet:-1", noindex = false } = Astro.props;
+// Yoast "don't show in search results" (also left out of the sitemap)
+const robots = noindex ? "noindex, follow" : robotsIn;
 ---
 <html lang="en">
 <head>
@@ -41,7 +44,7 @@ const { title, description, url, ogType, ld, image = `${SITE}/assets/og-image.jp
 <Fragment set:html={ASSETS} />
 </head>
 <body class="page-sub">
-<Fragment set:html={partial("header")} />
+<Header />
 <slot />
 <Footer modal={modal} />
 </body>

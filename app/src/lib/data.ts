@@ -18,18 +18,34 @@ export type Project = {
   facts: Fact[]; phases: Phase[]; results: Result[]; extra_results: string[]; focus: string[];
   site: string | null; source: string | null; read: string | null;
   image: string | null; logo: Logo | null; llms: string | null;
+  seo?: Seo; modified?: string; shots?: Shot[];
+  menu?: boolean; sourceLabel?: string | null; readLabel?: string | null; resultsNote?: string | null;
 };
-export type Post = { slug: string; tag: string; title: string; excerpt: string; content: string; date: string };
+export type Shot = { src: string; alt: string; caption: string; width: number; height: number };
+export type Seo = { title: string | null; description: string | null; image?: string | null; noindex?: boolean };
+export type Post = { slug: string; tag: string; title: string; excerpt: string; content: string; date: string; modified?: string; image?: string | null; seo?: Seo };
 export type Home = {
-  seo: { title: string; description: string };
+  seo: { title: string; description: string; image?: string | null };
   hello: string; heading: string; headingHidden: string; lead: string; photoAlt: string;
   logos: { name: string; src: string; width: number; height: number; class: string | null }[];
   stats: { value: number; suffix: string; label: string; note: string }[];
   services: { title: string; text: string }[];
   roles: { when: string; title: string; company: string; text: string }[];
   formId?: string | null;
+  text: Record<string, string>; // every other text on the site, as typed in WordPress (Site content)
+  aboutImages: string[];
 };
 
 export const projects = [...pick<Project[]>("projects", seedProjects as Project[])].sort((a, b) => a.order - b.order);
 export const posts = [...pick<Post[]>("posts", seedPosts as Post[])].sort((a, b) => b.date.localeCompare(a.date));
 export const home = pick<Home>("home", seedHome as Home);
+
+// Page text. Lists are one item per line, "a | b | c"; paragraphs are separated by a blank line.
+const amp = (s: string) => s.replace(/&(?!#?\w+;)/g, "&amp;");
+export const text = (key: string): string => {
+  const v = home.text[key];
+  if (v === undefined) throw new Error(`Unknown page text: ${key}`);
+  return amp(v);
+};
+export const rows = (key: string): string[][] => text(key).split(/\r?\n/).filter(l => l.trim()).map(l => l.split("|").map(x => x.trim()));
+export const paragraphs = (key: string): string[] => text(key).split(/\r?\n\s*\r?\n/).map(p => p.trim()).filter(Boolean);

@@ -1,0 +1,27 @@
+---
+// Contact card with the form: home page, above the footer (WordPress: Site content → Contact)
+import ContactForm from "./ContactForm.astro";
+import { text } from "../lib/data";
+---
+<section id="contact" class="cta">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div class="row split align-items-center cta-row">
+        <div class="cta-intro col-lg-5">
+          <div class="hello" set:html={text("contact_hello")} />
+          <h2 set:html={text("contact_heading")} />
+          <p set:html={text("contact_text")} />
+          <div class="hero-ctas">
+            <a href="#work" class="btn btn-light" set:html={text("btn_see_work")} />
+            <a href="#contactForm" class="btn btn-ghost" data-form-focus set:html={text("btn_consult")} />
+          </div>
+        </div>
+
+        <!-- Sends to Contact Form 7 on the headless WordPress (see docs/contact-form-7.md) -->
+        <div class="col-lg-7">
+        <ContactForm />
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>

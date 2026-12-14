@@ -1,5 +1,5 @@
 ---
-import type { Project } from "../lib/data";
+import { text, type Project } from "../lib/data";
 interface Props { p: Project; hl?: "h2" | "h3" }
 const { p, hl = "h3" } = Astro.props;
 const col = { lg: "col-12 col-lg-6", sm: "col-12 col-lg-4", xl: "col-12" }[p.size];
@@ -11,6 +11,6 @@ const H = hl;
           <span class="tag">{p.tag}</span>
           <H><a class="card-link" href={`/work/${p.slug}/`}>{p.name}</a></H>
           <p>{p.card}</p>
-          <span class="card-more">View case study <span aria-hidden="true">→</span></span>
+          <span class="card-more"><Fragment set:html={text("btn_view_case")} /> <span aria-hidden="true">→</span></span>
         </article>
         </div>

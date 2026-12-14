@@ -1,0 +1,46 @@
+---
+// /contact/: the contact form, plus a link to the Google Maps listing for Ndratris Web Developer.
+import Base from "../../layouts/Base.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import { text, rows } from "../../lib/data";
+import { SITE, AUTHOR, crumbs, plainText, safeHref } from "../../lib/util";
+const url = `${SITE}/contact/`;
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "ContactPage", "@id": `${url}#page`, url, name: "Contact Hendra Trisna", inLanguage: "en", about: AUTHOR },
+  crumbs([["Home", `${SITE}/`], ["Contact", url]])] };
+const listing = safeHref(text("maps_url").replace(/&amp;/g, "&"));
+---
+<Base title={plainText(text("contact_page_seo_title"))} description={plainText(text("contact_page_seo_description"))} url={url} ogType="website" ld={ld} modal={false}>
+
+<main id="top">
+  <section class="blog-hero">
+    <div class="container reveal">
+      <div class="eyebrow" set:html={text("label_contact")} />
+      <h1 class="title" set:html={text("contact_page_heading")} />
+      <p class="lead" set:html={text("contact_page_lead")} />
+    </div>
+  </section>
+
+  <section class="cta contact-main" id="contact">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div class="row split cta-row">
+          <div class="cta-intro col-lg-5">
+            <div class="hello" set:html={text("contact_hello")} />
+            <h2 set:html={text("contact_heading")} />
+            <p set:html={text("contact_text")} />
+            <div class="meta-list">
+{rows("contact_page_facts").map(([label, value]) => <div><b set:html={label} /><Fragment set:html={value} /></div>)}
+            </div>
+            <div class="hero-ctas">
+              <a href="#contactForm" class="btn btn-light" data-form-focus set:html={text("btn_consult")} />
+              <a href={listing} target="_blank" rel="noopener" class="btn btn-ghost" set:html={text("btn_maps")} />
+            </div>
+          </div>
+          <div class="col-lg-7"><ContactForm /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

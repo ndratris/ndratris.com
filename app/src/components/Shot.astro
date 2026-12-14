@@ -1,0 +1,11 @@
+---
+// A screenshot of the client's website inside a case study. Wide pictures get a browser frame, tall ones a phone.
+import type { Shot } from "../lib/data";
+interface Props { shot?: Shot }
+const { shot: s } = Astro.props;
+const phone = s && s.height > s.width;
+---
+{s && <figure class:list={["shot", phone ? "shot-phone" : "shot-wide", "reveal"]}>
+            <div class="shot-frame">{!phone && <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>}<img src={s.src} alt={s.alt} width={s.width} height={s.height} sizes={phone ? "260px" : "(min-width:768px) 720px, 92vw"} loading="lazy" decoding="async"></div>
+            {s.caption && <figcaption>{s.caption}</figcaption>}
+          </figure>}

@@ -206,6 +206,20 @@ def crumbs(items):
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i+1, "name": n, "item": u} for i,(n,u) in enumerate(items)]}
 
+def prev_next(items, i, kind):
+    """Previous / next links; items = [(href, title_html)]. Mirrors app/src/components/PrevNext.astro."""
+    n = len(items); noun = "project" if kind == "project" else "article"
+    if n < 2: return ""
+    prev = ""
+    if n > 2:
+        h, t = items[(i - 1) % n]
+        prev = f'<a class="pn-link" rel="prev" href="{h}"><div class="pn-label"><i class="pn-arrow" aria-hidden="true">←</i><div>Previous {noun}</div></div><div class="pn-title">{t}</div></a>'
+    h, t = items[(i + 1) % n]
+    return f'''        <nav class="prev-next reveal" aria-label="More {noun}s">
+          {prev}
+          <a class="pn-link pn-next" rel="next" href="{h}"><div class="pn-label"><div>Next {noun}</div><i class="pn-arrow" aria-hidden="true">→</i></div><div class="pn-title">{t}</div></a>
+        </nav>'''
+
 def card(p, i, hl="h2"):
     mins = max(1, round(words(p["body"]) / 220))
     return f"""      <div class="col">
@@ -257,7 +271,7 @@ for p in POSTS:
        "isPartOf": {"@id": f"{SITE}/blog/#blog"}},
       crumbs([("Home", f"{SITE}/"), ("Blog", f"{SITE}/blog/"), (p["title"], url)])]}
     extra = f'<meta property="article:published_time" content="{DATE}">\n<meta property="article:author" content="{SITE}/">\n<meta property="article:section" content="{esc(p["tag"])}">\n'
-    others = [o for o in POSTS if o is not p]
+    pn = prev_next([(f"/blog/{x['slug']}/", x["title"]) for x in POSTS], POSTS.index(p), "post")
     page = head(f"{p['title']} | Hendra Trisna", p["desc"], url, "article", ld, extra)
     page += f"""
 <main id="top">
@@ -281,10 +295,7 @@ for p in POSTS:
   </article>
   <section class="blog-list more">
     <div class="container">
-      <h2 class="eyebrow">Keep reading</h2>
-      <div class="post-grid row row-cols-1 row-cols-md-2" data-stagger>
-{chr(10).join(card(o,0,"h3") for o in others)}
-      </div>
+{pn}
     </div>
   </section>
 </main>

@@ -11,12 +11,12 @@ The form on ndratris.com (`#contact`) sends to **Contact Form 7's REST API** on 
 [text* your-name maxlength:120]
 [email* your-email maxlength:160]
 [text your-company maxlength:120]
-[select your-service "Project delivery & PM" "WordPress or WooCommerce build" "Website migration" "Maintenance & performance" "A full-time or contract role" "Something else"]
+[text your-service maxlength:120]
 [textarea* your-message maxlength:4000]
 [submit "Send message"]
 ```
 
-The field names must stay exactly as written. The site's form uses the same names.
+The field names must stay exactly as written. The site's form uses the same names. `your-service` is a plain text field here on purpose: the choices visitors see come from **Site content → Contact form → Choice: options**, so you can change them without touching this form.
 
 3. In the **Mail** tab:
    - **To:** your inbox
@@ -38,14 +38,7 @@ Needs: [your-service]
 
 ## 2. Connect the site
 
-In `index.html`, find `id="contactForm"` and replace both `FORM_ID` placeholders with the ID:
-
-```html
-data-endpoint="https://cms.ndratris.com/wp-json/contact-form-7/v1/contact-forms/123/feedback"
-data-form-id="123"
-```
-
-In the headless build, this ID becomes a WordPress setting instead.
+Type the ID in **Site content → Contact → Contact Form 7 form ID** and rebuild the site.
 
 ## 3. Make sure emails arrive
 

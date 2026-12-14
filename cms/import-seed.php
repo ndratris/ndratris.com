@@ -6,7 +6,7 @@
  *   wp eval-file import-seed.php /path/to/app/src/data
  *
  * Safe to re-run: existing projects and posts (same slug) are updated, not duplicated.
- * Images are copied from the live site (https://ndratris.com/assets/...).
+ * Images are copied from this project's assets/ folder when it's there, otherwise from the live site.
  */
 defined( 'ABSPATH' ) || exit( "Run with: wp eval-file import-seed.php <data dir>\n" );
 require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -21,11 +21,18 @@ $read = function ( $name ) use ( $dir ) {
 	}
 	return $data;
 };
-$image = function ( $path, $post_id ) {
+$image = function ( $path, $post_id ) use ( $dir ) {
 	if ( ! $path ) {
 		return null;
 	}
-	$id = media_sideload_image( 'https://ndratris.com' . $path, $post_id, null, 'id' );
+	$file = dirname( $dir, 3 ) . $path; // app/src/data -> the project folder
+	if ( is_readable( $file ) ) {
+		$tmp = wp_tempnam( basename( $file ) );
+		copy( $file, $tmp );
+		$id = media_handle_sideload( array( 'name' => basename( $file ), 'tmp_name' => $tmp ), $post_id );
+	} else {
+		$id = media_sideload_image( 'https://ndratris.com' . $path, $post_id, null, 'id' );
+	}
 	return is_wp_error( $id ) ? null : $id;
 };
 $upsert = function ( $type, $slug, $fields ) {
@@ -35,6 +42,15 @@ $upsert = function ( $type, $slug, $fields ) {
 		$fields['ID'] = $found[0]->ID;
 	}
 	return wp_insert_post( wp_slash( $fields ), true );
+};
+// Indonesian for the boxes next to each English field (made by tools/i18n/seed_id.py). Only empty boxes are filled.
+$seed_id = is_readable( "$dir/seed-id.json" ) ? json_decode( (string) file_get_contents( "$dir/seed-id.json" ), true ) : array();
+$fill_id = function ( $values, $post_id, $prefix = 'field_nd_' ) {
+	foreach ( (array) $values as $k => $v ) {
+		if ( '' === trim( (string) get_field( $prefix . $k, $post_id, false ) ) ) {
+			update_field( $prefix . $k, $v, $post_id );
+		}
+	}
 };
 $join = function ( $rows, $keys ) {
 	return implode( "\n", array_map( function ( $r ) use ( $keys ) {
@@ -59,6 +75,9 @@ foreach ( $read( 'projects' ) as $p ) {
 		'results' => $join( $p['results'], array( 'value', 'label' ) ), 'extra_results' => implode( "\n", $p['extra_results'] ),
 		'focus' => implode( ', ', $p['focus'] ), 'website_url' => (string) $p['site'], 'case_study_url' => (string) $p['source'],
 		'read_more_url' => (string) $p['read'], 'ai_summary' => (string) $p['llms'],
+		'project_seo_title' => (string) $p['seo']['title'], 'project_seo_description' => (string) $p['seo']['description'],
+		'in_menu' => ! empty( $p['menu'] ), 'source_label' => (string) ( $p['sourceLabel'] ?? '' ),
+		'read_label' => (string) ( $p['readLabel'] ?? '' ), 'results_note' => (string) ( $p['resultsNote'] ?? '' ),
 	);
 	if ( $p['logo'] ) {
 		$f += array( 'logo_alt' => $p['logo']['alt'], 'logo_height' => $p['logo']['height'], 'logo_white' => 'logo-white' === $p['logo']['class'] );
@@ -69,25 +88,43 @@ foreach ( $read( 'projects' ) as $p ) {
 	if ( ! get_field( 'field_nd_card_image', $id ) ) {
 		$f['card_image'] = $image( $p['image'], $id );
 	}
+	foreach ( $p['shots'] as $i => $s ) {
+		$k = 'shot_' . ( $i + 1 );
+		$f[ $k . '_caption' ] = $s['caption'];
+		if ( ! get_field( 'field_nd_' . $k, $id ) && ( $img = $image( $s['src'], $id ) ) ) {
+			update_post_meta( $img, '_wp_attachment_image_alt', wp_slash( $s['alt'] ) );
+			$f[ $k ] = $img;
+		}
+	}
 	foreach ( $f as $k => $v ) {
 		update_field( 'field_nd_' . $k, $v, $id ); // field keys work before any value exists
 	}
+	$fill_id( $seed_id['projects'][ $p['slug'] ] ?? array(), $id );
 	WP_CLI::log( "Project: {$p['slug']}" );
 }
 
 // Blog posts
-foreach ( $read( 'posts' ) as $p ) {
+foreach ( $read( 'posts' ) as $i => $p ) {
 	$cat = term_exists( $p['tag'], 'category' ) ?: wp_insert_term( $p['tag'], 'category' );
 	$id  = $upsert( 'post', $p['slug'], array(
 		'post_title' => wp_specialchars_decode( $p['title'] ), 'post_excerpt' => wp_strip_all_tags( $p['excerpt'] ),
-		'post_content' => $p['content'], 'post_date' => $p['date'] . ' 08:00:00',
+		'post_content' => $p['content'], 'post_date' => $p['date'] . sprintf( ' 08:%02d:00', max( 0, 59 - $i ) ),
 		'post_category' => is_array( $cat ) ? array( (int) $cat['term_id'] ) : array(),
 	) );
+	if ( ! is_wp_error( $id ) ) {
+		$fill_id( $seed_id['posts'][ $p['slug'] ] ?? array(), $id, 'field_nd_post_' );
+	}
 	WP_CLI::log( is_wp_error( $id ) ? 'Post failed: ' . $p['slug'] : "Post: {$p['slug']}" );
 }
 
+// WordPress's sample post would otherwise appear on the blog
+$sample = get_page_by_path( 'hello-world', OBJECT, 'post' );
+if ( $sample && 'Hello world!' === $sample->post_title ) {
+	wp_trash_post( $sample->ID );
+}
+
 // Home settings
-do_action( 'admin_init' ); // creates the Home settings page if needed
+ndratris_ensure_home_settings();
 $home = $read( 'home' );
 $hid  = (int) get_option( 'ndratris_home_settings_id' );
 $h    = array(
@@ -98,7 +135,28 @@ $h    = array(
 	'services' => $join( $home['services'], array( 'title', 'text' ) ),
 	'roles' => $join( $home['roles'], array( 'when', 'title', 'company', 'text' ) ),
 );
+$h += $home['text']; // every other page text has the same name in the file and in WordPress
 foreach ( $h as $k => $v ) {
 	update_field( 'field_nd_' . $k, $v, $hid );
 }
-WP_CLI::success( 'Imported. Check Projects, Posts and Pages → Home settings.' );
+$fill_id( $seed_id['home'] ?? array(), $hid );
+foreach ( $home['aboutImages'] as $i => $path ) {
+	if ( ! get_field( 'field_nd_about_image_' . ( $i + 1 ), $hid ) ) {
+		update_field( 'field_nd_about_image_' . ( $i + 1 ), $image( $path, $hid ), $hid );
+	}
+}
+
+// Client logos
+foreach ( $home['logos'] as $i => $logo ) {
+	$id = $upsert( 'client', sanitize_title( $logo['name'] ), array( 'post_title' => $logo['name'], 'menu_order' => $i + 1 ) );
+	if ( is_wp_error( $id ) ) {
+		continue;
+	}
+	update_field( 'field_nd_client_height', $logo['height'], $id );
+	update_field( 'field_nd_client_white', 'logo-white' === $logo['class'], $id );
+	if ( ! has_post_thumbnail( $id ) && ( $img = $image( $logo['src'], $id ) ) ) {
+		set_post_thumbnail( $id, $img );
+	}
+	WP_CLI::log( "Client logo: {$logo['name']}" );
+}
+WP_CLI::success( 'Imported. Check Site content, Projects, Client logos and Posts.' );

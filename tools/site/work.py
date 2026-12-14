@@ -142,6 +142,20 @@ ORDER = [("quantifeed","lg"),("articus-finance","lg"),("good-city-foundation","x
 _by = {p["slug"]: p for p in P}
 P = [dict(_by[s], size=z) for s,z in ORDER]
 assert len(P) == len(_by)
+def prev_next(items, i, kind):
+    """Previous / next links; items = [(href, title_html)]. Mirrors app/src/components/PrevNext.astro."""
+    n = len(items); noun = "project" if kind == "project" else "article"
+    if n < 2: return ""
+    prev = ""
+    if n > 2:
+        h, t = items[(i - 1) % n]
+        prev = f'<a class="pn-link" rel="prev" href="{h}"><div class="pn-label"><i class="pn-arrow" aria-hidden="true">←</i><div>Previous {noun}</div></div><div class="pn-title">{t}</div></a>'
+    h, t = items[(i + 1) % n]
+    return f'''        <nav class="prev-next reveal" aria-label="More {noun}s">
+          {prev}
+          <a class="pn-link pn-next" rel="next" href="{h}"><div class="pn-label"><div>Next {noun}</div><i class="pn-arrow" aria-hidden="true">→</i></div><div class="pn-title">{t}</div></a>
+        </nav>'''
+
 def card(p, cls=None, hl="h3"):
     cls = cls or p["size"]
     col = {"lg":"col-12 col-lg-6","sm":"col-12 col-lg-4","xl":"col-12"}[cls]
@@ -153,6 +167,17 @@ def card(p, cls=None, hl="h3"):
           <span class="card-more">View case study <span aria-hidden="true">→</span></span>
         </article>
         </div>"""
+
+def list_card(p):
+    """Card on /work/, in the same style as the blog cards. Mirrors app/src/components/ProjectListCard.astro."""
+    return f"""      <div class="col">
+      <article class="post-card h-100">
+        <div class="post-meta"><span class="tag">{esc(p['tag'])}</span></div>
+        <h2><a class="card-link" href="/work/{p['slug']}/">{esc(p['name'])}</a></h2>
+        <p>{esc(p['card'])}</p>
+        <span class="post-more">View case study <span aria-hidden="true">→</span></span>
+      </article>
+      </div>"""
 
 # Work index
 url = f"{SITE}/work/"
@@ -171,12 +196,10 @@ page += f"""
       <p class="lead">Fintech, eyewear, sustainable materials, finance, e-commerce and non-profit work, for clients in Hong Kong, the UK, APAC and beyond. Most were delivered with the team at Taksu Digital, where I handled web development, project management and basic SEO. For Good City Foundation, I led the web development team as a freelancer.</p>
     </div>
   </section>
-  <section class="work work-page">
-    <div class="container">
-      <div class="work-grid row">
-{chr(10).join(card(p, hl="h2") for p in P)}
-      </div>
-    </div>
+  <section class="blog-list">
+    <div class="container"><div class="post-grid row row-cols-1 row-cols-md-2 row-cols-lg-3" data-stagger>
+{chr(10).join(list_card(p) for p in P)}
+    </div></div>
   </section>
 </main>
 """ + foot()
@@ -186,7 +209,7 @@ open(f"{ROOT}/work/index.html","w").write(page)
 for i,p in enumerate(P):
     url = f"{SITE}/work/{p['slug']}/"; t = p.get("title", p["name"])
     img = f"{SITE}/assets/work/{p['img']}" if p['img'] else f"{SITE}/assets/og-image.jpg"
-    nxt = P[(i+1) % len(P)]; prv = P[i-1]
+    pn = prev_next([(f"/work/{x['slug']}/", esc(x.get("title", x["name"]))) for x in P], i, "project")
     ld = {"@context":"https://schema.org","@graph":[
       {"@type":"CreativeWork","@id":f"{url}#case","url":url,"name":f"{t} case study","headline":f"{t}: case study",
        "description":p["summary"],"image":img,"inLanguage":"en","genre":"Case study","keywords":", ".join(p["focus"]),
@@ -269,10 +292,7 @@ for i,p in enumerate(P):
 
     <section class="case-nav">
       <div class="container">
-        <a class="case-next reveal" href="/work/{nxt['slug']}/">
-          <span class="eyebrow">Next project</span>
-          <span class="case-next-title">{esc(nxt.get('title', nxt['name']))} <span aria-hidden="true">→</span></span>
-        </a>
+{pn}
         <aside class="post-cta reveal">
           <div><div class="hello">Let’s talk,</div><h2>Planning something similar?</h2><p>Tell me about your project and I’ll help you scope it.</p></div>
           <a href="/#contact" class="btn btn-accent" data-contact-open>Start a conversation</a>

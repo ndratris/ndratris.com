@@ -99,7 +99,15 @@
     <a href="/" class="logo" aria-label="ndratris, home">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="/#help">Services</a>
-      <a href="/#work">Work</a>
+      <div class="has-sub">
+        <a href="/#work">Work</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Show projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub-menu" id="workMenu">
+          <a href="/work/articus-finance/">Articus Finance</a>
+          <a href="/work/quantifeed/">Quantifeed</a>
+          <a href="/work/good-city-foundation/">Good City Foundation</a>
+        </div>
+      </div>
       <a href="/#about">About</a>
       <a href="/#experience">Experience</a>
       <a href="/blog/">Blog</a>
@@ -179,10 +187,10 @@
 
     <section class="case-nav">
       <div class="container">
-        <a class="case-next reveal" href="/work/quantifeed/">
-          <span class="eyebrow">Next project</span>
-          <span class="case-next-title">Quantifeed <span aria-hidden="true">→</span></span>
-        </a>
+        <nav class="prev-next reveal" aria-label="More projects">
+          <a class="pn-link" rel="prev" href="/work/the-bow-index/"><div class="pn-label"><i class="pn-arrow" aria-hidden="true">←</i><div>Previous project</div></div><div class="pn-title">The Bow Index</div></a>
+          <a class="pn-link pn-next" rel="next" href="/work/quantifeed/"><div class="pn-label"><div>Next project</div><i class="pn-arrow" aria-hidden="true">→</i></div><div class="pn-title">Quantifeed</div></a>
+        </nav>
         <aside class="post-cta reveal">
           <div><div class="hello">Let’s talk,</div><h2>Planning something similar?</h2><p>Tell me about your project and I’ll help you scope it.</p></div>
           <a href="/#contact" class="btn btn-accent" data-contact-open>Start a conversation</a>

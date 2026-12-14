@@ -1,0 +1,37 @@
+# .htaccess for the WordPress folder when it has to sit inside public_html
+# (public_html/cms or public_html/cms.ndratris.com). Rename to .htaccess in that folder.
+# Keep these lines ABOVE "# BEGIN WordPress": WordPress only rewrites its own block.
+#
+# The static site's public_html/.htaccess applies to every folder inside it. These lines undo
+# the parts that would break WordPress, and keep the CMS reachable only at https://cms.ndratris.com.
+
+Options -Indexes
+DirectoryIndex index.php index.html
+# The site's page-not-found file isn't here: WordPress answers missing pages itself
+ErrorDocument 404 default
+
+<IfModule mod_headers.c>
+  # The site's content security policy blocks the admin's scripts; DENY breaks previews and the Customizer
+  Header always unset Content-Security-Policy
+  Header always unset Cross-Origin-Opener-Policy
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # This folder's rules replace the site's rewrite rules (no PHP block here), so repeat what still matters.
+  # 1. Only at https://cms.ndratris.com, never as ndratris.com/cms/... or over http
+  RewriteCond %{HTTP_HOST} !^cms\.ndratris\.com$ [NC,OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://cms.ndratris.com/$1 [L,R=301]
+  # 2. No dotfiles (except SSL renewals), config, logs, backups or install leftovers
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  RewriteRule ^(wp-config\.php|wp-config-sample\.php|readme\.html|license\.txt|wp-admin/install\.php)$ - [F,L,NC]
+  RewriteRule \.(log|sql|bak|ini|env|sh)$ - [F,L,NC]
+  # 3. No PHP run from the uploads folder (a classic way in after a bad plugin)
+  RewriteRule ^wp-content/uploads/.*\.(php|phtml|phar)$ - [F,L,NC]
+</IfModule>
+
+# BEGIN WordPress
+# (WordPress adds its rules here when you save Settings → Permalinks)
+# END WordPress

@@ -56,7 +56,15 @@
   <div class="container nav">
     <a href="/id/" class="logo" aria-label="ndratris, beranda">ndratris<span>.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Utama">
-      <a href="/id/#help">Layanan</a> <a href="/id/#work">Proyek</a> <a href="/id/#about">Tentang</a> <a href="/id/#experience">Pengalaman</a> <a href="/id/blog/">Blog</a> <a href="/id/#contact" class="btn copy-btn">Kontak</a>
+      <a href="/id/#help">Layanan</a>
+      <div class="has-sub">
+        <a href="/id/#work">Proyek</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Tampilkan proyek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub-menu" id="workMenu">
+          <a href="/id/work/articus-finance/">Articus Finance</a> <a href="/id/work/quantifeed/">Quantifeed</a> <a href="/id/work/good-city-foundation/">Good City Foundation</a>
+        </div>
+      </div>
+      <a href="/id/#about">Tentang</a> <a href="/id/#experience">Pengalaman</a> <a href="/id/blog/">Blog</a> <a href="/id/#contact" class="btn copy-btn">Kontak</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-switch" role="group" aria-label="Bahasa"><a href="/" hreflang="en" lang="en">EN</a><a href="/id/" hreflang="id" lang="id" aria-current="true">ID</a></div>

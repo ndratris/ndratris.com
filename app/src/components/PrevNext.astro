@@ -1,0 +1,15 @@
+---
+// Previous / next links under a case study or blog post. The list wraps around, so every page gets both
+// (with two items there is only "next", with one there is nothing). Titles may contain WordPress entities.
+interface Item { href: string; title: string }
+interface Props { items: Item[]; index: number; kind: "project" | "post" }
+const { items, index, kind } = Astro.props;
+const n = items.length;
+const prev = n > 2 ? items[(index - 1 + n) % n] : null;
+const next = n > 1 ? items[(index + 1) % n] : null;
+---
+{next && (
+        <nav class="prev-next reveal" aria-label={kind === "project" ? "More projects" : "More articles"}>
+          {prev && <a class="pn-link" rel="prev" href={prev.href}><div class="pn-label"><i class="pn-arrow" aria-hidden="true">←</i><div>{kind === "project" ? "Previous project" : "Previous article"}</div></div><div class="pn-title" set:html={prev.title} /></a>}
+          <a class="pn-link pn-next" rel="next" href={next.href}><div class="pn-label"><div>{kind === "project" ? "Next project" : "Next article"}</div><i class="pn-arrow" aria-hidden="true">→</i></div><div class="pn-title" set:html={next.title} /></a>
+        </nav>)}

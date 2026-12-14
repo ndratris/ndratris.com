@@ -122,7 +122,94 @@ def load():
     D = json.load(open(DICT)) if os.path.exists(DICT) else {}
     # Astro writes apostrophes as &#39; where Python wrote &#x27;: accept both spellings
     D.update({k.replace("&#x27;", "&#39;"): v.replace("&#x27;", "&#39;") for k, v in D.items() if "&#x27;" in k})
-    return D
+    # Translations typed in WordPress (Site content -> Indonesian), saved by app/scripts/fetch-cms.mjs. They win.
+    cms = os.path.join(os.path.dirname(__file__), "..", "..", "app", "src", "data", "cms", "translations.json")
+    if os.path.exists(cms):
+        D.update(json.load(open(cms)))
+    # Indonesian boxes in WordPress (next to each English field): they win over everything above
+    typed = {}
+    for en, idv in cms_json("id-pairs.json", []):
+        expand(en, idv, typed)
+    D.update(typed)
+    # WordPress turns straight quotes into curly ones, "--" into dashes and so on: match those too
+    plain = {}
+    for k, v in D.items():
+        plain.setdefault(canon(k), v)
+    plain.update({canon(k): v for k, v in typed.items()})
+    for en, idv in cms_json("id-defaults.json", []):  # used only where nothing else translates it
+        if canon(en) not in plain:
+            D[norm(en)] = plain[canon(en)] = norm(idv)
+    d = Dictionary(D, plain)
+    d.typed = {canon(k) for k in typed}
+    return d
+
+
+def cms_json(name, default):
+    p = os.path.join(os.path.dirname(__file__), "..", "..", "app", "src", "data", "cms", name)
+    return json.load(open(p)) if os.path.exists(p) else default
+
+
+LEAD = re.compile(r"^(#+|[-*])\s*")
+
+
+def expand(en, idv, out):
+    """An English field and its Indonesian twin, as pairs: the whole value, then its paragraphs,
+    lines ("## " and "- " markers dropped) and "a | b" cells when both sides have the same number."""
+    amp = lambda x: re.sub(r"&(?!#?\w+;)", "&amp;", x.strip())
+    en, idv = amp(en), amp(idv)
+    if not en or not idv:
+        return
+    if norm(en) != norm(idv):  # a copy of the English adds nothing, and must not hide a real translation
+        out[norm(en)] = norm(idv)
+    for sep in (r"\r?\n\s*\r?\n", r"\r?\n"):
+        a, b = re.split(sep, en), re.split(sep, idv)
+        if len(a) > 1 and len(a) == len(b):
+            for x, y in zip(a, b):
+                expand(LEAD.sub("", x.strip()), LEAD.sub("", y.strip()), out)
+            return
+    a, b = en.split(" | "), idv.split(" | ")
+    if len(a) > 1 and len(a) == len(b):
+        for x, y in zip(a, b):
+            expand(x, y, out)
+
+
+MONTHS = dict(zip("January February March April May June July August September October November December".split(),
+                  "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split()))
+
+
+def piece(k, D):
+    """Indonesian for one piece of text inside a block, or None"""
+    if k in D:
+        return D[k]
+    m = re.fullmatch(r"(\d{1,2}) (\w+) (\d{4})", k)
+    if m and m.group(2) in MONTHS:
+        return f"{m.group(1)} {MONTHS[m.group(2)]} {m.group(3)}"
+    m = re.fullmatch(r"(\d+) (.+)", k)  # "4 min read"
+    if m and m.group(2) in D:
+        return f"{m.group(1)} {D[m.group(2)]}"
+    return None
+
+
+def canon(s):
+    s = re.sub(r"&(?:#39|#x27|apos|#8217|#8216|rsquo|lsquo);|[\u2018\u2019]", "'", s)
+    s = re.sub(r"&(?:quot|#34|#8220|#8221|ldquo|rdquo);|[\u201c\u201d]", '"', s)
+    s = re.sub(r"&(?:#8211|#8212|ndash|mdash);|[\u2013\u2014]", "-", s)
+    s = s.replace("\u2026", "...").replace("&#8230;", "...").replace("\u00a0", " ").replace("&nbsp;", " ")
+    s = s.replace("&#038;", "&amp;")
+    # links: what counts is where they go, not target/rel
+    s = re.sub(r' (?:target|rel)="[^"]*"', "", re.sub(r"<br\s*/>", "<br>", s))
+    return norm(s)
+
+
+class Dictionary:
+    def __init__(self, exact, plain):
+        self.exact, self.plain, self.typed = exact, plain, set()
+
+    def __contains__(self, k):
+        return k in self.exact or canon(k) in self.plain
+
+    def __getitem__(self, k):
+        return self.exact[k] if k in self.exact else self.plain[canon(k)]
 
 
 def localise_href(h):
@@ -173,12 +260,32 @@ def translate(src, D, missing):
         key = norm(raw)
         if not key or not has_words(key) or 'hreflang="' in key:
             continue
-        if key in D:
+        # Each piece of text in the block (a menu, a date line...), or None if one has no translation
+        new = {}
+        for j in range(a, b):
+            t = tokens[j]
+            if t.startswith("<") or not has_words(t):
+                continue
+            rep = piece(norm(t), D)
+            if rep is None and key in D and norm(t) in D[key]:
+                rep = norm(t)  # the same in both languages, e.g. a name or "LinkedIn ↗"
+            if rep is None:
+                new = None
+                break
+            new[j] = t[: len(t) - len(t.lstrip())] + rep + t[len(t.rstrip()):]
+        # A piece typed in an Indonesian box in WordPress beats an older translation of the whole block
+        # (only when that piece's Indonesian isn't already in the block's translation)
+        typed_piece = new and canon(key) not in D.typed and any(
+            canon(norm(tokens[j])) in D.typed and (key not in D or norm(new[j]) not in D[key]) for j in new)
+        if key in D and not typed_piece:
             lead = raw[: len(raw) - len(raw.lstrip())]
             trail = raw[len(raw.rstrip()):]
             out[a] = lead + D[key] + trail
             for j in range(a + 1, b):
                 out[j] = ""
+        elif new:
+            for j, t in new.items():
+                out[j] = t
         else:
             missing.add(key)
     out = TOKEN.split("".join(out))
@@ -230,15 +337,25 @@ def translate_ld(src, D, missing):
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, src, flags=re.S)
 
 
+BODY = re.compile(r"<!--id-body-->.*?<!--/id-body-->", re.S)
+# Finished pages carry no HTML comments (section notes, the article markers)
+unmark = lambda s: re.sub(r"[ \t]*<!--(?!\[if).*?-->[ \t]*\n?", "", s, flags=re.S)
+
+
 def build():
     D = load()
+    bodies = cms_json("id-bodies.json", {})  # whole Indonesian articles typed in WordPress
     missing = set()
     for f in pages():
         path = path_of(f)
         en = open(f).read()
         en = set_alternates(set_switch(en, path, "en"), path)
-        open(f, "w").write(en)
-        idp = translate_ld(translate(en, D, missing), D, missing)
+        open(f, "w").write(unmark(en))
+        src = BODY.sub("<!--id-body-->\x00<!--/id-body-->", en, count=1) if path in bodies else en
+        idp = translate_ld(translate(src, D, missing), D, missing)
+        if path in bodies:
+            body = re.sub(r'(\shref=")([^"]+)(")', lambda m: m.group(1) + localise_href(m.group(2)) + m.group(3), bodies[path])
+            idp = idp.replace("\x00", body, 1)
         idp = idp.replace('<html lang="en">', '<html lang="id">', 1)
         idp = idp.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="id_ID">\n<meta property="og:locale:alternate" content="en_US">', 1)
         idp = re.sub(r'(<link rel="canonical" href=")([^"]+)(")', lambda m: m.group(1) + localise_url(m.group(2)) + m.group(3), idp)
@@ -246,7 +363,7 @@ def build():
         idp = set_switch(idp, path, "id")
         out = os.path.join(ROOT, "id", os.path.relpath(f, ROOT))
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w").write(idp)
+        open(out, "w").write(unmark(idp))
     sitemap()
     if missing:
         print(f"{len(missing)} strings still in English:")

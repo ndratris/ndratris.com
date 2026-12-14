@@ -25,7 +25,8 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
   fill.append(span("btn-wave"));
   btn.prepend(fill);
 });
-  const EMAIL = "teknikhendra@gmail.com";
+  // Put together when used, so bots that scan files for addresses don't find it
+  const EMAIL = ["teknik", "hendra"].join("") + String.fromCharCode(64) + ["gmail", "com"].join(".");
 
   // Scrolling down past 10% of the page shrinks the header into a floating bar. Scrolling back up into the top
   // half returns it to normal; 40px of travel is needed to switch there, so small movements don't make it flicker.

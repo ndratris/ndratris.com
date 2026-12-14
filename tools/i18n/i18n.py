@@ -159,7 +159,8 @@ def expand(en, idv, out):
     en, idv = amp(en), amp(idv)
     if not en or not idv:
         return
-    out[norm(en)] = norm(idv)
+    if norm(en) != norm(idv):  # a copy of the English adds nothing, and must not hide a real translation
+        out[norm(en)] = norm(idv)
     for sep in (r"\r?\n\s*\r?\n", r"\r?\n"):
         a, b = re.split(sep, en), re.split(sep, idv)
         if len(a) > 1 and len(a) == len(b):
@@ -273,7 +274,9 @@ def translate(src, D, missing):
                 break
             new[j] = t[: len(t) - len(t.lstrip())] + rep + t[len(t.rstrip()):]
         # A piece typed in an Indonesian box in WordPress beats an older translation of the whole block
-        typed_piece = new and canon(key) not in D.typed and any(canon(norm(tokens[j])) in D.typed for j in new)
+        # (only when that piece's Indonesian isn't already in the block's translation)
+        typed_piece = new and canon(key) not in D.typed and any(
+            canon(norm(tokens[j])) in D.typed and (key not in D or norm(new[j]) not in D[key]) for j in new)
         if key in D and not typed_piece:
             lead = raw[: len(raw) - len(raw.lstrip())]
             trail = raw[len(raw.rstrip()):]
@@ -335,7 +338,8 @@ def translate_ld(src, D, missing):
 
 
 BODY = re.compile(r"<!--id-body-->.*?<!--/id-body-->", re.S)
-unmark = lambda s: s.replace("<!--id-body-->", "").replace("<!--/id-body-->", "")
+# Finished pages carry no HTML comments (section notes, the article markers)
+unmark = lambda s: re.sub(r"[ \t]*<!--(?!\[if).*?-->[ \t]*\n?", "", s, flags=re.S)
 
 
 def build():

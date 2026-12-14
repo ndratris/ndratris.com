@@ -4,7 +4,11 @@ WordPress at `cms.ndratris.com` holds the content. The public site is the static
 
 ## 1. Install WordPress
 
-1. On IDCloudHost, create the `cms.ndratris.com` subdomain with free SSL and install WordPress there.
+1. Create the `cms.ndratris.com` subdomain with free SSL and install WordPress there.
+   - Best: its folder outside `public_html` (e.g. `/home/USER/cms.ndratris.com`).
+   - If the hosting only allows a folder inside `public_html` (e.g. `public_html/cms`): copy `cms/cms.htaccess` into that folder as `.htaccess` **before** installing, then save Settings → Permalinks once. It undoes the site's rules that break the WordPress admin, keeps the CMS reachable only at `https://cms.ndratris.com`, and blocks `wp-config.php`, dotfiles and PHP in uploads. WordPress adds its own block below; leave the top part in place.
+   - When you upload the site by hand, never delete that folder from `public_html`. (The GitHub deploy already leaves `cms` and `cms.*` folders alone.)
+   - Check after installing: `https://cms.ndratris.com/wp-admin/` opens and its editor works, and `https://ndratris.com/cms/` (your folder name) redirects to `https://cms.ndratris.com/`.
 2. Install and activate these plugins:
    - WPGraphQL
    - Advanced Custom Fields (the free version is enough)

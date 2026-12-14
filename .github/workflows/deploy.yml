@@ -66,12 +66,15 @@ jobs:
         run: |
           set -eu
           php -l cms/ndratris-headless.php
+          # The text the site shows for each Site content box, so empty boxes open with it in WordPress
+          python3 -c "import json; h=json.load(open('app/src/data/home.json'))['text']; i=json.load(open('app/src/data/seed-id.json'))['home']; json.dump({**h, **{k: v for k, v in i.items() if isinstance(v, str)}}, open('/tmp/ndratris-defaults.json', 'w'), ensure_ascii=False)"
           ssh_cmd() { ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-22}" -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes "$SSH_USER@$SSH_HOST" "$@"; }
           dir="$DEPLOY_PATH/cms/wp-content/mu-plugins"
           if ! ssh_cmd "test -f '$dir/ndratris-headless.php'"; then
             echo "::error::$dir/ndratris-headless.php not found, so the plugin was not updated. Install it there once by hand (see cms/README.md)."
             exit 1
           fi
+          ssh_cmd "cat > '$dir/.ndratris-defaults.new' && mv -f '$dir/.ndratris-defaults.new' '$dir/ndratris-defaults.json' && chmod 644 '$dir/ndratris-defaults.json'" < /tmp/ndratris-defaults.json
           if [ "$(ssh_cmd "sha256sum '$dir/ndratris-headless.php'" | cut -d' ' -f1)" = "$(sha256sum cms/ndratris-headless.php | cut -d' ' -f1)" ]; then
             echo "Plugin already up to date"; exit 0
           fi

@@ -112,7 +112,7 @@ def collect(src):
             elif isinstance(o, list):
                 for v in o:
                     walk(v, k)
-            elif isinstance(o, str) and k in ("name", "headline", "description", "jobTitle", "alternativeHeadline", "genre", "keywords", "about") and has_words(o) and not o.startswith("http"):
+            elif isinstance(o, str) and k in ("name", "headline", "description", "jobTitle", "alternativeHeadline", "genre", "keywords", "about", "text") and has_words(o) and not o.startswith("http"):
                 found.append(norm(o))
         walk(json.loads(m.group(1)))
     return found
@@ -210,6 +210,15 @@ class Dictionary:
 
     def __getitem__(self, k):
         return self.exact[k] if k in self.exact else self.plain[canon(k)]
+
+    @property
+    def untagged(self):
+        """The same pairs with tags taken out, for plain-text search data (rebuilt if pairs were added)."""
+        if getattr(self, "_untagged_n", -1) != len(self.exact):
+            strip = lambda t: norm(re.sub(r"<[^>]+>", "", t))
+            self._untagged = {strip(k): strip(v) for k, v in self.exact.items() if "<" in k}
+            self._untagged_n = len(self.exact)
+        return self._untagged
 
 
 def localise_href(h):
@@ -328,9 +337,12 @@ def translate_ld(src, D, missing):
                     return "id"
                 if o.startswith(SITE):
                     return localise_url(o)
-                if k in ("name", "headline", "description", "jobTitle", "alternativeHeadline", "genre", "keywords", "about") and has_words(o):
+                if k in ("name", "headline", "description", "jobTitle", "alternativeHeadline", "genre", "keywords", "about", "text") and has_words(o):
                     if norm(o) in D:
                         return D[norm(o)]
+                    # Search data holds plain text; the page text it comes from may have bold or links
+                    if norm(o) in D.untagged:
+                        return D.untagged[norm(o)]
                     missing.add(norm(o))
             return o
         return '<script type="application/ld+json">' + json.dumps(walk(data), ensure_ascii=False, separators=(",", ":")) + "</script>"

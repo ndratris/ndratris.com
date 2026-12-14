@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ndratris headless
  * Description: Content model, auto-publish and lockdown for the headless WordPress behind ndratris.com.
- * Version:     1.4.0
+ * Version:     1.5.0
  *
  * Install as a must-use plugin: copy to wp-content/mu-plugins/ndratris-headless.php
  * Needs: WPGraphQL, Advanced Custom Fields (free is enough), WPGraphQL for ACF, Contact Form 7.
@@ -238,6 +238,9 @@ add_action( 'acf/include_fields', function () {
 			$line( 'experience_heading', 'Experience heading', $html ),
 			$area( 'experience_facts', 'Experience facts', 'One per line: label | text', 4 ),
 			$area( 'roles', 'Experience', 'One per line: dates | job title | company | text', 6 ),
+			$line( 'faq_heading', 'FAQ heading', $html ),
+			$area( 'faq_intro', 'FAQ intro', 'Shown under the heading. Leave an empty line between paragraphs.', 3 ),
+			$area( 'faq', 'FAQ', "One per line: question | answer. Also sent to Google and AI search as FAQ data.", 10 ),
 			$t( 'tab_about', 'About', 'tab' ),
 			$line( 'about_heading', 'Heading', $html ),
 			$area( 'about_cards', 'Photo cards', 'Four lines: year | place | role', 4 ),
@@ -282,6 +285,7 @@ add_action( 'acf/include_fields', function () {
 			$line( 'label_work', 'Small label above the work (home and Work page)' ),
 			$line( 'label_about', 'Small label above About' ),
 			$line( 'label_experience', 'Small label above Experience' ),
+			$line( 'label_faq', 'Small label above the FAQ' ),
 			$line( 'label_blog', 'Small label on the Blog page' ),
 			$line( 'label_contact', 'Small label on the Contact page' ),
 			$line( 'btn_consult', 'Free consultation button' ),
@@ -404,6 +408,27 @@ add_action( 'graphql_register_types', function () {
 		) );
 	}
 } );
+
+/* ------------------------------------------------------------------ *
+ * 2c. Site content boxes that were never filled in open with the text the site shows
+ *     (ndratris-defaults.json, uploaded next to this file by each deploy), so you edit
+ *     the real text instead of an empty box. Saving stores it. Only on the edit screen:
+ *     the site itself already falls back to the same text when a box is empty.
+ * ------------------------------------------------------------------ */
+add_filter( 'acf/load_value', function ( $value, $post_id, $field ) {
+	if ( ( null !== $value && false !== $value && '' !== $value ) || ! is_admin() || wp_doing_ajax()
+		|| ! in_array( $field['type'] ?? '', array( 'text', 'textarea' ), true )
+		|| ! is_numeric( $post_id ) || 'home-settings' !== get_post_field( 'post_name', (int) $post_id ) ) {
+		return $value;
+	}
+	static $defaults = null;
+	if ( null === $defaults ) {
+		$file     = __DIR__ . '/ndratris-defaults.json';
+		$defaults = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array();
+	}
+	$name = $field['name'] ?? '';
+	return isset( $defaults[ $name ] ) && is_string( $defaults[ $name ] ) ? $defaults[ $name ] : $value;
+}, 10, 3 );
 
 /* ------------------------------------------------------------------ *
  * 3. Auto-publish: tell GitHub to rebuild the site after content changes.

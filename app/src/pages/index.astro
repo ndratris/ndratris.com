@@ -7,7 +7,7 @@ import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { home, projects, text, rows, paragraphs } from "../lib/data";
-import { ASSETS, partial, safeHref } from "../lib/util";
+import { ASSETS, partial, safeHref, plainText } from "../lib/util";
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const head = partial("home-head").replace("%%ASSETS%%", ASSETS)
   .replace("%%TITLE%%", attr(home.seo.title)).replace("%%DESCRIPTION%%", attr(home.seo.description))
@@ -15,10 +15,17 @@ const head = partial("home-head").replace("%%ASSETS%%", ASSETS)
   .replace(/\n<meta property="og:image:(width|height)"[^\n]*/g, m => home.seo.image ? "" : m)
   .replaceAll("https://ndratris.com/assets/og-image.jpg", m => home.seo.image ? `https://ndratris.com${attr(home.seo.image)}` : m);
 const pad = (n: number) => String(n).padStart(2, "0");
+// FAQ: shown on the page and sent to search engines and AI search as FAQPage data
+const faq = rows("faq").filter(r => r.length >= 2 && r[0] && r[1]).map(([q, ...a]) => [q, a.join(" | ")]);
+const faqLd = JSON.stringify({
+  "@context": "https://schema.org", "@type": "FAQPage", "@id": "https://ndratris.com/#faq",
+  mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: plainText(q), acceptedAnswer: { "@type": "Answer", text: plainText(a) } })),
+}).replace(/</g, "\\u003c");
 ---
 <html lang="en">
 <head>
 <Fragment set:html={head} />
+{faq.length > 0 && <script is:inline type="application/ld+json" set:html={faqLd}></script>}
 </head>
 <body>
 
@@ -117,6 +124,27 @@ const pad = (n: number) => String(n).padStart(2, "0");
       </div>
     </div></div>
   </section>
+
+  <!-- FAQ: heading on top, questions split over two columns (first half left) -->
+{faq.length > 0 && (
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow" set:html={text("label_faq")} />
+          <h2 class="title" set:html={text("faq_heading")} />
+        </div>
+        <div>{paragraphs("faq_intro").map(p => <p set:html={p} />)}</div>
+      </div>
+      <div class="row faq-cols">
+{[faq.slice(0, Math.ceil(faq.length / 2)), faq.slice(Math.ceil(faq.length / 2))].map(col => (
+        <div class="col-lg-6"><div class="faq-list" data-stagger>
+{col.map(([q, a]) => <details class="faq-item"><summary><h3 set:html={q} /><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p set:html={a} /></div></details>)}
+        </div></div>))}
+      </div>
+    </div>
+  </section>
+)}
 
   <!-- CTA -->
   <Contact />

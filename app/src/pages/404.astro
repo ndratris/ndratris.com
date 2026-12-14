@@ -1,15 +1,38 @@
 ---
+// Page not found: a paper boat drifting on soft waves. Text from WordPress (Site content → Other pages).
 import Base from "../layouts/Base.astro";
+import { text } from "../lib/data";
 import { SITE } from "../lib/util";
 ---
 <Base title="Page not found | ndratris" description="This page doesn’t exist. Head back to the home page, the case studies or the blog." url={`${SITE}/404.html`} ogType="website" ld={{ "@context": "https://schema.org", "@type": "WebPage", name: "Page not found" }} robots="noindex, follow">
 
 <main id="top">
-  <section class="blog-hero">
-    <div class="container reveal">
-      <div class="eyebrow">404</div>
-      <h1 class="title">This page has <em>moved</em> or never existed</h1>
-      <p class="lead">Try the <a href="/">home page</a>, the <a href="/work/">case studies</a> or the <a href="/blog/">blog</a>.</p>
+  <section class="lost">
+    <div class="container">
+      <div class="lost-card cta-card">
+        <div class="lost-art" aria-hidden="true">
+          <span class="lost-num">4<span class="lost-sun"></span>4</span>
+          <svg class="lost-boat" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <path class="lost-hull" d="M10 44h100l-14 18H24z"/>
+            <path class="lost-sail" d="M60 6v38M60 10 88 40H60M60 18 38 40h22"/>
+          </svg>
+          <svg class="lost-sea" viewBox="0 0 600 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path class="lost-wave" d="M-150 22c25 0 25-12 50-12s25 12 50 12 25-12 50-12 25 12 50 12 25-12 50-12 25 12 50 12 25-12 50-12 25 12 50 12 25-12 50-12 25 12 50 12 25-12 50-12 25 12 50 12 25-12 50-12 25 12 50 12 25-12 50-12 25 12 50 12"/>
+            <path class="lost-wave lost-wave2" d="M-150 44c25 0 25-10 50-10s25 10 50 10 25-10 50-10 25 10 50 10 25-10 50-10 25 10 50 10 25-10 50-10 25 10 50 10 25-10 50-10 25 10 50 10 25-10 50-10 25 10 50 10 25-10 50-10 25 10 50 10 25-10 50-10 25 10 50 10"/>
+          </svg>
+        </div>
+        <div class="lost-text reveal">
+          <div class="hello" set:html={text("notfound_hello")} />
+          <h1 class="title" set:html={text("notfound_heading")} />
+          <p class="lead" set:html={text("notfound_text")} />
+          <nav class="lost-links" aria-label="Places to go">
+            <a href="/" class="btn btn-accent">Home</a>
+            <a href="/work/" class="btn btn-ghost">Case studies</a>
+            <a href="/blog/" class="btn btn-ghost">Blog</a>
+            <a href="/contact/" class="btn btn-ghost">Contact</a>
+          </nav>
+        </div>
+      </div>
     </div>
   </section>
 </main>

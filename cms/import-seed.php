@@ -43,6 +43,15 @@ $upsert = function ( $type, $slug, $fields ) {
 	}
 	return wp_insert_post( wp_slash( $fields ), true );
 };
+// Indonesian for the boxes next to each English field (made by tools/i18n/seed_id.py). Only empty boxes are filled.
+$seed_id = is_readable( "$dir/seed-id.json" ) ? json_decode( (string) file_get_contents( "$dir/seed-id.json" ), true ) : array();
+$fill_id = function ( $values, $post_id, $prefix = 'field_nd_' ) {
+	foreach ( (array) $values as $k => $v ) {
+		if ( '' === trim( (string) get_field( $prefix . $k, $post_id, false ) ) ) {
+			update_field( $prefix . $k, $v, $post_id );
+		}
+	}
+};
 $join = function ( $rows, $keys ) {
 	return implode( "\n", array_map( function ( $r ) use ( $keys ) {
 		return implode( ' | ', array_map( function ( $k ) use ( $r ) { return $r[ $k ]; }, $keys ) );
@@ -67,6 +76,8 @@ foreach ( $read( 'projects' ) as $p ) {
 		'focus' => implode( ', ', $p['focus'] ), 'website_url' => (string) $p['site'], 'case_study_url' => (string) $p['source'],
 		'read_more_url' => (string) $p['read'], 'ai_summary' => (string) $p['llms'],
 		'project_seo_title' => (string) $p['seo']['title'], 'project_seo_description' => (string) $p['seo']['description'],
+		'in_menu' => ! empty( $p['menu'] ), 'source_label' => (string) ( $p['sourceLabel'] ?? '' ),
+		'read_label' => (string) ( $p['readLabel'] ?? '' ), 'results_note' => (string) ( $p['resultsNote'] ?? '' ),
 	);
 	if ( $p['logo'] ) {
 		$f += array( 'logo_alt' => $p['logo']['alt'], 'logo_height' => $p['logo']['height'], 'logo_white' => 'logo-white' === $p['logo']['class'] );
@@ -88,6 +99,7 @@ foreach ( $read( 'projects' ) as $p ) {
 	foreach ( $f as $k => $v ) {
 		update_field( 'field_nd_' . $k, $v, $id ); // field keys work before any value exists
 	}
+	$fill_id( $seed_id['projects'][ $p['slug'] ] ?? array(), $id );
 	WP_CLI::log( "Project: {$p['slug']}" );
 }
 
@@ -99,6 +111,9 @@ foreach ( $read( 'posts' ) as $i => $p ) {
 		'post_content' => $p['content'], 'post_date' => $p['date'] . sprintf( ' 08:%02d:00', max( 0, 59 - $i ) ),
 		'post_category' => is_array( $cat ) ? array( (int) $cat['term_id'] ) : array(),
 	) );
+	if ( ! is_wp_error( $id ) ) {
+		$fill_id( $seed_id['posts'][ $p['slug'] ] ?? array(), $id, 'field_nd_post_' );
+	}
 	WP_CLI::log( is_wp_error( $id ) ? 'Post failed: ' . $p['slug'] : "Post: {$p['slug']}" );
 }
 
@@ -124,6 +139,7 @@ $h += $home['text']; // every other page text has the same name in the file and 
 foreach ( $h as $k => $v ) {
 	update_field( 'field_nd_' . $k, $v, $hid );
 }
+$fill_id( $seed_id['home'] ?? array(), $hid );
 foreach ( $home['aboutImages'] as $i => $path ) {
 	if ( ! get_field( 'field_nd_about_image_' . ( $i + 1 ), $hid ) ) {
 		update_field( 'field_nd_about_image_' . ( $i + 1 ), $image( $path, $hid ), $hid );

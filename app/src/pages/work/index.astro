@@ -3,19 +3,19 @@
 import Base from "../../layouts/Base.astro";
 import ProjectListCard from "../../components/ProjectListCard.astro";
 import { projects, text } from "../../lib/data";
-import { SITE, AUTHOR, crumbs } from "../../lib/util";
+import { SITE, AUTHOR, crumbs, plainText } from "../../lib/util";
 const url = `${SITE}/work/`;
 const ld = { "@context": "https://schema.org", "@graph": [
   { "@type": "CollectionPage", "@id": `${url}#page`, url, name: "Projects led by Hendra Trisna", inLanguage: "en", about: AUTHOR,
     mainEntity: { "@type": "ItemList", itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/work/${p.slug}/`, name: p.title || p.name })) } },
   crumbs([["Home", `${SITE}/`], ["Work", url]])] };
 ---
-<Base title="Web project case studies | Hendra Trisna" description="Case studies of web projects led by Hendra Trisna: fintech, eyewear, finance, e-commerce and non-profit websites for Hong Kong, the UK and APAC." url={url} ogType="website" ld={ld} image={`${SITE}/assets/og-image.jpg`}>
+<Base title={plainText(text("work_page_seo_title"))} description={plainText(text("work_page_seo_description"))} url={url} ogType="website" ld={ld} image={`${SITE}/assets/og-image.jpg`}>
 
 <main id="top">
   <section class="blog-hero">
     <div class="container reveal">
-      <div class="eyebrow">Selected work</div>
+      <div class="eyebrow" set:html={text("label_work")} />
       <h1 class="title" set:html={text("work_page_heading")} />
       <p class="lead" set:html={text("work_page_lead")} />
     </div>

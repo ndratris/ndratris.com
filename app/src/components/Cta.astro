@@ -6,5 +6,5 @@ const { kind } = Astro.props;
 ---
 <aside class="post-cta reveal">
         <div><div class="hello" set:html={text("contact_hello")} /><h2 set:html={text(`${kind}_cta_heading`)} /><p set:html={text(`${kind}_cta_text`)} /></div>
-        <a href="/contact/" class="btn btn-accent" data-contact-open>Start a conversation</a>
+        <a href="/contact/" class="btn btn-accent" data-contact-open set:html={text("btn_start_conversation")} />
       </aside>

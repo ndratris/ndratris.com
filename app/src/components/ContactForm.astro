@@ -1,7 +1,15 @@
 ---
-// The contact form. The Contact Form 7 ID comes from WordPress (Home settings) or the PUBLIC_CF7_FORM_ID env var.
+// The contact form. Labels and options come from WordPress (Site content → Contact form).
+// The Contact Form 7 ID comes from WordPress (Home settings) or the PUBLIC_CF7_FORM_ID env var.
 import { partial } from "../lib/util";
-import { home } from "../lib/data";
+import { home, text } from "../lib/data";
 const id = String(home.formId || import.meta.env.PUBLIC_CF7_FORM_ID || "FORM_ID").replace(/\D/g, "") || "FORM_ID";
+const attr = (s: string) => s.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
+const options = text("form_options").split(/\r?\n/).map(o => o.trim()).filter(Boolean)
+  .map(o => `              <option>${o.replace(/<[^>]+>/g, "")}</option>`).join("\n");
+const html = partial("form").replaceAll("FORM_ID", id)
+  .replace("%%form_options%%", () => options)
+  .replace(/placeholder="%%(\w+)%%"/g, (_, k) => `placeholder="${attr(text(k))}"`)
+  .replace(/%%(\w+)%%/g, (_, k) => text(k));
 ---
-<Fragment set:html={partial("form").replaceAll("FORM_ID", id)} />
+<Fragment set:html={html} />

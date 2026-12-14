@@ -4,7 +4,7 @@ import Base from "../../../layouts/Base.astro";
 import Cta from "../../../components/Cta.astro";
 import Shot from "../../../components/Shot.astro";
 import PrevNext from "../../../components/PrevNext.astro";
-import { projects, rows } from "../../../lib/data";
+import { projects, rows, text } from "../../../lib/data";
 import { SITE, AUTHOR, crumbs, escapeHtml, pageTitle } from "../../../lib/util";
 export function getStaticPaths() {
   return projects.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
@@ -45,13 +45,13 @@ const hasResults = p.results.length || p.extra_results.length;
           <dl>
 {p.facts.map(f => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
           </dl>
-          <div class="case-links">{p.site && <a class="btn btn-ghost" href={p.site} target="_blank" rel="noopener">Visit website ↗</a>}{p.source && <a class="btn btn-ghost" href={p.source} target="_blank" rel="noopener">Taksu Digital case study ↗</a>}{p.read && <a class="btn btn-ghost" href={p.read}>Read my migration checklist</a>}</div>
+          <div class="case-links">{p.site && <a class="btn btn-ghost" href={p.site} target="_blank" rel="noopener" set:html={text("btn_visit_site")} />}{p.source && <a class="btn btn-ghost" href={p.source} target="_blank" rel="noopener" set:html={p.sourceLabel || "Full case study ↗"} />}{p.read && <a class="btn btn-ghost" href={p.read} set:html={p.readLabel || "Related article"} />}</div>
         </aside>
         </div>
         <div class="col-lg">
         <div class="case-main">
           <div class="case-block reveal">
-            <h2 class="eyebrow">The context</h2>
+            <h2 class="eyebrow" set:html={text("label_context")} />
             <p class="case-lead">{p.context}</p>
           </div>
           <Shot shot={shot1} />
@@ -66,20 +66,20 @@ const hasResults = p.results.length || p.extra_results.length;
           {j === 0 && <Shot shot={shot2} />}</Fragment>))}
 {hasResults ? (
           <div class="case-block reveal">
-            <h2 class="eyebrow">Results</h2>
+            <h2 class="eyebrow" set:html={text("label_results")} />
             {p.results.length > 0 && <div class="case-stats" data-stagger>{p.results.map(r => <div class="case-stat"><b>{r.value}</b><span>{r.label}</span></div>)}</div>}
             {p.extra_results.length > 0 && <ul class="case-list">{p.extra_results.map(x => <li>{x}</li>)}</ul>}
-            <p class="case-note">Team results from the Taksu Digital case study, limited to the web and SEO work.</p>
+            {p.resultsNote && <p class="case-note" set:html={p.resultsNote} />}
           </div>) : null}
           <Shot shot={shot3} />
           <div class="case-block reveal">
-            <h2 class="eyebrow">How I ran it</h2>
+            <h2 class="eyebrow" set:html={text("label_how")} />
             <ol class="case-steps" data-stagger>
 {rows("case_steps").map(([step, detail]) => <li><b set:html={step} />{" "}<Fragment set:html={detail} /></li>)}
             </ol>
           </div>
           <div class="case-block reveal">
-            <h2 class="eyebrow">Focus areas</h2>
+            <h2 class="eyebrow" set:html={text("label_focus")} />
             <div class="chips">{p.focus.map(x => <span>{x}</span>)}</div>
           </div>
         </div>

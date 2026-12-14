@@ -12,8 +12,8 @@ import { text } from "../lib/data";
           <h2 set:html={text("contact_heading")} />
           <p set:html={text("contact_text")} />
           <div class="hero-ctas">
-            <a href="#work" class="btn btn-light">See my work</a>
-            <a href="#contactForm" class="btn btn-ghost" data-form-focus>Free consultation</a>
+            <a href="#work" class="btn btn-light" set:html={text("btn_see_work")} />
+            <a href="#contactForm" class="btn btn-ghost" data-form-focus set:html={text("btn_consult")} />
           </div>
         </div>
 

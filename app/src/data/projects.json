@@ -128,7 +128,11 @@
         "width": 780,
         "height": 1688
       }
-    ]
+    ],
+    "menu": true,
+    "sourceLabel": "Taksu Digital case study ↗",
+    "readLabel": null,
+    "resultsNote": "Team results from the Taksu Digital case study, limited to the web and SEO work."
   },
   {
     "slug": "articus-finance",
@@ -249,7 +253,11 @@
         "width": 780,
         "height": 1688
       }
-    ]
+    ],
+    "menu": true,
+    "sourceLabel": "Taksu Digital case study ↗",
+    "readLabel": "Read my migration checklist",
+    "resultsNote": "Team results from the Taksu Digital case study, limited to the web and SEO work."
   },
   {
     "slug": "good-city-foundation",
@@ -341,7 +349,11 @@
         "width": 780,
         "height": 1688
       }
-    ]
+    ],
+    "menu": true,
+    "sourceLabel": null,
+    "readLabel": null,
+    "resultsNote": null
   },
   {
     "slug": "bbase",
@@ -457,7 +469,11 @@
         "width": 780,
         "height": 1688
       }
-    ]
+    ],
+    "menu": false,
+    "sourceLabel": "Taksu Digital case study ↗",
+    "readLabel": null,
+    "resultsNote": null
   },
   {
     "slug": "the-bow-index",
@@ -583,7 +599,11 @@
         "width": 780,
         "height": 1688
       }
-    ]
+    ],
+    "menu": false,
+    "sourceLabel": "Taksu Digital case study ↗",
+    "readLabel": null,
+    "resultsNote": "Team results from the Taksu Digital case study, limited to the web and SEO work."
   },
   {
     "slug": "kandahemp",
@@ -673,6 +693,10 @@
         "width": 780,
         "height": 1688
       }
-    ]
+    ],
+    "menu": false,
+    "sourceLabel": null,
+    "readLabel": null,
+    "resultsNote": null
   }
 ]

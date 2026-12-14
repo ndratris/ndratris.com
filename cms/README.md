@@ -57,8 +57,13 @@ Deploys stay switched off until `DEPLOY_ENABLED` is `true`.
 
 ## 4. Day to day
 
-- **Change text on a page:** Site content in the left menu. The tabs follow the site: Banner, Home sections, About, Contact, Other pages, Search, Indonesian. A field left empty shows the original text.
+- **Change text on a page:** Site content in the left menu. The tabs follow the site: Banner, Home sections, About, Contact, Contact form, Menu & footer, Buttons & labels, Other pages, Search, Indonesian. A field left empty shows the original text.
+- **Menu and footer:** Site content → Menu & footer. One link per line, `label | link`. In the main menu the last line is the red button, and the item linking to `/#work` gets a dropdown of the projects with **Show in the Work menu** ticked (Card tab). A LinkedIn link in the footer shows as the logo. Only links starting with `/`, `#`, `https://`, `mailto:` or `tel:` are kept.
+- **Banner photo and share image:** Site content → Banner → Photo, and Search → Default share image. The build crops them to the right size (portrait 993 × 1494, and 1200 × 630).
+- **Contact form choices:** Site content → Contact form. One option per line. The Contact Form 7 form must use a text field for `your-service` (see `docs/contact-form-7.md`).
+- **Page not found:** Site content → Other pages.
 - **Add a client logo:** Client logos → Add. The title is the client's name and the featured image is the logo (PNG, JPG or WebP; SVG isn't accepted).
+- **Case study buttons and notes:** in each project, Links & logo has the button text for the source case study and the related article, and Case study has an optional note under the results.
 - **Add a project:** Projects → Add new project. Fill in the Card tab (that's the card on the home page and `/work/`), then the Case study tab (the project's own page) and the Screenshots tab (up to three pictures of the client's site, placed through the text). Set **Order** under Page Attributes: lower numbers come first. Publish, and about two minutes later the site has a new `/work/your-project/` page, a card on the home page and `/work/`, a sitemap entry and a line in `llms.txt`.
 - **Write a post:** Posts → Add new. The excerpt is the card text and search description; the first category is the tag. Pictures in the post are copied to the site and converted to WebP. A featured image becomes the picture shown when the post is shared. Videos and other embeds are removed.
 - **Rebuild by hand:** the **Rebuild site** button in the admin bar. It also shows the result of the last rebuild (204 means GitHub accepted it).
@@ -87,7 +92,16 @@ Caching and optimisation plugins are harmless but do nothing for ndratris.com, w
 
 ## 5. Indonesian pages
 
-The `/id/` pages are translated from `tools/i18n/id.json`. Text you change or add in WordPress appears in English there until you translate it: **Site content → Indonesian**, one line each, `English => Indonesian`. To list what's missing, run `python3 tools/i18n/i18n.py extract --root app/dist` after a build.
+Every text box in WordPress has an **Indonesian** box beside it, as in WPML: Site content, every project, and every blog post (the post's "Indonesian & search" box has the Indonesian title, excerpt and the whole article). Type both and publish; the build uses the Indonesian for the `/id/` page.
+
+- The import fills the Indonesian boxes with the current translations, so you only need to change what you change in English.
+- An empty Indonesian box falls back to the saved word list (`tools/i18n/id.json`, and **Site content → Indonesian** for odd pieces), then to the English.
+- Lists work line by line: keep the same lines and `|` columns in both boxes. Links (`| /blog/`) stay as they are.
+- One English text has one Indonesian text everywhere. If "Contact" appears in the menu and the footer, give it the same Indonesian in both, or the last one wins.
+- A new project without an Indonesian search title gets "Studi kasus {name}".
+- The page-not-found page has one version for both languages.
+
+To list what is still in English, run `python3 tools/i18n/i18n.py extract --root app/dist` after a build. After changing `tools/i18n/id.json`, run `python3 tools/i18n/seed_id.py` so a fresh import gets the new translations.
 
 ## What the plugin locks down
 

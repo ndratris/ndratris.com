@@ -25,3 +25,6 @@ export const plain = (s: string) => s.replace(/<[^>]+>/g, "")
 // Search results cut titles at about 60 characters: the name is added only when it fits
 export const pageTitle = (t: string) => (t.length + 16 <= 60 ? `${t} | Hendra Trisna` : t);
 export const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Links typed in WordPress: site paths, anchors, http(s), mailto and tel only
+export const safeHref = (href: string) => /^(https?:\/\/|\/|#|mailto:|tel:)/i.test(href.trim()) && !/["<>\s]/.test(href.trim()) ? href.trim() : "#";
+export const plainText = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&rsquo;/g, "’").trim();

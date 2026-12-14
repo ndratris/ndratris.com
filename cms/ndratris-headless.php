@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ndratris headless
  * Description: Content model, auto-publish and lockdown for the headless WordPress behind ndratris.com.
- * Version: 1.2.0
+ * Version: 1.3.0
  *
  * Install as a must-use plugin: copy to wp-content/mu-plugins/ndratris-headless.php
  * Needs: WPGraphQL, Advanced Custom Fields (free is enough), WPGraphQL for ACF, Contact Form 7.
@@ -97,6 +97,27 @@ add_action( 'acf/include_fields', function () {
 	$help = function ( $s ) {
 		return array( 'instructions' => $s, 'rows' => 5 );
 	};
+	// Every text field gets an Indonesian twin beside it (name_id), used for the /id/ pages.
+	// Empty Indonesian: the site uses the word list (tools/i18n/id.json), or shows the English.
+	$bilingual = function ( $fields, $skip = array() ) {
+		$out = array();
+		foreach ( $fields as $f ) {
+			if ( ! in_array( $f['type'], array( 'text', 'textarea' ), true ) || in_array( $f['name'], $skip, true ) ) {
+				$out[] = $f;
+				continue;
+			}
+			$f['wrapper'] = array( 'width' => 50 );
+			$out[]        = $f;
+			$out[]        = array_merge( $f, array(
+				'key'          => $f['key'] . '_id',
+				'name'         => $f['name'] . '_id',
+				'label'        => 'Indonesian',
+				'instructions' => 'Empty: uses the saved translation, or the English.',
+				'required'     => 0,
+			) );
+		}
+		return $out;
+	};
 
 	acf_add_local_field_group( array(
 		'key'                => 'group_nd_project',
@@ -105,13 +126,14 @@ add_action( 'acf/include_fields', function () {
 		'graphql_field_name' => 'projectFields',
 		'location'           => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'project' ) ) ),
 		'position'           => 'acf_after_title',
-		'fields'             => array(
+		'fields'             => $bilingual( array(
 			$t( 'tab_card', 'Card', 'tab' ),
 			$t( 'tag', 'Tag', 'text', array( 'instructions' => 'Small label, e.g. "Fintech · Hong Kong"', 'required' => 1 ) ),
 			$t( 'card_text', 'Card text', 'textarea', array( 'instructions' => 'One or two sentences for the project card.', 'rows' => 3, 'required' => 1 ) ),
 			$t( 'card_image', 'Card image', 'image', array( 'return_format' => 'array', 'instructions' => 'Landscape photo or screenshot, about 1600 px wide.' ) ),
 			$t( 'style', 'Card style', 'select', array( 'choices' => array( 'light' => 'Light', 'dark' => 'Dark', 'accent' => 'Accent (red)' ), 'default_value' => 'light' ) ),
 			$t( 'size', 'Card size', 'select', array( 'choices' => array( 'lg' => 'Large (half row)', 'sm' => 'Small (third of a row)', 'xl' => 'Full width' ), 'default_value' => 'sm' ) ),
+			$t( 'in_menu', 'Show in the Work menu', 'true_false', array( 'ui' => 1, 'instructions' => 'Listed under Work in the main menu, in project order.' ) ),
 			$t( 'tab_page', 'Case study', 'tab' ),
 			$t( 'display_title', 'Page title (optional)', 'text', array( 'instructions' => 'Longer title for the case study page. Leave empty to use the project name.' ) ),
 			$t( 'summary', 'Summary', 'textarea', array( 'instructions' => 'Intro under the title. Also used as the search and share description.', 'rows' => 3, 'required' => 1 ) ),
@@ -120,6 +142,7 @@ add_action( 'acf/include_fields', function () {
 			$t( 'phases', 'What we delivered', 'textarea', $help( "## Phase title, then one item per line\n## Website build\n- A new design and site structure" ) + array( 'rows' => 10 ) ),
 			$t( 'results', 'Result numbers', 'textarea', $help( "One per line: Number | label\n3 months | from kickoff to launch" ) ),
 			$t( 'extra_results', 'Other results', 'textarea', $help( 'One result per line.' ) ),
+			$t( 'results_note', 'Note under the results', 'text', array( 'instructions' => 'Optional, e.g. where the numbers come from.' ) ),
 			$t( 'focus', 'Focus areas', 'text', array( 'instructions' => 'Comma separated, e.g. WordPress, Elementor, Maintenance' ) ),
 			$t( 'tab_shots', 'Screenshots', 'tab' ),
 			$t( 'shot_1', 'Screenshot 1: after the context', 'image', array( 'return_format' => 'array', 'instructions' => 'Wide pictures get a browser frame, tall ones a phone frame. About 1440 px wide (phone: 780). Describe the picture in its Alt Text.' ) ),
@@ -130,8 +153,10 @@ add_action( 'acf/include_fields', function () {
 			$t( 'shot_3_caption', 'Caption 3', 'text' ),
 			$t( 'tab_links', 'Links & logo', 'tab' ),
 			$t( 'website_url', 'Website', 'url' ),
-			$t( 'case_study_url', 'Taksu Digital case study', 'url' ),
+			$t( 'case_study_url', 'Source case study', 'url', array( 'instructions' => 'The full case study elsewhere, e.g. on the agency\'s site.' ) ),
+			$t( 'source_label', 'Source case study button', 'text', array( 'instructions' => 'e.g. Taksu Digital case study ↗. Empty: "Full case study ↗"' ) ),
 			$t( 'read_more_url', 'Related article', 'text', array( 'instructions' => 'A path on ndratris.com, e.g. /blog/hubspot-to-wordpress-migration-checklist/' ) ),
+			$t( 'read_label', 'Related article button', 'text', array( 'instructions' => 'Empty: "Related article"' ) ),
 			$t( 'logo', 'Client logo', 'image', array( 'return_format' => 'array' ) ),
 			$t( 'logo_alt', 'Logo alt text', 'text' ),
 			$t( 'logo_height', 'Logo height (px)', 'number', array( 'default_value' => 34 ) ),
@@ -140,20 +165,25 @@ add_action( 'acf/include_fields', function () {
 			$t( 'project_tab_seo', 'Search', 'tab' ),
 			$t( 'seo_title', 'Search title', 'text', array( 'key' => 'field_nd_project_seo_title', 'instructions' => 'Shown in Google. About 60 characters. Leave empty to use the normal title.' ) ),
 			$t( 'seo_description', 'Search description', 'textarea', array( 'key' => 'field_nd_project_seo_description', 'rows' => 2, 'instructions' => 'About 150 characters. Leave empty to use the summary.' ) ),
-		),
+		), array( 'read_more_url', 'ai_summary' ) ),
 	) );
 
-	// Blog posts: optional search title and description
+	// Blog posts: the Indonesian version, and optional search title and description
 	acf_add_local_field_group( array(
 		'key'                => 'group_nd_post',
-		'title'              => 'Search',
+		'title'              => 'Indonesian & search',
 		'show_in_graphql'    => 1,
 		'graphql_field_name' => 'postFields',
 		'location'           => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'post' ) ) ),
-		'fields'             => array(
+		'fields'             => $bilingual( array(
+			$t( 'post_tab_id', 'Indonesian', 'tab' ),
+			$t( 'title_id', 'Title (Indonesian)', 'text', array( 'key' => 'field_nd_post_title_id' ) ),
+			$t( 'excerpt_id', 'Excerpt (Indonesian)', 'textarea', array( 'key' => 'field_nd_post_excerpt_id', 'rows' => 3 ) ),
+			$t( 'content_id', 'Article (Indonesian)', 'wysiwyg', array( 'key' => 'field_nd_post_content_id', 'media_upload' => 1, 'instructions' => 'The whole article in Indonesian, for /id/blog/. Empty: the article is translated from the saved word list, or shown in English.' ) ),
+			$t( 'post_tab_seo', 'Search', 'tab' ),
 			$t( 'seo_title', 'Search title', 'text', array( 'key' => 'field_nd_post_seo_title', 'instructions' => 'Shown in Google. About 60 characters. Leave empty to use the normal title.' ) ),
 			$t( 'seo_description', 'Search description', 'textarea', array( 'key' => 'field_nd_post_seo_description', 'rows' => 2, 'instructions' => 'About 150 characters. Leave empty to use the summary.' ) ),
-		),
+		), array( 'title_id', 'excerpt_id' ) ),
 	) );
 
 	// Client logos
@@ -187,13 +217,17 @@ add_action( 'acf/include_fields', function () {
 		'graphql_field_name' => 'homeFields',
 		'location'           => array( array( array( 'param' => 'page', 'operator' => '==', 'value' => (string) (int) get_option( 'ndratris_home_settings_id' ) ) ) ),
 		'position'           => 'acf_after_title',
-		'fields'             => array(
+		'fields'             => $bilingual( array(
 			$t( 'tab_banner', 'Banner', 'tab' ),
 			$line( 'hello', 'Greeting (handwritten)' ),
 			$line( 'heading', 'Heading' ),
 			$line( 'heading_hidden', 'Rest of the heading, for search engines and screen readers (hidden)' ),
 			$area( 'lead', 'Intro' ),
+			$t( 'hero_photo', 'Photo', 'image', array( 'return_format' => 'array', 'instructions' => 'Portrait, at least 1000 × 1500 px. It is cropped to that shape. Empty: the current photo.' ) ),
 			$line( 'photo_alt', 'Photo description' ),
+			$line( 'btn_see_work', 'First button' ),
+			$line( 'btn_linkedin', 'Second button' ),
+			$line( 'linkedin_url', 'Second button link (also the LinkedIn link elsewhere)' ),
 			$t( 'tab_sections', 'Home sections', 'tab' ),
 			$area( 'stats', 'Stats', "One per line: number | suffix | label | note\n10 | + | Years | in web development", 5 ),
 			$line( 'services_heading', 'Services heading', $html ),
@@ -222,6 +256,46 @@ add_action( 'acf/include_fields', function () {
 			$area( 'contact_page_facts', 'Contact page facts', 'One per line: label | text' ),
 			$area( 'popup_text', 'Contact popup text' ),
 			$t( 'contact_form_id', 'Contact Form 7 form ID', 'number' ),
+			$line( 'btn_maps', 'Contact page: map button' ),
+			$line( 'maps_url', 'Contact page: map link' ),
+			$t( 'tab_form', 'Contact form', 'tab' ),
+			$line( 'form_name', 'Name: label' ),
+			$line( 'form_name_hint', 'Name: hint inside the box' ),
+			$line( 'form_email', 'Email: label' ),
+			$line( 'form_email_hint', 'Email: hint inside the box' ),
+			$line( 'form_company', 'Company: label' ),
+			$line( 'form_optional', 'The word after optional fields' ),
+			$line( 'form_company_hint', 'Company: hint inside the box' ),
+			$line( 'form_need', 'Choice: label' ),
+			$area( 'form_options', 'Choice: options', 'One per line. They arrive in your email as "Needs: …".', 7 ),
+			$line( 'form_details', 'Message: label' ),
+			$line( 'form_details_hint', 'Message: hint inside the box' ),
+			$line( 'form_send', 'Send button' ),
+			$t( 'tab_menu', 'Menu & footer', 'tab' ),
+			$area( 'nav_links', 'Main menu', "One per line: label | link. The last one is the red button.\nThe item linking to /#work gets the projects marked \"Show in the Work menu\".", 7 ),
+			$line( 'footer_line', 'Footer: line before the live time and weather load' ),
+			$area( 'footer_links', 'Footer links', 'One per line: label | link. A LinkedIn link shows as the LinkedIn logo.', 7 ),
+			$line( 'footer_top', 'Footer: back to top link' ),
+			$line( 'footer_copy', 'Footer: name after ©' ),
+			$t( 'tab_labels', 'Buttons & labels', 'tab' ),
+			$line( 'label_services', 'Small label above the services' ),
+			$line( 'label_work', 'Small label above the work (home and Work page)' ),
+			$line( 'label_about', 'Small label above About' ),
+			$line( 'label_experience', 'Small label above Experience' ),
+			$line( 'label_blog', 'Small label on the Blog page' ),
+			$line( 'label_contact', 'Small label on the Contact page' ),
+			$line( 'btn_consult', 'Free consultation button' ),
+			$line( 'btn_see_experience', 'About: link to the experience' ),
+			$line( 'btn_all_cases', 'Home: link to all case studies' ),
+			$line( 'btn_view_case', 'Project cards: link text' ),
+			$line( 'btn_read_article', 'Blog cards: link text' ),
+			$line( 'label_min_read', 'Blog: "min read"' ),
+			$line( 'btn_start_conversation', 'Box under pages: button' ),
+			$line( 'btn_visit_site', 'Case study: website button' ),
+			$line( 'label_context', 'Case study: "The context"' ),
+			$line( 'label_results', 'Case study: "Results"' ),
+			$line( 'label_how', 'Case study: "How I ran it"' ),
+			$line( 'label_focus', 'Case study: "Focus areas"' ),
 			$t( 'tab_pages', 'Other pages', 'tab' ),
 			$line( 'work_page_heading', 'Work page heading', $html ),
 			$area( 'work_page_lead', 'Work page intro' ),
@@ -232,12 +306,22 @@ add_action( 'acf/include_fields', function () {
 			$line( 'post_cta_heading', 'Box under blog posts: heading' ),
 			$area( 'post_cta_text', 'Box under blog posts: text' ),
 			$area( 'case_steps', 'How I ran it (every case study)', 'One per line: step | text', 6 ),
+			$line( 'notfound_hello', 'Page not found: greeting (handwritten)' ),
+			$line( 'notfound_heading', 'Page not found: heading', $html ),
+			$area( 'notfound_text', 'Page not found: text' ),
 			$t( 'tab_search', 'Search', 'tab' ),
 			$line( 'seo_title', 'Home page search title', 'About 60 characters.' ),
 			$area( 'seo_description', 'Home page search description', 'About 150 characters.', 2 ),
+			$t( 'share_image', 'Default share image', 'image', array( 'return_format' => 'array', 'instructions' => 'Shown when a page without its own picture is shared. 1200 × 630 px; it is cropped to that size. Empty: the current image.' ) ),
+			$line( 'work_page_seo_title', 'Work page search title' ),
+			$area( 'work_page_seo_description', 'Work page search description', '', 2 ),
+			$line( 'blog_page_seo_title', 'Blog page search title' ),
+			$area( 'blog_page_seo_description', 'Blog page search description', '', 2 ),
+			$line( 'contact_page_seo_title', 'Contact page search title' ),
+			$area( 'contact_page_seo_description', 'Contact page search description', '', 2 ),
 			$t( 'tab_id', 'Indonesian', 'tab' ),
-			$area( 'translations', 'Indonesian translations', "For text you change or add in WordPress. One per line: English => Indonesian\nWrite the English exactly as on the page. Anything missing shows in English on /id/.", 14 ),
-		),
+			$area( 'translations', 'Other Indonesian translations', "Only for text that has no Indonesian box of its own. One per line: English => Indonesian\nWrite the English exactly as on the page. Anything missing shows in English on /id/.", 14 ),
+		), array( 'linkedin_url', 'maps_url', 'translations' ) ),
 	) );
 } );
 

@@ -3,7 +3,7 @@
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import { posts, text } from "../../lib/data";
-import { SITE, AUTHOR, crumbs, plain } from "../../lib/util";
+import { SITE, AUTHOR, crumbs, plain, plainText } from "../../lib/util";
 const url = `${SITE}/blog/`;
 const ld = { "@context": "https://schema.org", "@graph": [
   { "@type": "Blog", "@id": `${url}#blog`, url, name: "ndratris blog",
@@ -12,12 +12,12 @@ const ld = { "@context": "https://schema.org", "@graph": [
     blogPost: posts.map(p => ({ "@type": "BlogPosting", headline: plain(p.title), url: `${SITE}/blog/${p.slug}/`, datePublished: p.date.slice(0, 10) })) },
   crumbs([["Home", `${SITE}/`], ["Blog", url]])] };
 ---
-<Base title="Blog: web delivery and WordPress notes | Hendra Trisna" description="Practical notes on web project delivery, WordPress builds, migrations and website maintenance by Hendra Trisna, Technical Project Manager in Lombok, Indonesia." url={url} ogType="website" ld={ld} rss imageSize>
+<Base title={plainText(text("blog_page_seo_title"))} description={plainText(text("blog_page_seo_description"))} url={url} ogType="website" ld={ld} rss imageSize>
 
 <main id="top">
   <section class="blog-hero">
     <div class="container reveal">
-      <div class="eyebrow">Blog</div>
+      <div class="eyebrow" set:html={text("label_blog")} />
       <h1 class="title" set:html={text("blog_page_heading")} />
       <p class="lead" set:html={text("blog_page_lead")} />
     </div>

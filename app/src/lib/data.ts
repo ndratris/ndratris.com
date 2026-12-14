@@ -19,6 +19,7 @@ export type Project = {
   site: string | null; source: string | null; read: string | null;
   image: string | null; logo: Logo | null; llms: string | null;
   seo?: Seo; modified?: string; shots?: Shot[];
+  menu?: boolean; sourceLabel?: string | null; readLabel?: string | null; resultsNote?: string | null;
 };
 export type Shot = { src: string; alt: string; caption: string; width: number; height: number };
 export type Seo = { title: string | null; description: string | null; image?: string | null; noindex?: boolean };

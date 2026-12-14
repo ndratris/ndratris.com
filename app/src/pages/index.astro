@@ -1,12 +1,13 @@
 ---
 // Home page. Hero, client logos, stats, services and experience come from WordPress "Home" settings;
 // project cards come from the "project" post type. All other text comes from "Site content".
+import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { home, projects, text, rows, paragraphs } from "../lib/data";
-import { ASSETS, partial } from "../lib/util";
+import { ASSETS, partial, safeHref } from "../lib/util";
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const head = partial("home-head").replace("%%ASSETS%%", ASSETS)
   .replace("%%TITLE%%", attr(home.seo.title)).replace("%%DESCRIPTION%%", attr(home.seo.description))
@@ -21,7 +22,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 </head>
 <body>
 
-<Fragment set:html={partial("header")} />
+<Header />
 
 <main id="top">
   <!-- HERO -->
@@ -33,8 +34,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
           <h1><Fragment set:html={home.heading} /><span class="visually-hidden" set:html={home.headingHidden} /></h1>
           <p class="lead" set:html={home.lead} />
           <div class="hero-ctas">
-            <a href="#work" class="btn btn-light">See my work</a>
-            <a href="https://www.linkedin.com/in/ndratris" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+            <a href="#work" class="btn btn-light" set:html={text("btn_see_work")} />
+            <a href={safeHref(text("linkedin_url"))} target="_blank" rel="noopener" class="btn btn-ghost" set:html={text("btn_linkedin")} />
           </div>
         </div>
         <div class="hero-photo col-md-6 order-first order-md-0" id="heroPhoto" role="img" aria-label={home.photoAlt}>
@@ -65,7 +66,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <section id="help">
     <div class="container"><div class="row split help-grid">
       <div class="col-lg-5 reveal">
-        <div class="eyebrow">Start here</div>
+        <div class="eyebrow" set:html={text("label_services")} />
         <h2 class="title" set:html={text("services_heading")} />
         <div class="help-intro">{paragraphs("services_intro").map(p => <p set:html={p} />)}</div>
       </div>
@@ -85,10 +86,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="eyebrow">Selected work</div>
+          <div class="eyebrow" set:html={text("label_work")} />
           <h2 class="title" set:html={text("work_heading")} />
         </div>
-        <div><p set:html={text("work_intro")} /><a class="see-all" href="/work/">See all case studies →</a></div>
+        <div><p set:html={text("work_intro")} /><a class="see-all" href="/work/" set:html={text("btn_all_cases")} /></div>
       </div>
       <div class="work-grid row">
 {projects.map(p => <ProjectCard p={p} />)}
@@ -103,7 +104,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <section id="experience" class="exp">
     <div class="container"><div class="row split exp-grid">
       <div class="col-lg-5 reveal">
-        <div class="eyebrow">Experience</div>
+        <div class="eyebrow" set:html={text("label_experience")} />
         <h2 class="title" set:html={text("experience_heading")} />
         <div class="meta-list">
 {rows("experience_facts").map(([label, value]) => <div><b set:html={label} /><Fragment set:html={value} /></div>)}

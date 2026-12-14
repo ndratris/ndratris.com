@@ -1,5 +1,6 @@
 ---
 // Shared <head> and page frame for work and blog pages (the home page has its own head in partials/home-head.html)
+import Header from "../components/Header.astro";
 import { ASSETS, THEME_BOOT, SITE, jsonLd, partial } from "../lib/util";
 import Footer from "../components/Footer.astro";
 interface Props {
@@ -43,7 +44,7 @@ const robots = noindex ? "noindex, follow" : robotsIn;
 <Fragment set:html={ASSETS} />
 </head>
 <body class="page-sub">
-<Fragment set:html={partial("header")} />
+<Header />
 <slot />
 <Footer modal={modal} />
 </body>

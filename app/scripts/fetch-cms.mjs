@@ -92,23 +92,38 @@ const safeUrl = u => (u && /^(https?:\/\/|\/(?!\/))/.test(u) ? u : null);
 const seedHome = JSON.parse(readFileSync(join(app, "src/data/home.json"), "utf8"));
 const camel = s => s.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 const TEXTS = Object.keys(seedHome.text);
+// Fields with an Indonesian twin (name_id) in WordPress: see $bilingual in cms/ndratris-headless.php
+const NOT_TRANSLATED = new Set(["linkedin_url", "maps_url"]);
+const HOME_ID = ["hello", "heading", "heading_hidden", "lead", "photo_alt", "stats", "services", "roles", "seo_title", "seo_description",
+  ...TEXTS.filter(k => !NOT_TRANSLATED.has(k))];
+const PROJECT_ID = ["tag", "card_text", "display_title", "summary", "context", "facts", "phases", "results", "extra_results", "results_note", "focus",
+  "shot_1_caption", "shot_2_caption", "shot_3_caption", "source_label", "read_label", "logo_alt", "seo_title", "seo_description"];
+const ids = list => list.map(k => camel(k + "_id")).join(" ");
 const IMAGE = "node { sourceUrl mediaDetails { width height } altText }";
 const data = await gql(`{
   projects(first: 100, where: { status: PUBLISH, orderby: { field: MENU_ORDER, order: ASC } }) {
     nodes { slug title menuOrder modified yoast { title description image noindex }
       projectFields { displayTitle tag style size cardText summary context facts phases results extraResults focus
-        websiteUrl caseStudyUrl readMoreUrl aiSummary logoAlt logoHeight logoWhite seoTitle seoDescription
+        websiteUrl caseStudyUrl readMoreUrl aiSummary logoAlt logoHeight logoWhite seoTitle seoDescription inMenu sourceLabel readLabel resultsNote ${ids(PROJECT_ID)}
         ${[1, 2, 3].map(k => `shot${k} { ${IMAGE} } shot${k}Caption`).join(" ")}
         cardImage { ${IMAGE} } logo { ${IMAGE} } } } }
   posts(first: 100, where: { status: PUBLISH }) {
     nodes { slug title excerpt content date modified categories(first: 1) { nodes { name } }
-      featuredImage { node { sourceUrl } } postFields { seoTitle seoDescription } yoast { title description image noindex } } }
+      featuredImage { node { sourceUrl } } postFields { seoTitle seoDescription seoTitleId seoDescriptionId titleId excerptId contentId } yoast { title description image noindex } } }
   clients(first: 100, where: { status: PUBLISH, orderby: { field: MENU_ORDER, order: ASC } }) {
     nodes { title clientFields { clientHeight clientWhite } featuredImage { ${IMAGE} } } }
   homeSettings: page(id: "/home-settings/", idType: URI) { yoast { title description image noindex } homeFields { seoTitle seoDescription hello heading headingHidden lead photoAlt stats services roles contactFormId translations
-    ${TEXTS.map(camel).join(" ")}
-    ${[1, 2, 3, 4].map(n => `aboutImage${n} { ${IMAGE} }`).join(" ")} } }
+    ${TEXTS.map(camel).join(" ")} ${ids(HOME_ID)}
+    ${[1, 2, 3, 4].map(n => `aboutImage${n} { ${IMAGE} }`).join(" ")} heroPhoto { ${IMAGE} } shareImage { ${IMAGE} } } }
 }`);
+
+// Indonesian typed in WordPress: [English as on the page, Indonesian] pairs and whole Indonesian articles.
+// tools/i18n/i18n.py splits multi-line pairs into lines, paragraphs and "a | b" cells, and uses them for /id/.
+const idPairs = [], idDefaults = [], idBodies = {};
+const pageTitle = t => (t.length + 16 <= 60 ? `${t} | Hendra Trisna` : t);
+const plainLines = s => (s || "").split(/\r?\n/).map(l => text(l)).join("\n").trim();
+const htmlLines = s => (s || "").split(/\r?\n/).map(inline).join("\n").trim();
+const pair = (en, id) => { if (en && id && en.trim() && id.trim()) idPairs.push([en.trim(), id.trim()]); };
 
 const projects = [];
 for (const [i, n] of data.projects.nodes.entries()) {
@@ -133,16 +148,37 @@ for (const [i, n] of data.projects.nodes.entries()) {
     logo: logo ? { src: await localImage(logo.sourceUrl), alt: f.logoAlt || `${text(n.title)} logo`, height: h,
       width: Math.round((logo.mediaDetails?.width || h) * h / (logo.mediaDetails?.height || h)), class: f.logoWhite ? "logo-white" : null } : null,
     shots, llms: text(f.aiSummary) || null, modified: n.modified,
+    menu: !!f.inMenu, sourceLabel: text(f.sourceLabel) || null, readLabel: text(f.readLabel) || null, resultsNote: text(f.resultsNote) || null,
     seo: await seo(n.yoast, f.seoTitle, f.seoDescription),
   });
+  const p = projects.at(-1), idOf = k => plainLines(f[camel(k + "_id")]);
+  for (const k of PROJECT_ID) if (!k.startsWith("seo_") && k !== "focus") pair(plainLines(f[camel(k)]), idOf(k));
+  pair(plainLines(f.focus).replace(/\s*,\s*/g, "\n"), idOf("focus").replace(/\s*,\s*/g, "\n"));
+  const t = p.title || p.name, tId = idOf("display_title") || t;
+  pair(p.seo.title || pageTitle(`${t} case study`), idOf("seo_title"));
+  // Fallback only, when there is no saved translation of the page title yet
+  if (!p.seo.title) idDefaults.push([pageTitle(`${t} case study`), pageTitle(`Studi kasus ${tId}`)]);
+  pair(p.seo.description || p.summary, idOf("seo_description") || (p.seo.description ? "" : idOf("summary")));
 }
 const posts = [];
-for (const n of data.posts.nodes) posts.push({
-  slug: n.slug, title: inline(n.title), tag: inline(n.categories?.nodes?.[0]?.name || "Notes"),
-  excerpt: inline(n.excerpt), content: await body(n.content), date: n.date, modified: n.modified,
-  image: await localImage(n.featuredImage?.node?.sourceUrl),
-  seo: await seo(n.yoast, n.postFields?.seoTitle, n.postFields?.seoDescription),
-});
+for (const n of data.posts.nodes) {
+  const f = n.postFields || {};
+  const p = {
+    slug: n.slug, title: inline(n.title), tag: inline(n.categories?.nodes?.[0]?.name || "Notes"),
+    excerpt: inline(n.excerpt), content: await body(n.content), date: n.date, modified: n.modified,
+    image: await localImage(n.featuredImage?.node?.sourceUrl),
+    seo: await seo(n.yoast, f.seoTitle, f.seoDescription),
+  };
+  posts.push(p);
+  const tId = inline(f.titleId || ""), exId = inline(f.excerptId || ""), strip = s => text(s);
+  pair(p.title, tId);
+  pair(p.excerpt, exId);
+  if (!p.seo.title && tId && pageTitle(strip(p.title)) !== strip(p.title)) pair(pageTitle(strip(p.title)), pageTitle(strip(tId)));
+  if (p.seo.title) pair(p.seo.title, text(f.seoTitleId));
+  else if (text(f.seoTitleId) && pageTitle(strip(p.title)) !== strip(p.title)) pair(pageTitle(strip(p.title)), text(f.seoTitleId));
+  pair(p.seo.description || strip(p.excerpt), text(f.seoDescriptionId) || (p.seo.description ? "" : strip(exId)));
+  if ((f.contentId || "").trim()) idBodies[`/blog/${n.slug}/`] = await body(f.contentId);
+}
 const logos = [];
 for (const n of data.clients.nodes) {
   const img = n.featuredImage?.node;
@@ -158,7 +194,19 @@ const cells = (s, keys) => pairs(s, keys).map(r => Object.fromEntries(Object.ent
 const texts = Object.fromEntries(TEXTS.map(k => [k, (h[camel(k)] || "").trim() ? h[camel(k)].split(/\r?\n/).map(inline).join("\n").trim() : seedHome.text[k]]));
 const aboutImages = [];
 for (const n of [1, 2, 3, 4]) aboutImages.push(await localImage(h[`aboutImage${n}`]?.node?.sourceUrl) || seedHome.aboutImages[n - 1]);
+// Banner photo and default share image: an upload in WordPress replaces the file, cropped to the size the site expects
+async function replaceAsset(img, file, width, height) {
+  const local = await localImage(img?.sourceUrl);
+  if (!local) return;
+  const sharp = (await import("sharp")).default;
+  await sharp(join(app, "public", local)).rotate().resize(width, height, { fit: "cover", position: "attention" })
+    .jpeg({ quality: 84, mozjpeg: true }).toFile(join(app, "public/assets", file));
+  console.log(`WordPress: ${file} replaced`);
+}
+await replaceAsset(h.heroPhoto?.node, "hendra.jpg", 993, 1494);
+await replaceAsset(h.shareImage?.node, "og-image.jpg", 1200, 630);
 const homeSeo = await seo(data.homeSettings.yoast, h.seoTitle, h.seoDescription);
+for (const k of TEXTS) if (!NOT_TRANSLATED.has(k)) pair(texts[k], htmlLines(h[camel(k + "_id")]));
 const home = {
   ...seedHome, text: texts, aboutImages, logos: logos.length ? logos : seedHome.logos,
   seo: { title: homeSeo.title || seedHome.seo.title, description: homeSeo.description || seedHome.seo.description, image: homeSeo.image },
@@ -170,6 +218,10 @@ const home = {
   roles: h.roles ? cells(h.roles, ["when", "title", "company", "text"]) : seedHome.roles,
   formId: h.contactFormId ? String(h.contactFormId).replace(/\D/g, "") : null,
 };
+pair(home.hello, inline(h.helloId)); pair(home.heading, inline(h.headingId)); pair(home.headingHidden, inline(h.headingHiddenId));
+pair(home.lead, inline(h.leadId)); pair(home.photoAlt, text(h.photoAltId));
+for (const k of ["stats", "services", "roles"]) pair(h[k] ? htmlLines(h[k]) : "", htmlLines(h[k + "Id"]));
+pair(home.seo.title, text(h.seoTitleId)); pair(home.seo.description, text(h.seoDescriptionId));
 // "English => Indonesian" lines, used by tools/i18n/i18n.py for the /id/ pages
 const translations = Object.fromEntries(lines(h.translations).map(l => l.split(/\s*=>\s*/)).filter(x => x.length === 2 && x[0] && x[1]).map(x => x.map(inline)));
 
@@ -183,4 +235,7 @@ writeFileSync(join(OUT, "projects.json"), JSON.stringify(projects, null, 1));
 writeFileSync(join(OUT, "posts.json"), JSON.stringify(posts, null, 1));
 writeFileSync(join(OUT, "home.json"), JSON.stringify(home, null, 1));
 writeFileSync(join(OUT, "translations.json"), JSON.stringify(translations, null, 1));
+writeFileSync(join(OUT, "id-pairs.json"), JSON.stringify(idPairs, null, 1));
+writeFileSync(join(OUT, "id-bodies.json"), JSON.stringify(idBodies, null, 1));
+writeFileSync(join(OUT, "id-defaults.json"), JSON.stringify(idDefaults, null, 1));
 console.log(`WordPress: ${projects.length} projects, ${posts.length} posts`);

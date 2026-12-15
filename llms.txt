@@ -1,6 +1,6 @@
-# Hendra Trisna — Technical Project Manager
+# Hendra Trisna: web developer and Technical Project Manager in Lombok, Indonesia
 
-> Hendra Trisna Yadi (ndratris) is a Technical Project Manager based in Lombok, Indonesia, with 10+ years in web development and 20+ web projects delivered end to end for clients in 3+ countries. He leads web delivery, WordPress and WooCommerce builds, CMS migrations and website maintenance, working remote or hybrid across APAC.
+> Hendra Trisna Yadi (ndratris) is a web developer and Technical Project Manager based in Mataram, Lombok, Indonesia. He builds websites and web apps, leads web projects from plan to launch, and maintains websites after launch, for businesses in Lombok, across Indonesia and abroad. He has 10+ years in web development and 20+ web projects delivered for clients in Hong Kong, London, Indonesia and across Asia-Pacific.
 
 Indonesian version: every page is also available in Bahasa Indonesia under https://ndratris.com/id/ (for example https://ndratris.com/id/work/).
 
@@ -8,18 +8,21 @@ Indonesian version: every page is also available in Bahasa Indonesia under https
 
 - Name: Hendra Trisna Yadi (also Hendra Trisna, ndratris)
 - Role: Web Technical Project Manager at Taksu Digital (2021 to present)
-- Location: Lombok, Indonesia
+- Location: Mataram, Lombok, West Nusa Tenggara, Indonesia
+- Serves: businesses in Lombok (in person or remote), the rest of Indonesia and international clients (remote)
 - Open to: remote or hybrid roles in Indonesia, Singapore, Malaysia and APAC, plus relocation for the right role
 - Languages: Bahasa Indonesia (native), English (professional), Bahasa Melayu (conversational)
 - Scale: coordinates up to 6 concurrent projects with teams of up to 10 developers, designers and content specialists
 - Website: https://ndratris.com/
 - LinkedIn: https://www.linkedin.com/in/ndratris
+- Email: hello@ndratris.com
 
 ## Services
 
-- Lead your web delivery: end-to-end project management from requirements and scope to QA, launch and post-launch support
-- Plan and build WordPress sites: multilingual sites, WooCommerce, Elementor and custom builds, plus migrations from platforms like HubSpot
-- Keep your site healthy: maintenance, security, performance tuning and troubleshooting
+- Website and web app development: business websites, online stores (WooCommerce), multilingual sites, custom builds and AI-powered websites, with WordPress or other platforms
+- Web project leadership: end-to-end project management from requirements and scope to QA, launch and post-launch support
+- Website maintenance: monthly updates, backups, security, uptime monitoring, speed and bug fixes
+- Migrations: moving sites from platforms like HubSpot or hard-coded pages to WordPress without losing traffic
 
 ## Selected projects
 
@@ -51,6 +54,12 @@ Asana, ClickUp, Trello, Slack, Figma, WordPress, Elementor, WooCommerce, ACF, WP
 - [WordPress maintenance: what a healthy site needs every month](https://ndratris.com/blog/wordpress-maintenance-checklist/)
 - All posts: https://ndratris.com/blog/ (RSS: https://ndratris.com/blog/feed.xml)
 
+## Free ebook
+
+- How a website helps your business: a free 16-page guide based on 20+ web projects, with a ten-question website check (PDF: https://ndratris.com/assets/ebook/how-a-website-helps-your-business.pdf, article: https://ndratris.com/blog/how-a-website-helps-your-business/)
+
+## FAQ
+
 ## Contact
 
-Use the contact form at https://ndratris.com/contact/ or connect on LinkedIn.
+Email hello@ndratris.com, use the contact form at https://ndratris.com/contact/ (a free consultation) or connect on LinkedIn.

@@ -93,7 +93,7 @@ const seedHome = JSON.parse(readFileSync(join(app, "src/data/home.json"), "utf8"
 const camel = s => s.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 const TEXTS = Object.keys(seedHome.text);
 // Fields with an Indonesian twin (name_id) in WordPress: see $bilingual in cms/ndratris-headless.php
-const NOT_TRANSLATED = new Set(["linkedin_url", "maps_url"]);
+const NOT_TRANSLATED = new Set(["linkedin_url", "maps_url", "footer_email"]);
 const HOME_ID = ["hello", "heading", "heading_hidden", "lead", "photo_alt", "stats", "services", "roles", "seo_title", "seo_description",
   ...TEXTS.filter(k => !NOT_TRANSLATED.has(k))];
 const PROJECT_ID = ["tag", "card_text", "display_title", "summary", "context", "facts", "phases", "results", "extra_results", "results_note", "focus",

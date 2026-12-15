@@ -280,6 +280,7 @@ add_action( 'acf/include_fields', function () {
 			$area( 'footer_links', 'Footer links', 'One per line: label | link. A LinkedIn link shows as the LinkedIn logo.', 7 ),
 			$line( 'footer_top', 'Footer: back to top link' ),
 			$line( 'footer_copy', 'Footer: name after ©' ),
+			$line( 'footer_email', 'Footer: email address (also used by the contact form when sending fails)' ),
 			$t( 'tab_labels', 'Buttons & labels', 'tab' ),
 			$line( 'label_services', 'Small label above the services' ),
 			$line( 'label_work', 'Small label above the work (home and Work page)' ),
@@ -325,7 +326,7 @@ add_action( 'acf/include_fields', function () {
 			$area( 'contact_page_seo_description', 'Contact page search description', '', 2 ),
 			$t( 'tab_id', 'Indonesian', 'tab' ),
 			$area( 'translations', 'Other Indonesian translations', "Only for text that has no Indonesian box of its own. One per line: English => Indonesian\nWrite the English exactly as on the page. Anything missing shows in English on /id/.", 14 ),
-		), array( 'linkedin_url', 'maps_url', 'translations' ) ),
+		), array( 'linkedin_url', 'maps_url', 'footer_email', 'translations' ) ),
 	) );
 } );
 

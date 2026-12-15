@@ -1,11 +1,12 @@
 ---
-import { partial, safeHref } from "../lib/util";
+import { partial, safeHref, plainText } from "../lib/util";
 import { text, rows } from "../lib/data";
 import ContactForm from "./ContactForm.astro";
 const [before, after] = partial("modal").replace("%%HELLO%%", () => text("contact_hello")).replace("%%HEADING%%", () => text("contact_heading"))
   .replace("%%TEXT%%", () => text("popup_text")).split("%%FORM%%");
 const { modal = true } = Astro.props;
 // Footer text and links from WordPress (Site content → Menu & footer). A LinkedIn link shows as the logo.
+const email = plainText(text("footer_email"));
 const plain = (s: string) => s.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
 const links = rows("footer_links").filter(r => r[0] && r[1]).map(([label, href]) => /linkedin\.com/i.test(href)
   ? `<a href="${safeHref(href)}" class="foot-li" target="_blank" rel="noopener" aria-label="${plain(label)}" title="${plain(label)}"></a>`
@@ -14,7 +15,8 @@ const footer = partial("footer")
   .replace(/(<p class="foot-line" data-foot-now>)[^<]*(<\/p>)/, (_, a, b) => a + text("footer_line") + b)
   .replace(/(<nav class="foot-links" aria-label="Footer">\s*)[\s\S]*?(\s*<a href="#top")/, (_, a, b) => a + links + b)
   .replace(/(data-top>)[^<]*(<\/a>)/, (_, a, b) => a + text("footer_top") + b)
-  .replace(/(<span id="year">2026<\/span> )ndratris/, (_, a) => a + text("footer_copy"));
+  .replace(/(<span id="year">2026<\/span> )ndratris/, (_, a) => a + text("footer_copy"))
+  .replace(/<a class="foot-email"[^>]*>[^<]*<\/a>/, () => /^[^@\s"<>]+@[^@\s"<>]+\.[a-z]{2,}$/i.test(email) ? `<a class="foot-email" href="mailto:${email}">${email}</a>` : "");
 ---
 <Fragment set:html={footer} />
 {modal && <Fragment><Fragment set:html={"\n" + before} /><ContactForm /><Fragment set:html={after} /></Fragment>}

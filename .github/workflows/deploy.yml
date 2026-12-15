@@ -107,14 +107,14 @@ jobs:
 
       - name: Tell Bing and other IndexNow search engines about the pages
         # IndexNow: Bing (also used by ChatGPT search and Copilot), Yandex, Seznam and Naver fetch the
-        # listed pages soon after a deploy. The key file is assets/e241ae29b4ed5871963bb43aab4a0ceb.txt. A failure here never fails the deploy.
+        # listed pages soon after a deploy. The key file is app/public/e241ae29b4ed5871963bb43aab4a0ceb.txt (it must sit at the site root). A failure here never fails the deploy.
         continue-on-error: true
         run: |
           python3 - <<'PY'
           import json, re, urllib.request
           urls = re.findall(r"<loc>([^<]+)</loc>", open("app/dist/sitemap.xml").read())
           body = json.dumps({"host": "ndratris.com", "key": "e241ae29b4ed5871963bb43aab4a0ceb",
-                             "keyLocation": "https://ndratris.com/assets/e241ae29b4ed5871963bb43aab4a0ceb.txt", "urlList": urls}).encode()
+                             "keyLocation": "https://ndratris.com/e241ae29b4ed5871963bb43aab4a0ceb.txt", "urlList": urls}).encode()
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                                        headers={"Content-Type": "application/json; charset=utf-8"})
           with urllib.request.urlopen(req, timeout=30) as r:

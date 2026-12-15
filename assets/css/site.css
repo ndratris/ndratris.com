@@ -490,6 +490,23 @@
   .post-wrap{max-width:780px}
   .crumbs{display:flex;gap:10px;font-size:14px;color:var(--muted);margin-bottom:34px}
   @media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--accent-text)}}
+  .ebook{padding-bottom:0}
+  .ebook-panel{background:var(--sand);color:var(--ink);border-radius:var(--radius);padding:64px 56px;position:relative;overflow:hidden;isolation:isolate}
+  .ebook-panel::before{content:"";position:absolute;z-index:-1;width:640px;aspect-ratio:1;border-radius:50%;background:rgba(17,17,17,.045);right:-60px;top:50%;transform:translateY(-50%)}
+  .ebook-row{--bs-gutter-x:56px;--bs-gutter-y:44px}
+  .ebook-body .eyebrow{margin-bottom:6px}
+  .ebook-body h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1;margin:6px 0 20px}
+  .ebook-body p{color:var(--ink-2);max-width:480px;font-size:17px;line-height:1.55}
+  .ebook-body .ebook-meta{font-size:13px;letter-spacing:.02em;color:var(--muted);margin-top:14px}
+  .ebook-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn-ebook{display:inline-flex;align-items:center;gap:10px}
+  .btn-ebook svg{width:19px;height:19px;flex:none}
+  .ebook-art{text-align:center}
+  .ebook-art a{display:inline-block}
+  .ebook-art img{width:min(100%,380px);height:auto;transition:transform .8s var(--ease-soft)}
+  @media (hover:hover) and (pointer:fine){.ebook-panel:hover .ebook-art img{transform:rotate(2deg) translateY(-6px)}}
+  html[data-theme="dark"] .ebook-panel::before{background:rgba(255,255,255,.05)}
+  @media (max-width:991.98px){.ebook-panel{padding:48px 20px 40px}.ebook-panel::before{width:460px;right:-140px;top:auto;bottom:-120px;transform:none}.ebook-art img{width:min(78%,320px)}}
   .post-cover{margin:8px 0 44px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#F4F4F2}
   .post-cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
   .post-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.015em;margin:20px 0 20px}

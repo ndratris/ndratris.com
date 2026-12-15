@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ndratris headless
  * Description: Content model, auto-publish and lockdown for the headless WordPress behind ndratris.com.
- * Version:     1.5.0
+ * Version:     1.6.0
  *
  * Install as a must-use plugin: copy to wp-content/mu-plugins/ndratris-headless.php
  * Needs: WPGraphQL, Advanced Custom Fields (free is enough), WPGraphQL for ACF, Contact Form 7.
@@ -241,6 +241,12 @@ add_action( 'acf/include_fields', function () {
 			$line( 'faq_heading', 'FAQ heading', $html ),
 			$area( 'faq_intro', 'FAQ intro', 'Shown under the heading. Leave an empty line between paragraphs.', 3 ),
 			$area( 'faq', 'FAQ', "One per line: question | answer. Also sent to Google and AI search as FAQ data.", 10 ),
+			$line( 'ebook_label', 'Ebook: small label' ),
+			$line( 'ebook_heading', 'Ebook: heading (empty hides the ebook section)', $html ),
+			$area( 'ebook_intro', 'Ebook: text' ),
+			$line( 'ebook_meta', 'Ebook: small line under the text' ),
+			$line( 'ebook_download', 'Ebook: button text' ),
+			$line( 'ebook_link', 'Ebook: button link (the article)' ),
 			$t( 'tab_about', 'About', 'tab' ),
 			$line( 'about_heading', 'Heading', $html ),
 			$area( 'about_cards', 'Photo cards', 'Four lines: year | place | role', 4 ),
@@ -326,7 +332,7 @@ add_action( 'acf/include_fields', function () {
 			$area( 'contact_page_seo_description', 'Contact page search description', '', 2 ),
 			$t( 'tab_id', 'Indonesian', 'tab' ),
 			$area( 'translations', 'Other Indonesian translations', "Only for text that has no Indonesian box of its own. One per line: English => Indonesian\nWrite the English exactly as on the page. Anything missing shows in English on /id/.", 14 ),
-		), array( 'linkedin_url', 'maps_url', 'footer_email', 'translations' ) ),
+		), array( 'linkedin_url', 'maps_url', 'footer_email', 'ebook_link', 'translations' ) ),
 	) );
 } );
 

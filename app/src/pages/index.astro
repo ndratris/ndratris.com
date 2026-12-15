@@ -125,6 +125,30 @@ const faqLd = JSON.stringify({
     </div></div>
   </section>
 
+  <!-- EBOOK: free download, links to the blog article -->
+{text("ebook_heading") && (
+  <section id="ebook" class="ebook">
+    <div class="container">
+      <div class="ebook-panel reveal">
+        <div class="row align-items-center ebook-row">
+          <div class="col-lg-6 ebook-body">
+            <div class="eyebrow" set:html={text("ebook_label")} />
+            <h2 set:html={text("ebook_heading")} />
+            <p set:html={text("ebook_intro")} />
+            <p class="ebook-meta" set:html={text("ebook_meta")} />
+            <div class="ebook-ctas">
+              <a href={safeHref(text("ebook_link"))} class="btn btn-accent btn-ebook"><span set:html={text("ebook_download")} /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.1 7.9 4.5 4 4.5v13c3.9 0 6.3.6 8 2 1.7-1.4 4.1-2 8-2v-13c-3.9 0-6.3.6-8 2z"/><path d="M12 6.5v13"/></svg></a>
+            </div>
+          </div>
+          <div class="col-lg-6 ebook-art">
+            <a href={safeHref(text("ebook_link"))} tabindex="-1" aria-hidden="true"><img src="/assets/blog/ebook-book.webp" alt="" width="975" height="1253" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
   <!-- FAQ: heading on top, questions split over two columns (first half left) -->
 {faq.length > 0 && (
   <section id="faq" class="faq">

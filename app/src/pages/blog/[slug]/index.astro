@@ -31,6 +31,7 @@ const extra = `<meta property="article:published_time" content="${date}">\n<meta
         <p class="post-lede" set:html={p.excerpt} />
         <div class="byline"><img src="/assets/apple-touch-icon.png" alt="" width="40" height="40"><div><b>Hendra Trisna</b><span><time datetime={date}>{humanDate(date)}</time> · {readMins(p.content)} <Fragment set:html={text("label_min_read")} /></span></div></div>
       </div>
+      {p.image && <figure class="post-cover reveal"><img src={p.image} alt="" width="1600" height="900" decoding="async" fetchpriority="high"></figure>}
       <div class="prose reveal">
 <Fragment set:html={`<!--id-body-->${p.content}<!--/id-body-->`} />
       </div>

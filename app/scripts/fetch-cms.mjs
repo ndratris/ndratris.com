@@ -68,7 +68,11 @@ async function body(html) {
   let out = article(html, CMS_HOST);
   for (const tag of new Set(out.match(/<img\b[^>]*>/g) || [])) {
     const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
-    const local = src ? await localImage(src.replace(/&amp;/g, "&")) : null;
+    // WordPress puts a resized copy in the article (photo-1024x576.jpg): use the original upload, so it stays sharp
+    const url = src ? src.replace(/&amp;/g, "&") : null, full = url?.replace(/-\d+x\d+(\.[a-z]+)$/i, "$1");
+    let local = null;
+    if (full && full !== url) { try { local = await localImage(full); } catch { /* no original: keep the resized copy */ } }
+    if (url && !local) local = await localImage(url);
     out = out.replaceAll(tag, local ? tag.replace(src, local).replace(/\s*\/?>$/, "") + `${/\salt=/.test(tag) ? "" : ' alt=""'} loading="lazy" decoding="async">` : "");
   }
   return out;

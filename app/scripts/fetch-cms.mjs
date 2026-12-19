@@ -116,6 +116,7 @@ const data = await gql(`{
       featuredImage { node { sourceUrl } } postFields { seoTitle seoDescription seoTitleId seoDescriptionId titleId excerptId contentId } yoast { title description image noindex } } }
   clients(first: 100, where: { status: PUBLISH, orderby: { field: MENU_ORDER, order: ASC } }) {
     nodes { title clientFields { clientHeight clientWhite } featuredImage { ${IMAGE} } } }
+  turnstileSiteKey
   homeSettings: page(id: "/home-settings/", idType: URI) { yoast { title description image noindex } homeFields { seoTitle seoDescription hello heading headingHidden lead photoAlt stats services roles contactFormId translations
     ${TEXTS.map(camel).join(" ")} ${ids(HOME_ID)}
     ${[1, 2, 3, 4].map(n => `aboutImage${n} { ${IMAGE} }`).join(" ")} heroPhoto { ${IMAGE} } shareImage { ${IMAGE} } } }
@@ -221,6 +222,7 @@ const home = {
   services: h.services ? cells(h.services, ["title", "text"]) : seedHome.services,
   roles: h.roles ? cells(h.roles, ["when", "title", "company", "text"]) : seedHome.roles,
   formId: h.contactFormId ? String(h.contactFormId).replace(/\D/g, "") : null,
+  turnstileKey: data.turnstileSiteKey ? String(data.turnstileSiteKey).replace(/[^\w-]/g, "") : null,
 };
 pair(home.hello, inline(h.helloId)); pair(home.heading, inline(h.headingId)); pair(home.headingHidden, inline(h.headingHiddenId));
 pair(home.lead, inline(h.leadId)); pair(home.photoAlt, text(h.photoAltId));

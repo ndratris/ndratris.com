@@ -10,6 +10,9 @@ const options = text("form_options").split(/\r?\n/).map(o => o.trim()).filter(Bo
 const html = partial("form").replaceAll("FORM_ID", id)
   .replace("%%form_options%%", () => options)
   .replace(/placeholder="%%(\w+)%%"/g, (_, k) => `placeholder="${attr(text(k))}"`)
-  .replace(/%%(\w+)%%/g, (_, k) => text(k));
+  .replace(/%%(\w+)%%/g, (_, k) => text(k))
+  // Captcha box (Cloudflare Turnstile), only when it's switched on in Contact Form 7
+  .replace('data-form-id="', () => home.turnstileKey ? `data-turnstile="${home.turnstileKey}" data-form-id="` : 'data-form-id="')
+  .replace('<div class="form-foot', () => home.turnstileKey ? '<div class="turnstile-box full" hidden></div>\n          <div class="form-foot' : '<div class="form-foot');
 ---
 <Fragment set:html={html} />

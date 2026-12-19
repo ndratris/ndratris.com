@@ -32,6 +32,7 @@ export type Home = {
   services: { title: string; text: string }[];
   roles: { when: string; title: string; company: string; text: string }[];
   formId?: string | null;
+  turnstileKey?: string | null;
   text: Record<string, string>; // every other text on the site, as typed in WordPress (Site content)
   aboutImages: string[];
 };

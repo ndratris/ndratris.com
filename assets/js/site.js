@@ -324,6 +324,39 @@ if (form) {
       status.append(" ", a, link.after || "");
     }
   };
+  // Captcha (Cloudflare Turnstile), when it's switched on in Contact Form 7. The script loads only once
+  // the form is near the screen or in use, and usually passes without a puzzle.
+  const tsKey = form.dataset.turnstile, tsBox = form.querySelector(".turnstile-box");
+  let tsLoad = null, tsWidget = null;
+  const turnstileReady = () => tsLoad ||= new Promise((resolve, reject) => {
+    window.ndTurnstileLoaded = resolve;
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ndTurnstileLoaded";
+    s.async = true; s.onerror = () => { tsLoad = null; reject(new Error("turnstile")); };
+    document.head.append(s);
+  }).then(() => {
+    tsBox.hidden = false;
+    tsWidget = window.turnstile.render(tsBox, {
+      sitekey: tsKey, "response-field-name": "_wpcf7_turnstile_response", appearance: "interaction-only",
+      language: IS_ID ? "id" : "en", theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+    });
+  });
+  const turnstileToken = async () => {
+    await turnstileReady();
+    for (let i = 0; i < 40; i++) { // wait up to 10 s for the check to finish
+      const tok = window.turnstile.getResponse(tsWidget);
+      if (tok) return tok;
+      await new Promise(r => setTimeout(r, 250));
+    }
+    return "";
+  };
+  if (tsKey && tsBox) {
+    form.addEventListener("focusin", () => turnstileReady().catch(() => {}), { once: true });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); turnstileReady().catch(() => {}); } }, { rootMargin: "300px" });
+      io.observe(form);
+    }
+  }
   const clearErrors = () => form.querySelectorAll(".field").forEach(f => {
     f.classList.remove("invalid"); const e = f.querySelector(".err"); if (e) e.textContent = "";
   });
@@ -366,6 +399,13 @@ if (form) {
       setStatus(t("Your email app should open with the message ready to send.", "Aplikasi email Anda akan terbuka dengan pesan yang siap dikirim."), "ok");
       return;
     }
+    if (tsKey && tsBox) {
+      let tok = "", loaded = true;
+      setStatus(t("Checking…", "Memeriksa…"));
+      try { tok = await turnstileToken(); } catch { loaded = false; } // script blocked or offline: send anyway, the server decides
+      if (loaded && !tok) { setStatus(t("Please complete the check above the button.", "Selesaikan verifikasi di atas tombol."), "bad"); return; }
+      if (tok) data.set("_wpcf7_turnstile_response", tok);
+    }
     data.append("_wpcf7", id);
     data.append("_wpcf7_unit_tag", `wpcf7-f${id}-o1`);
     data.append("_wpcf7_locale", IS_ID ? "id_ID" : "en_US");
@@ -390,6 +430,7 @@ if (form) {
         { href: mailtoLink(data), text: t("Email me directly", "Kirim email langsung"), after: t(" instead.", " saja.") });
     } finally {
       form.classList.remove("sending");
+      if (tsWidget !== null) window.turnstile.reset(tsWidget); // each token works once
     }
   });
 }

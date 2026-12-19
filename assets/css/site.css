@@ -435,6 +435,7 @@
     border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 24px 50px -30px rgba(17,17,17,.35)}
   .field{display:flex;flex-direction:column;gap:6px;min-width:0}
   .field.full,.form-foot.full{grid-column:1/-1}
+  .turnstile-box{grid-column:1/-1}.turnstile-box:empty{display:none}
   .field label{font-size:14px;font-weight:600;color:var(--ink)}
   .field .opt{font-weight:400;color:var(--muted);font-size:13px;margin-left:4px}
   .field input,.field select,.field textarea{font:inherit;font-size:16px;letter-spacing:-.01em;color:var(--ink);background:var(--bg);

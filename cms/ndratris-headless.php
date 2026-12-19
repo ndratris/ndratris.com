@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ndratris headless
  * Description: Content model, auto-publish and lockdown for the headless WordPress behind ndratris.com.
- * Version:     1.6.0
+ * Version:     1.7.0
  *
  * Install as a must-use plugin: copy to wp-content/mu-plugins/ndratris-headless.php
  * Needs: WPGraphQL, Advanced Custom Fields (free is enough), WPGraphQL for ACF, Contact Form 7.
@@ -764,6 +764,11 @@ add_filter( 'wpcf7_spam', function ( $spam ) {
 	if ( ! in_array( (string) get_http_origin(), ndratris_form_origins(), true ) || ! empty( $_POST['website'] ) ) {
 		return true;
 	}
+	// Link spam: more than 3 links in the message, or forum-style [url=…] / <a href> markup
+	$msg = isset( $_POST['your-message'] ) ? (string) wp_unslash( $_POST['your-message'] ) : '';
+	if ( preg_match_all( '#https?://|www\.#i', $msg ) > 3 || preg_match( '#\[url[=\]]|<a\s+href#i', $msg ) ) {
+		return true;
+	}
 	$key  = 'nd_cf7_' . substr( wp_hash( isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '' ), 0, 20 );
 	$sent = (int) get_transient( $key );
 	set_transient( $key, $sent + 1, 10 * MINUTE_IN_SECONDS );
@@ -784,6 +789,30 @@ add_filter( 'rest_pre_serve_request', function ( $served, $result, $request ) {
 	return $served;
 }, 20, 3 );
 
+// Captcha: Cloudflare Turnstile, switched on in Contact Form 7 → Integration. Contact Form 7 itself checks
+// each message's token; the site build reads the public site key here, so the form shows the check.
+add_action( 'graphql_register_types', function () {
+	register_graphql_field( 'RootQuery', 'turnstileSiteKey', array(
+		'type'        => 'String',
+		'description' => 'Turnstile site key from Contact Form 7 → Integration (public; null while Turnstile is off)',
+		'resolve'     => function () {
+			if ( ! class_exists( 'WPCF7_Turnstile' ) ) {
+				return null;
+			}
+			$service = WPCF7_Turnstile::get_instance();
+			return $service->is_active() ? (string) $service->get_sitekey() : null;
+		},
+	) );
+} );
+// Adding, changing or removing the Turnstile keys rebuilds the site, so the form and Contact Form 7 agree again within minutes
+add_action( 'update_option_wpcf7', function ( $old, $new ) {
+	if ( ( is_array( $old ) ? ( $old['turnstile'] ?? null ) : null ) !== ( is_array( $new ) ? ( $new['turnstile'] ?? null ) : null )
+		&& ! wp_next_scheduled( 'ndratris_rebuild' ) ) {
+		wp_schedule_single_event( time() + 30, 'ndratris_rebuild' );
+		update_option( 'ndratris_publish', array( 'saved' => time() ), false );
+	}
+}, 10, 2 );
+
 // GraphQL: hide user details from logged-out requests
 add_filter( 'graphql_data_is_private', function ( $is_private, $model_name ) {
 	return ( 'UserObject' === $model_name && ! is_user_logged_in() ) ? true : $is_private;
@@ -794,6 +823,18 @@ add_action( 'graphql_before_resolve_field', function ( $source, $args, $context,
 		throw new \GraphQL\Error\UserError( 'Read only.' );
 	}
 }, 10, 4 );
+
+// Admin speed: the background "heartbeat" asks the server every 60 s instead of every 15 s while editing
+// (autosave and "someone else is editing" warnings still work), and the Dashboard skips the WordPress
+// news feed and the Site Health checks, which run slow requests on a small hosting plan.
+add_filter( 'heartbeat_settings', function ( $settings ) {
+	$settings['interval'] = 60;
+	return $settings;
+} );
+add_action( 'wp_dashboard_setup', function () {
+	remove_meta_box( 'dashboard_primary', 'dashboard', 'side' );
+	remove_meta_box( 'dashboard_site_health', 'dashboard', 'normal' );
+}, 20 );
 
 // No comments, and login errors don't say whether the username exists
 add_filter( 'comments_open', '__return_false', 20 );

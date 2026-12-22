@@ -35,7 +35,10 @@ const sets = {}, original = {}; let saved = 0; // original: WebP copy -> the fil
 for (const file of photos) {
   const rel = "/" + file.slice(dist.length);
   // The file type stays in the name of PNG copies: a logo (name.png) and a screenshot (name.jpg) may share a name
-  const base = rel.replace(/\.jpg$/i, "").replace(/\.(jpeg|png)$/i, "-$1");
+  // and a code from the content, so a changed picture gets a new address and no browser shows its old copy
+  // (the hero photo keeps its plain name: the page head and the CSS below use it)
+  const code = file.endsWith("assets/hendra.jpg") ? "" : "." + createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
+  const base = rel.replace(/\.jpg$/i, "").replace(/\.(jpeg|png)$/i, "-$1") + code;
   if (original[`${base}.webp`]) throw new Error(`${rel} and ${original[`${base}.webp`]} would get the same WebP copy`);
   original[`${base}.webp`] = rel;
   const img = sharp(file); const { width } = await img.metadata();

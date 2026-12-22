@@ -1,0 +1,29 @@
+---
+// /services/website-maintenance/
+import ServicePage from "../../../components/ServicePage.astro";
+const work = [
+  ["Updates", "I update WordPress, themes and plugins every month, and try bigger updates on a staging copy first."],
+  ["Backups and security", "I check that backups run and can be restored, and remove old plugins and accounts nobody uses."],
+  ["Uptime monitoring", "If your site goes down, I get an email alert and find out why."],
+  ["Speed and bug fixes", "I check how fast your main pages load on a phone, and fix broken links, forms and layouts."],
+  ["Small changes", "I add pages, update text or adjust the design when your business needs it."],
+];
+const faq = [
+  ["Can you look after a site someone else built?", "Yes, I can look after a site someone else built. I check it first and fix anything urgent before the regular care starts."],
+  ["Do you only look after WordPress sites?", "I mostly look after WordPress and WooCommerce sites. For a custom site, send me the address and I’ll tell you if I can take it on."],
+  ["What if my site is already broken or hacked?", "Send me a message with the address and what you see. I’ll look at that first, and we can talk about monthly care after."],
+  ["How much does maintenance cost?", "The price of maintenance depends on the size of the site and how often it changes. Send me the address and I’ll give you a monthly price."],
+];
+---
+<ServicePage slug="website-maintenance" crumb="Website maintenance" serviceType="Website maintenance"
+  title="Website Maintenance Services | Hendra Trisna"
+  description="Monthly website care: updates, backups, security checks, uptime monitoring and speed fixes, with someone to call when something breaks."
+  name="Website maintenance services"
+  heading="Website<br><em>maintenance</em>"
+  lead="I’m Hendra Trisna, a web developer. I look after live websites every month, including ones I didn’t build, and you can call me when something breaks."
+  button="Ask about maintenance"
+  casesHeading="Sites I’ve <em>cared for</em>"
+  casesText="Three sites I looked after with the team at Taksu Digital. Quantifeed and The Bow Index had no downtime during maintenance."
+  faqHeading="Maintenance <em>questions</em>"
+  read={["wordpress-maintenance-checklist", "Read my maintenance checklist →"]}
+  work={work} cases={["quantifeed", "bbase", "the-bow-index"]} faq={faq} />

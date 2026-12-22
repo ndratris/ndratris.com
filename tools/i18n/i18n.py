@@ -139,6 +139,12 @@ def load():
     for en, idv in cms_json("id-defaults.json", []):  # used only where nothing else translates it
         if canon(en) not in plain:
             D[norm(en)] = plain[canon(en)] = norm(idv)
+    # Category labels are saved as "Fintech · Hong Kong" and shown as "Fintech, Hong Kong"
+    for k, v in list(D.items()):
+        if " · " in k and len(k) < 80:
+            twin = k.replace(" · ", ", ")
+            if canon(twin) not in plain:
+                D[twin] = plain[canon(twin)] = v.replace(" · ", ", ")
     d = Dictionary(D, plain)
     d.typed = {canon(k) for k in typed}
     return d

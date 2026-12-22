@@ -37,7 +37,9 @@ export type Home = {
   aboutImages: string[];
 };
 
-export const projects = [...pick<Project[]>("projects", seedProjects as Project[])].sort((a, b) => a.order - b.order);
+export const projects = [...pick<Project[]>("projects", seedProjects as Project[])]
+  .map(p => ({ ...p, tag: p.tag.replace(/\s+·\s+/g, ", ") })) // category label: "Fintech, Hong Kong"
+  .sort((a, b) => a.order - b.order);
 export const posts = [...pick<Post[]>("posts", seedPosts as Post[])].sort((a, b) => b.date.localeCompare(a.date));
 export const home = pick<Home>("home", seedHome as Home);
 

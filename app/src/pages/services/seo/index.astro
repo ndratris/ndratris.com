@@ -1,0 +1,27 @@
+---
+// /services/seo/
+// The two results come from the case studies, so keep them the same as on those pages.
+import ServicePage from "../../../components/ServicePage.astro";
+const work = [
+  ["Check your website", "I look at how Google reads your site: which pages it can find, how fast they load, and whether titles and headings match what people search for. You get a list of fixes, most important first."],
+  ["Fix the technical problems", "I fix slow pages, broken links, missing redirects, wrong page titles and pages Google can’t index. Because I’m a developer, you don’t need to hire someone else for the fixes."],
+  ["Build pages people search for", "Each service you sell gets its own page, written in the words your customers use. If you have customers in more than one country or language, each group gets its own version."],
+  ["Keep your traffic when you move", "A new design, domain or platform can cost you your Google traffic. I plan the redirects and check content and SEO before launch."],
+];
+const faq = [
+  ["How long does SEO take?", "SEO usually takes a few months. Technical fixes can show up sooner, but new pages need time before Google trusts them. It also depends on how many others compete for the same searches."],
+  ["Can you get me to number one on Google?", "Nobody can promise that, because Google decides the order. I can fix what holds your site back, build better pages and show you what changed."],
+  ["Do I need a new website first?", "Usually not. I check the one you have and tell you if fixing it makes sense. I’d only suggest a rebuild if the site is too slow or too limited to fix."],
+  ["Do you also run Google Ads or social media?", "No, I only do SEO and web development. If you need ads, I can work alongside the person or agency who runs them."],
+  ["How much does it cost?", "The price of SEO depends on the size of your site and what needs fixing, so I don’t use a fixed price list. Send me your website address and I’ll tell you what I’d start with."],
+];
+---
+<ServicePage slug="seo" crumb="SEO" name="SEO services" serviceType="SEO"
+  title="SEO Services for Business Websites | Hendra Trisna"
+  description="SEO for business websites in any country. I check your site, fix what holds it back on Google and write pages around what your customers search for."
+  heading="SEO <em>services</em>"
+  lead="I’m Hendra Trisna, a web developer. I help businesses in any country get found on Google by checking their website, fixing the problems and building pages their customers search for."
+  button="Ask about your website" work={work}
+  casesHeading="SEO <em>results</em>" cases={["the-bow-index", "articus-finance"]}
+  casesText="Two projects I delivered with the team at Taksu Digital, where I handled web development, project management and basic SEO."
+  faqHeading="SEO <em>questions</em>" faq={faq} />

@@ -1,16 +1,20 @@
 ---
 // Site header. Menu items come from WordPress (Site content → Menu & footer); the Work dropdown lists
-// the projects marked "Show in the Work menu".
+// the projects marked "Show in the Work menu", and the Services dropdown lists the service pages below.
 import { rows, projects } from "../lib/data";
 import { safeHref } from "../lib/util";
+import { services } from "../lib/services";
 const items = rows("nav_links").filter(r => r[0] && r[1]).map(([l, h]) => [l, safeHref(h)]);
 const button = items.pop();
 const sub = projects.filter(p => p.menu);
 const isWork = (href: string) => /^\/?#work$/.test(href);
-const toggle = `<button class="sub-toggle" type="button" aria-expanded="false" aria-controls="workMenu" aria-label="Show projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+const isServices = (href: string) => /^\/?#help$/.test(href);
+const toggle = (id: string, label: string) => `<button class="sub-toggle" type="button" aria-expanded="false" aria-controls="${id}" aria-label="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+const withSub = (label: string, href: string, id: string, show: string, links: string[][]) =>
+  `      <div class="has-sub">\n        <a href="${href}">${label}</a>\n        ${toggle(id, show)}\n        <div class="sub-menu" id="${id}">\n${links.map(([l, h]) => `          <a href="${h}">${l}</a>`).join("\n")}\n        </div>\n      </div>`;
 // Same markup and spacing as before, so the Indonesian translations of the menu still match
-const nav = [...items.map(([label, href]) => isWork(href) && sub.length
-  ? `      <div class="has-sub">\n        <a href="${href}">${label}</a>\n        ${toggle}\n        <div class="sub-menu" id="workMenu">\n${sub.map(p => `          <a href="/work/${p.slug}/">${p.name}</a>`).join("\n")}\n        </div>\n      </div>`
+const nav = [...items.map(([label, href]) => isServices(href) ? withSub(label, href, "servicesMenu", "Show services", services)
+  : isWork(href) && sub.length ? withSub(label, href, "workMenu", "Show projects", sub.map(p => [p.name, `/work/${p.slug}/`]))
   : `      <a href="${href}">${label}</a>`),
   ...(button ? [`      <a href="${button[1]}" class="btn copy-btn">${button[0]}</a>`] : [])].join("\n");
 ---

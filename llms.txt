@@ -1,6 +1,6 @@
-# Hendra Trisna: web developer and Technical Project Manager in Lombok, Indonesia
+# Hendra Trisna: web developer and web project lead
 
-> Hendra Trisna Yadi (ndratris) is a web developer and Technical Project Manager based in Mataram, Lombok, Indonesia. He builds websites and web apps, leads web projects from plan to launch, and maintains websites after launch, for businesses in Lombok, across Indonesia and abroad. He has 10+ years in web development and 20+ web projects delivered for clients in Hong Kong, London, Indonesia and across Asia-Pacific.
+> Hendra Trisna Yadi (ndratris) is a web developer based in Mataram, Lombok, Indonesia, who also leads web development projects. He builds websites and web apps and runs projects from first brief to launch, for businesses in any country. He has 10+ years in web development and 20+ web projects delivered for clients in Hong Kong, London, Indonesia and across Asia-Pacific.
 
 Indonesian version: every page is also available in Bahasa Indonesia under https://ndratris.com/id/ (for example https://ndratris.com/id/work/).
 
@@ -9,20 +9,22 @@ Indonesian version: every page is also available in Bahasa Indonesia under https
 - Name: Hendra Trisna Yadi (also Hendra Trisna, ndratris)
 - Role: Web Technical Project Manager at Taksu Digital (2021 to present)
 - Location: Mataram, Lombok, West Nusa Tenggara, Indonesia
-- Serves: businesses in Lombok (in person or remote), the rest of Indonesia and international clients (remote)
+- Serves: businesses in any country, working remotely, and in person in Lombok. Current and past clients are in Asia, Europe, America and Australia
 - Open to: remote or hybrid roles in Indonesia, Singapore, Malaysia and APAC, plus relocation for the right role
 - Languages: Bahasa Indonesia (native), English (professional), Bahasa Melayu (conversational)
 - Scale: coordinates up to 6 concurrent projects with teams of up to 10 developers, designers and content specialists
 - Website: https://ndratris.com/
 - LinkedIn: https://www.linkedin.com/in/ndratris
+- Google Business Profile: Ndratris Web Developer, https://www.google.com/maps?cid=13183526754203564767
 - Email: hello@ndratris.com
 
 ## Services
 
-- Website and web app development: business websites, online stores (WooCommerce), multilingual sites, custom builds and AI-powered websites, with WordPress or other platforms
-- Web project leadership: end-to-end project management from requirements and scope to QA, launch and post-launch support
-- Website maintenance: monthly updates, backups, security, uptime monitoring, speed and bug fixes
-- Migrations: moving sites from platforms like HubSpot or hard-coded pages to WordPress without losing traffic
+- Website and web app development in Lombok and worldwide: business websites, online stores (WooCommerce), multilingual sites, custom builds and AI-powered websites, with WordPress or other platforms (https://ndratris.com/services/web-development/)
+- Web project leadership: end-to-end project management from requirements and scope to QA, launch and post-launch support (https://ndratris.com/services/web-project-management/)
+- Website maintenance: monthly updates, backups, security, uptime monitoring, speed and bug fixes (https://ndratris.com/services/website-maintenance/)
+- Migrations: moving sites from platforms like HubSpot or hard-coded pages to WordPress, with redirects, content and SEO checked before launch (https://ndratris.com/services/website-migration/)
+- SEO: website checks, technical fixes, service pages written around what customers search for, and keeping search traffic through a redesign or move (https://ndratris.com/services/seo/)
 
 ## Selected projects
 

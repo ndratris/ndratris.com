@@ -62,7 +62,7 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
     toggle.setAttribute("aria-expanded", false);
   }));
 
-  // Work submenu: opens on mouse hover, or with its arrow button (keyboard, touch)
+  // Submenus (Services, Work): open on mouse hover, or with its arrow button (keyboard, touch)
   links.querySelectorAll(".has-sub").forEach(sub => {
     const btn = sub.querySelector(".sub-toggle");
     let timer;

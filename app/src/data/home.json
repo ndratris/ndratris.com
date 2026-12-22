@@ -1,8 +1,8 @@
 {
  "hello": "Halo, friends,",
  "heading": "I’m Hendra",
- "headingHidden": " Trisna, a web developer and Technical Project Manager in Lombok, Indonesia",
- "lead": "I build websites, manage your web project from plan to launch, and look after your site once it’s live. Based in Lombok, working with clients across APAC, America, Europe and Australia.",
+ "headingHidden": " Trisna, a web developer and web project lead",
+ "lead": "I’m a web developer. I build websites and custom web systems, and I also lead web development projects with teams of developers and designers. My clients are across APAC, America, Europe and Australia.",
  "photoAlt": "Hendra Trisna running along a tree-lined street",
  "logos": [
   {
@@ -90,12 +90,12 @@
  ],
  "services": [
   {
-   "title": "Lead your web project",
-   "text": "I run the project from first brief to launch: scope, timeline, the dev team, QA and sign-off. You get one person to talk to and a clear update every week."
-  },
-  {
    "title": "Build your website",
    "text": "Company sites, online stores and multilingual sites, built on WordPress, a headless setup or custom code. I choose the stack your team can still run after handover."
+  },
+  {
+   "title": "Lead your web development project",
+   "text": "I take care of the scope, the timeline, the developers, QA and sign-off, from first brief to launch. Because I’ve written code myself, I can check the technical work too. You talk to one person and get an update every week."
   },
   {
    "title": "Get a stuck project moving",
@@ -108,6 +108,10 @@
   {
    "title": "Keep your site healthy",
    "text": "Monthly care for live sites: updates, backups, security checks, speed fixes, and someone to call when something breaks."
+  },
+  {
+   "title": "Get found on Google with SEO",
+   "text": "I check your website, fix the technical problems myself and build pages around what your customers search for."
   }
  ],
  "roles": [
@@ -143,23 +147,23 @@
   }
  ],
  "seo": {
-  "title": "Web Developer in Lombok & Website Maintenance | Hendra Trisna",
-  "description": "Web developer in Lombok, Indonesia, for businesses in Lombok and abroad. I build WordPress, WooCommerce and custom websites and look after them every month."
+  "title": "Web Developer & Web Project Lead | Hendra Trisna",
+  "description": "I build WordPress, WooCommerce and custom websites, and lead web development projects for clients in Asia, Europe, America and Australia."
  },
  "text": {
   "services_heading": "How I<br>can <em>help</em>",
-  "services_intro": "I’m Hendra Trisna, a web developer and Technical Project Manager in Lombok, Indonesia. Since 2015 I’ve built websites, run web projects and looked after live sites on WordPress, headless setups and custom code, for clients in APAC, America, Europe and Australia.",
-  "work_heading": "Projects I’ve <em>led</em>",
+  "services_intro": "I’ve worked in web development since 2015. I started out writing the code, and since 2019 I’ve been running the projects too.",
+  "work_heading": "Web projects I’ve <em>led</em>",
   "work_intro": "Fintech, eyewear, sustainable materials, finance, e-commerce and non-profit work, for clients in Hong Kong, the UK, APAC and beyond.",
-  "about_heading": "From coding on the Gili Islands<br>to leading delivery <em>across APAC</em>",
-  "about_cards": "2015 | Gili Islands | Web developer & designer\n2016 | Lombok | Full stack engineer\n2019 | Bali | Web project manager\nToday | Remote | Technical PM, 3+ countries",
+  "about_heading": "From coding on the Gili Islands<br>to leading web projects <em>across APAC</em>",
+  "about_cards": "2015 | Gili Islands | Web developer & designer\n2016 | Lombok | Full stack engineer\n2019 | Bali | Web project manager\nToday | Remote | Web project lead, 3+ countries",
   "about_quote": "I’ve been the <em>developer</em>, so I know what to ask before I promise the <em>client</em> anything.",
-  "about_story": "I started out building websites and campaign assets for tourism businesses on the Gili Islands. From there I became a full stack engineer, working on front-end, back-end, databases and performance for custom web systems.\n\nIn 2019 I moved into project management at <strong>Taksu Digital</strong>, and since 2021 I’ve led web delivery as their Technical Project Manager. Today I coordinate up to six projects at a time and teams of up to 10 developers, designers and content specialists.\n\nI’ve written the code myself, so my estimates are realistic and I usually spot technical problems before they hold up the developers. Clients get a clear plan and regular updates.\n\nI studied Electrical & Electronics Engineering at the University of Mataram, and I still live and work in Lombok.",
+  "about_story": "I started out building websites and campaign assets for tourism businesses on the Gili Islands. From there I became a full stack engineer, working on front-end, back-end, databases and performance for custom web systems.\n\nIn 2019 I moved into project management at <strong>Taksu Digital</strong>, and since 2021 I’ve led web development projects as their Technical Project Manager. Today I coordinate up to six projects at a time and teams of up to 10 developers, designers and content specialists.\n\nI’ve written the code myself, so my estimates are realistic and I usually spot technical problems before they hold up the developers. Clients get a clear plan and regular updates.\n\nI studied Electrical & Electronics Engineering at the University of Mataram, and I still live and work in Lombok.",
   "experience_heading": "Ten years<br>on the <em>web</em>",
   "experience_facts": "Based in | Lombok, Indonesia\nOpen to | Remote or hybrid in Indonesia, Singapore, Malaysia & APAC, plus relocation for the right role\nLanguages | Bahasa Indonesia (native), English (professional), Bahasa Melayu (conversational)",
   "contact_hello": "Let’s talk,",
   "contact_heading": "Got a web project?",
-  "contact_text": "Tell me what you need: someone to lead your web project, or help planning and building your site. I usually reply within one working day.",
+  "contact_text": "Tell me about the website you want built, or the web development project you need someone to lead. I usually reply within one working day.",
   "contact_page_heading": "Get in <em>touch</em>",
   "contact_page_lead": "Have a project in mind, or a role to fill? Send me a message and I’ll get back to you.",
   "contact_page_facts": "Based in | Lombok, Indonesia\nTime zone | Central Indonesia Time (UTC+8)",
@@ -210,7 +214,7 @@
   "form_optional": "optional",
   "form_company_hint": "Company or website",
   "form_need": "What do you need?",
-  "form_options": "Web project management\nNew website build\nRescue a stuck project\nWebsite migration\nWebsite maintenance\nA full-time or contract role\nSomething else",
+  "form_options": "New website build\nWeb project management\nRescue a stuck project\nWebsite migration\nWebsite maintenance\nSEO\nA full-time or contract role\nSomething else",
   "form_details": "Project details",
   "form_details_hint": "Goals, timeline, budget range, links…",
   "form_send": "Send message",
@@ -220,13 +224,13 @@
   "work_page_seo_title": "Web project case studies | Hendra Trisna",
   "work_page_seo_description": "Case studies of web projects led by Hendra Trisna: fintech, eyewear, finance, e-commerce and non-profit websites for Hong Kong, the UK and APAC.",
   "blog_page_seo_title": "Blog: web delivery and WordPress notes | Hendra Trisna",
-  "blog_page_seo_description": "Practical notes on web development, WordPress builds, migrations and website maintenance by Hendra Trisna, web developer in Lombok, Indonesia.",
-  "contact_page_seo_title": "Contact | Hendra Trisna, Web Developer in Lombok",
-  "contact_page_seo_description": "Get in touch with Hendra Trisna, web developer in Lombok, Indonesia, about a new website, WordPress development or monthly website maintenance.",
+  "blog_page_seo_description": "Practical notes on web development, WordPress builds, migrations and website maintenance by Hendra Trisna, web developer and web project lead.",
+  "contact_page_seo_title": "Contact | Hendra Trisna, Web Developer",
+  "contact_page_seo_description": "Get in touch with Hendra Trisna, web developer, about building a website or leading your web development project, wherever you are.",
   "label_faq": "FAQ",
   "faq_heading": "Common<br><em>questions</em>",
   "faq_intro": "Short answers to what people usually ask before we work together. Don’t see yours? <a href=\"/contact/\">Ask me directly</a>.",
-  "faq": "What kind of websites do you build? | Company sites, online stores, landing pages and multilingual sites, for businesses in Lombok and around the world. WordPress is only one option: I also build headless and custom-coded sites and pick the stack that fits the project and your team.\nCan you build an AI website or add AI to my site? | Yes. I can add AI features such as a chat assistant that answers from your own content, smarter site search, and forms that sort and summarise enquiries for you. I also build sites so ChatGPT, Gemini and other AI search tools can read and cite them, the way this site is built.\nCan I update the website myself after launch? | Yes. I set up the editing side so your team can change text, images, pages and products without touching code, and I walk you through it before handover.\nHow long does it take to build a website? | It depends on the size of the site and how many custom features it needs. Before work starts you get a written scope with dates, and while it’s being built you get an update every week.\nCan you redesign or move my existing website? | Yes. I can rebuild your current site or move it from HubSpot, Wix, Squarespace or an old CMS. I check content, redirects and SEO before launch so you keep your Google traffic.\nWhat does it mean when you lead a web project? | I run it from the first brief to launch: scope, timeline, the dev team, testing and sign-off. You deal with one person and get a clear update every week.\nI already have developers or an agency. Can you still help? | Yes. I can manage your in-house team, freelancers or agency, keep the scope from growing out of control, and check the work before it reaches you.\nMy project is late or stuck. What can you do? | First I find out where it really stands by looking at the code, the open tasks and what was promised. Then we agree on a new plan, and I get the work moving again with your current team or a new one.\nWhat’s included in website maintenance? | Monthly care for your live site: updates, backups, security checks and speed fixes. When something breaks, you have someone to call. I can also take over a site someone else built. I check it first and fix anything urgent before the regular care starts.\nHow much does it cost, and how do we start? | The price depends on the scope, so I don’t use a fixed price list. <a href=\"/contact/\">Send me a message</a> or <a href=\"/contact/\">book a free consultation</a>. After a short call I send a written scope with the price and timeline. If you’re in Lombok, we can also meet in person. I usually reply within one working day.",
+  "faq": "What kind of websites do you build? | Company sites, online stores, landing pages and multilingual sites, for businesses in any country. WordPress is only one option: I also build headless and custom-coded sites and pick the stack that fits the project and your team.\nWhat does it mean when you lead a web development project? | I run it from the first brief to launch: scope, timeline, the dev team, testing and sign-off. You deal with one person and get a clear update every week.\nCan you build an AI website or add AI to my site? | Yes. I can add AI features such as a chat assistant that answers from your own content, smarter site search, and forms that sort and summarise enquiries for you. I also build sites so ChatGPT, Gemini and other AI search tools can read and cite them, the way this site is built.\nCan I update the website myself after launch? | Yes. I set up the editing side so your team can change text, images, pages and products without touching code, and I walk you through it before handover.\nHow long does it take to build a website? | It depends on the size of the site and how many custom features it needs. Before work starts you get a written scope with dates, and while it’s being built you get an update every week.\nCan you redesign or move my existing website? | Yes. I can rebuild your current site or move it from HubSpot, Wix, Squarespace or an old CMS. I check content, redirects and SEO before launch so you keep your Google traffic.\nI already have developers or an agency. Can you still help? | Yes. I can manage your in-house team, freelancers or agency, keep the scope from growing out of control, and check the work before it reaches you.\nMy project is late or stuck. What can you do? | First I find out where it really stands by looking at the code, the open tasks and what was promised. Then we agree on a new plan, and I get the work moving again with your current team or a new one.\nWhat’s included in website maintenance? | Monthly care for your live site: updates, backups, security checks and speed fixes. When something breaks, you have someone to call. I can also take over a site someone else built. I check it first and fix anything urgent before the regular care starts.\nHow much does it cost, and how do we start? | The price depends on the scope, so I don’t use a fixed price list. <a href=\"/contact/\">Send me a message</a> or <a href=\"/contact/\">book a free consultation</a>. After a short call I send a written scope with the price and timeline. I usually reply within one working day.",
   "ebook_label": "Free ebook",
   "ebook_heading": "Get more from<br><em>your website</em>",
   "ebook_intro": "Ten short chapters on what a business website should do for you, from getting found and earning trust to bringing in enquiries and staying healthy after launch. Every example comes from a project I built or led.",

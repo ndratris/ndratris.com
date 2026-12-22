@@ -1,0 +1,110 @@
+---
+// Shared layout for the service pages (/services/...). Their text lives in the page files (Indonesian in
+// tools/i18n/id.json), not in WordPress; project cards, steps and the contact box come from WordPress.
+import Base from "../layouts/Base.astro";
+import Contact from "./Contact.astro";
+import ProjectCard from "./ProjectCard.astro";
+import { projects, posts, text, rows } from "../lib/data";
+import { SITE, AUTHOR, plainText } from "../lib/util";
+import { services } from "../lib/services";
+interface Props {
+  slug: string; title: string; description: string; crumb: string; name: string; serviceType: string;
+  heading: string; lead: string; button: string; work: string[][]; steps?: boolean; read?: string[]; // read: [blog post slug, link text]
+  casesHeading: string; casesText: string; cases: string[]; areaServed?: string[]; faqHeading: string; faq: string[][];
+}
+const { slug, title, description, crumb, name, serviceType, heading, lead, button, work, steps = false, areaServed = ["Worldwide"], read, casesHeading, casesText, cases, faqHeading, faq } = Astro.props;
+const url = `${SITE}/services/${slug}/`;
+const cards = cases.flatMap(s => projects.filter(p => p.slug === s)).map(p => ({ ...p, size: (cases.length === 2 ? "lg" : "sm") as "lg" | "sm" }));
+const guide = read && posts.some(p => p.slug === read[0]) ? read : null;
+const half = Math.ceil(faq.length / 2);
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "Service", "@id": `${url}#service`, url, name, serviceType, description, provider: AUTHOR,
+    areaServed },
+  { "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: "en",
+    mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: plainText(q), acceptedAnswer: { "@type": "Answer", text: plainText(a) } })) },
+  { "@type": "BreadcrumbList", itemListElement: [["Home", `${SITE}/`], [crumb, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }] };
+---
+<Base title={title} description={description} url={url} ogType="website" ld={ld} modal={false}>
+
+<main id="top">
+  <section class="blog-hero">
+    <div class="container reveal">
+      <div class="eyebrow">Services</div>
+      <h1 class="title" set:html={heading} />
+      <p class="lead">{lead}</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-accent">{button}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><h2 class="title">What I <em>do</em></h2></div>
+        {guide && <div><a class="see-all" href={`/blog/${guide[0]}/`}>{guide[1]}</a></div>}
+      </div>
+      <div class="help-list" data-stagger>
+{work.map(([t, p], i) => (
+        <a href="#contact" class="help-item">
+          <span class="num">{String(i + 1).padStart(2, "0")}</span>
+          <div><h3>{t}</h3><p>{p}</p></div>
+          <span class="arrow">→</span>
+        </a>))}
+      </div>
+    </div>
+  </section>
+
+{cards.length > 0 && (
+  <section id="work" class="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><h2 class="title" set:html={casesHeading} /></div>
+        <div><p>{casesText}</p><a class="see-all" href="/work/" set:html={text("btn_all_cases")} /></div>
+      </div>
+      <div class="work-grid row">
+{cards.map(p => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+)}
+
+{steps && (
+  <section id="steps">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><h2 class="title">How I <em>work</em></h2></div>
+      </div>
+      <ol class="case-steps reveal">
+{rows("case_steps").map(([b, t]) => <li set:html={`<b>${b}</b> ${t}`} />)}
+      </ol>
+    </div>
+  </section>
+)}
+
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><h2 class="title" set:html={faqHeading} /></div>
+      </div>
+      <div class="row faq-cols">
+{[faq.slice(0, half), faq.slice(half)].map(col => (
+        <div class="col-lg-6"><div class="faq-list" data-stagger>
+{col.map(([q, a]) => <details class="faq-item"><summary><h3>{q}</h3><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p>{a}</p></div></details>)}
+        </div></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="other-services">
+    <div class="container">
+      <div class="section-head reveal"><div><h2 class="title">Other <em>services</em></h2></div></div>
+      <ul class="service-links reveal">
+{services.filter(([, path]) => path !== `/services/${slug}/`).map(([label, path]) => <li><a href={path}>{label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Contact />
+</main>
+</Base>

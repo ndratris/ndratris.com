@@ -14,6 +14,12 @@ const head = partial("home-head").replace("%%ASSETS%%", ASSETS)
   // A social image set in Yoast on "Home settings" replaces the default card (its size isn't known, so no width/height)
   .replace(/\n<meta property="og:image:(width|height)"[^\n]*/g, m => home.seo.image ? "" : m)
   .replaceAll("https://ndratris.com/assets/og-image.jpg", m => home.seo.image ? `https://ndratris.com${attr(home.seo.image)}` : m);
+// Each service row links to its page, matched by words in the title typed in WordPress; anything else goes to the contact form
+const servicePages: [RegExp, string][] = [
+  [/\bSEO\b/, "seo"], [/stuck|project|\blead\b/i, "web-project-management"], [/platform|migrat|\bmove\b/i, "website-migration"],
+  [/healthy|maint|\bcare\b/i, "website-maintenance"], [/build|website/i, "web-development"],
+];
+const serviceHref = (title: string) => { const m = servicePages.find(([re]) => re.test(title)); return m ? `/services/${m[1]}/` : "#contact"; };
 const pad = (n: number) => String(n).padStart(2, "0");
 // FAQ: shown on the page and sent to search engines and AI search as FAQPage data
 const faq = rows("faq").filter(r => r.length >= 2 && r[0] && r[1]).map(([q, ...a]) => [q, a.join(" | ")]);
@@ -64,28 +70,30 @@ const faqLd = JSON.stringify({
 
   <!-- STATS -->
   <section class="stats">
-    <div class="container"><div class="stats-grid row g-0 row-cols-2 row-cols-lg-4" data-stagger>
-{home.stats.map(s => <div class="stat"><div class="stat-num" aria-label={`${s.value}${s.suffix}`}><span class="count" data-to={s.value}>{s.value}</span>{s.suffix && <i>{s.suffix}</i>}</div><span class="stat-label">{s.label}</span><span class="stat-note">{s.note}</span></div>)}
+    <div class="container"><div class="stats-grid" data-stagger>
+{home.stats.map(s => <div class="stat"><div class="stat-text"><p class="stat-label">{s.label}</p><p class="stat-note">{s.note}</p></div><div class="stat-num" aria-label={`${s.value}${s.suffix}`}><span class="count" data-to={s.value}>{s.value}</span>{s.suffix}</div></div>)}
     </div></div>
   </section>
 
   <!-- HELP -->
   <section id="help">
-    <div class="container"><div class="row split help-grid">
-      <div class="col-lg-5 reveal">
-        <div class="eyebrow" set:html={text("label_services")} />
-        <h2 class="title" set:html={text("services_heading")} />
+    <div class="container">
+      <div class="section-head help-head reveal">
+        <div>
+          <div class="eyebrow" set:html={text("label_services")} />
+          <h2 class="title" set:html={text("services_heading")} />
+        </div>
         <div class="help-intro">{paragraphs("services_intro").map(p => <p set:html={p} />)}</div>
       </div>
-      <div class="col-lg-7"><div class="help-list" data-stagger>
+      <div class="help-list" data-stagger>
 {home.services.map((s, i) => (
-        <a href="#contact" class="help-item">
+        <a href={serviceHref(s.title)} class="help-item">
           <span class="num">{pad(i + 1)}</span>
           <div><h3 set:html={s.title} /><p set:html={s.text} /></div>
           <span class="arrow">→</span>
         </a>))}
-      </div></div>
-    </div></div>
+      </div>
+    </div>
   </section>
 
   <!-- WORK -->

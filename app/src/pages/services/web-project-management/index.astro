@@ -1,0 +1,29 @@
+---
+// /services/web-project-management/
+import ServicePage from "../../../components/ServicePage.astro";
+const work = [
+  ["Agree the scope", "I write down what gets built, who does it and when it’s due. Each feature gets a test, so everyone knows when it’s finished."],
+  ["Lead the developers", "I turn your requests into tasks and put the important ones first. Designers and developers all work from that one list."],
+  ["Check the technical work", "I’ve written code since 2015, so I can look at the work itself before it reaches you."],
+  ["Keep you updated", "You talk to one person and get an update every week: what’s done, what’s next and what needs your decision."],
+  ["Rescue a stuck project", "I look at the code, the open tasks and what was promised. Then we agree on a new plan and I get the work moving again."],
+];
+const faq = [
+  ["Can you work with my own developers?", "Yes. I can lead your in-house team, freelancers or an agency."],
+  ["Do you take over projects someone else started?", "Yes, I take over projects that someone else started. First I check where the work really stands, then I tell you what it takes to finish."],
+  ["Do you also write code on the project?", "I can. On some projects I build and lead, on others I only lead. We agree on that at the start."],
+  ["Can you work remotely with our team?", "Yes. I work with clients in Asia, Europe, America and Australia. My time zone is UTC+8."],
+];
+---
+<ServicePage slug="web-project-management" crumb="Web project management" serviceType="Web project management" steps
+  title="Web Project Management Services | Hendra Trisna"
+  description="I lead web development projects from first brief to launch, and get late or stuck ones moving again. I work remotely with teams in any time zone."
+  name="Web project management services"
+  heading="Web project<br><em>management</em>"
+  lead="I’m Hendra Trisna, a Technical Project Manager. I run web development projects from the first brief to launch, with your own team, freelancers or an agency. If the project is already late, I can take it over."
+  button="Tell me about your project"
+  casesHeading="Projects I’ve <em>run</em>"
+  casesText="I ran these for a non-profit, a fintech and an online store. Today I run up to six projects at a time, with teams of up to 10."
+  faqHeading="Project <em>questions</em>"
+  read={["how-to-scope-a-wordpress-project", "Read how I scope a project →"]}
+  work={work} cases={["good-city-foundation", "quantifeed", "kandahemp"]} faq={faq} />

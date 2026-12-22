@@ -710,14 +710,15 @@ add_action( 'admin_post_ndratris_rebuild', function () {
 /* ------------------------------------------------------------------ *
  * 4. Headless lockdown
  * ------------------------------------------------------------------ */
-// Visitors who open the CMS address go to the real site; the CMS is never indexed
+// Visitors who open the CMS address go to the real site; the CMS is never indexed. Runs first (priority 0):
+// WordPress's own redirect would otherwise turn /?author=1 into /author/<username>/ and give the login name away.
 add_action( 'template_redirect', function () {
 	if ( is_user_logged_in() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || function_exists( 'is_graphql_http_request' ) && is_graphql_http_request() ) {
 		return;
 	}
 	wp_redirect( NDRATRIS_SITE . '/', 301 );
 	exit;
-} );
+}, 0 );
 add_action( 'send_headers', function () {
 	header( 'X-Robots-Tag: noindex, nofollow', true );
 	header( 'X-Content-Type-Options: nosniff' );

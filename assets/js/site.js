@@ -141,6 +141,29 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
     document.querySelectorAll(".hero-text > .rv").forEach((el, i) => show(el, 120 + i * 70));
   }));
 
+  // Reviews: one at a time, with arrows (and a swipe on touch screens)
+  document.querySelectorAll("[data-reviews]").forEach(box => {
+    const items = [...box.querySelectorAll(".review")], nav = box.querySelector(".reviews-nav");
+    if (!nav || items.length < 2) return;
+    let at = 0;
+    const go = step => {
+      at = (at + step + items.length) % items.length;
+      box.style.setProperty("--dir", step < 0 ? -1 : 1);
+      items.forEach((el, i) => el.classList.toggle("is-on", i === at));
+    };
+    const turn = step => { box.classList.add("is-moving"); go(step); }; // no fade on the first view
+    go(0);
+    box.classList.add("is-live");
+    nav.hidden = false;
+    nav.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) turn(+b.dataset.step); });
+    let x = 0, y = 0;
+    box.addEventListener("touchstart", e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  });
+
   // Count-up numbers in the stats strip
   const counts = document.querySelectorAll(".count");
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -241,6 +241,11 @@ add_action( 'acf/include_fields', function () {
 			$line( 'faq_heading', 'FAQ heading', $html ),
 			$area( 'faq_intro', 'FAQ intro', 'Shown under the heading. Leave an empty line between paragraphs.', 3 ),
 			$area( 'faq', 'FAQ', "One per line: question | answer. Also sent to Google and AI search as FAQ data.", 10 ),
+			$line( 'reviews_heading', 'Reviews: heading', $html ),
+			$area( 'reviews_intro', 'Reviews: text' ),
+			$area( 'reviews', 'Reviews', 'One per line: what they wrote | name | where it was posted | stars (1 to 5) | photo link. The photo is optional: upload it under Media and paste its link; without one the first letter of the name shows. Reviews stay in their own language on /id/. The Google logo shows when the third part says Google. Copy real reviews word for word, and write […] where you leave a part out.', 6 ),
+			$line( 'reviews_button', 'Reviews: button text' ),
+			$line( 'reviews_link', 'Reviews: button link' ),
 			$line( 'ebook_label', 'Ebook: small label' ),
 			$line( 'ebook_heading', 'Ebook: heading (empty hides the ebook section)', $html ),
 			$area( 'ebook_intro', 'Ebook: text' ),
@@ -332,7 +337,7 @@ add_action( 'acf/include_fields', function () {
 			$area( 'contact_page_seo_description', 'Contact page search description', '', 2 ),
 			$t( 'tab_id', 'Indonesian', 'tab' ),
 			$area( 'translations', 'Other Indonesian translations', "Only for text that has no Indonesian box of its own. One per line: English => Indonesian\nWrite the English exactly as on the page. Anything missing shows in English on /id/.", 14 ),
-		), array( 'linkedin_url', 'maps_url', 'footer_email', 'ebook_link', 'translations' ) ),
+		), array( 'linkedin_url', 'maps_url', 'footer_email', 'ebook_link', 'reviews_link', 'reviews', 'translations' ) ),
 	) );
 } );
 

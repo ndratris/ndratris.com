@@ -97,7 +97,7 @@ const seedHome = JSON.parse(readFileSync(join(app, "src/data/home.json"), "utf8"
 const camel = s => s.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 const TEXTS = Object.keys(seedHome.text);
 // Fields with an Indonesian twin (name_id) in WordPress: see $bilingual in cms/ndratris-headless.php
-const NOT_TRANSLATED = new Set(["linkedin_url", "maps_url", "footer_email", "ebook_link"]);
+const NOT_TRANSLATED = new Set(["linkedin_url", "maps_url", "footer_email", "ebook_link", "reviews_link", "reviews"]);
 const HOME_ID = ["hello", "heading", "heading_hidden", "lead", "photo_alt", "stats", "services", "roles", "seo_title", "seo_description",
   ...TEXTS.filter(k => !NOT_TRANSLATED.has(k))];
 const PROJECT_ID = ["tag", "card_text", "display_title", "summary", "context", "facts", "phases", "results", "extra_results", "results_note", "focus",
@@ -197,6 +197,9 @@ if (!h) throw new Error('The "Home settings" page is missing in WordPress: open 
 const cells = (s, keys) => pairs(s, keys).map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, inline(v)])));
 // Text left empty in WordPress keeps the wording in src/data/home.json. Lines and paragraphs stay as typed.
 const texts = Object.fromEntries(TEXTS.map(k => [k, (h[camel(k)] || "").trim() ? h[camel(k)].split(/\r?\n/).map(inline).join("\n").trim() : seedHome.text[k]]));
+// Reviewer photos pasted as a WordPress media link are saved with the site like every other picture
+for (const u of new Set(texts.reviews.match(/https?:\/\/[^\s|]+/g) || []))
+  if (new URL(u).host === CMS_HOST) texts.reviews = texts.reviews.replaceAll(u, await localImage(u));
 const aboutImages = [];
 for (const n of [1, 2, 3, 4]) aboutImages.push(await localImage(h[`aboutImage${n}`]?.node?.sourceUrl) || seedHome.aboutImages[n - 1]);
 // Banner photo and default share image: an upload in WordPress replaces the file, cropped to the size the site expects

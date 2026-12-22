@@ -110,7 +110,7 @@
    "text": "Monthly care for live sites: updates, backups, security checks, speed fixes, and someone to call when something breaks."
   },
   {
-   "title": "Get found on Google with SEO",
+   "title": "Get found on Google and AI search with SEO",
    "text": "I check your website, fix the technical problems myself and build pages around what your customers search for."
   }
  ],
@@ -214,7 +214,7 @@
   "form_optional": "optional",
   "form_company_hint": "Company or website",
   "form_need": "What do you need?",
-  "form_options": "New website build\nWeb project management\nRescue a stuck project\nWebsite migration\nWebsite maintenance\nSEO\nA full-time or contract role\nSomething else",
+  "form_options": "New website build\nWeb project management\nRescue a stuck project\nWebsite migration\nWebsite maintenance\nSEO & AI search\nA full-time or contract role\nSomething else",
   "form_details": "Project details",
   "form_details_hint": "Goals, timeline, budget range, links…",
   "form_send": "Send message",

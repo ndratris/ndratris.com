@@ -13,7 +13,7 @@ const toggle = (id: string, label: string) => `<button class="sub-toggle" type="
 const withSub = (label: string, href: string, id: string, show: string, links: string[][]) =>
   `      <div class="has-sub">\n        <a href="${href}">${label}</a>\n        ${toggle(id, show)}\n        <div class="sub-menu" id="${id}">\n${links.map(([l, h]) => `          <a href="${h}">${l}</a>`).join("\n")}\n        </div>\n      </div>`;
 // Same markup and spacing as before, so the Indonesian translations of the menu still match
-const nav = [...items.map(([label, href]) => isServices(href) ? withSub(label, href, "servicesMenu", "Show services", services)
+const nav = [...items.map(([label, href]) => isServices(href) ? withSub(label, href, "servicesMenu", "Show services", services.map(([l, h]) => [l.replace(/&/g, "&amp;"), h]))
   : isWork(href) && sub.length ? withSub(label, href, "workMenu", "Show projects", sub.map(p => [p.name, `/work/${p.slug}/`]))
   : `      <a href="${href}">${label}</a>`),
   ...(button ? [`      <a href="${button[1]}" class="btn copy-btn">${button[0]}</a>`] : [])].join("\n");

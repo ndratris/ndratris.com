@@ -24,7 +24,7 @@ Indonesian version: every page is also available in Bahasa Indonesia under https
 - Web project leadership: end-to-end project management from requirements and scope to QA, launch and post-launch support (https://ndratris.com/services/web-project-management/)
 - Website maintenance: monthly updates, backups, security, uptime monitoring, speed and bug fixes (https://ndratris.com/services/website-maintenance/)
 - Migrations: moving sites from platforms like HubSpot or hard-coded pages to WordPress, with redirects, content and SEO checked before launch (https://ndratris.com/services/website-migration/)
-- SEO: website checks, technical fixes, service pages written around what customers search for, and keeping search traffic through a redesign or move (https://ndratris.com/services/seo/)
+- SEO and AI search: website checks, technical fixes, service pages written around what customers search for, pages set up so AI search tools can read and cite them, and keeping search traffic through a redesign or move (https://ndratris.com/services/seo/)
 
 ## Selected projects
 

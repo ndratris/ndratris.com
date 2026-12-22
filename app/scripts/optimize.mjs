@@ -28,7 +28,7 @@ writeFileSync(bsPath, `/*! Bootstrap v5.3.9 (https://getbootstrap.com/) | MIT Li
 console.log(`Bootstrap CSS ${kb(before)} -> ${kb(statSync(bsPath).size)}`);
 
 // 2. Photos (logos and icons are small PNGs and stay as they are)
-const PHOTO_DIRS = ["assets/work", "assets/about", "assets/cms"].map(d => join(dist, d)).filter(existsSync);
+const PHOTO_DIRS = ["assets/work", "assets/about", "assets/services", "assets/cms"].map(d => join(dist, d)).filter(existsSync);
 const photos = [...PHOTO_DIRS.flatMap(d => walk(d, [".jpg", ".jpeg", ".png"])), join(dist, "assets/hendra.jpg")].filter(existsSync);
 const SMALL = 700;
 const sets = {}, original = {}; let saved = 0; // original: WebP copy -> the file it was made from

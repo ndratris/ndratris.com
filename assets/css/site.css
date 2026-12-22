@@ -18,6 +18,8 @@
     --ease-soft:cubic-bezier(0.22, 1, 0.36, 1);
     --ease-nav:cubic-bezier(0.4, 0, 0.2, 1);
     --radius:28px;
+    --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.8l5 5L19.5 7'/%3E%3C/svg%3E");
+    --space:110px; /* gap around every section; neighbours on the same background share one */
     --serif:"Instrument Serif", Georgia, serif;
     --sans:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --script:"Caveat", cursive;
@@ -52,7 +54,7 @@
   .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
   h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-.01em}
   h2.title em{font-style:italic;color:var(--accent-text)}
-  section{padding:110px 0}
+  section{padding:var(--space) 0}
 
   /* Header */
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
@@ -146,7 +148,7 @@
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   /* Stats */
-  .stats{padding:96px 0 0}
+  .stats{padding:var(--space) 0 0}
   /* Numbers sit high, low, high, low; a red line joins each one to its label */
   .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 24px}
   .stat{display:flex;flex-direction:column;align-items:center;gap:22px;height:400px;text-align:center}
@@ -190,7 +192,7 @@
 
   /* FAQ: native <details>, so answers are in the page for search engines and work without JavaScript.
      Browsers that can animate to height:auto open and close smoothly; others open instantly. */
-  .faq{padding-bottom:16px}
+  .faq{padding-bottom:0}
   .faq-cols{--bs-gutter-x:56px;align-items:flex-start}
   /* Side by side, every question gets room for two lines, so the rows of both columns line up */
   @media (min-width:992px){.faq-item h3{display:flex;align-items:center;min-height:2.5em}}
@@ -210,8 +212,6 @@
   @media (hover:hover) and (pointer:fine){.faq-item summary:hover h3{color:var(--accent-text)}.faq-item summary:hover .faq-icon{border-color:var(--ink)}}
   .faq-answer p{color:var(--ink-2);font-size:16px;margin:0;padding:0 54px 28px 0}
   .faq-answer strong{color:var(--ink);font-weight:600}
-  .faq p a{color:var(--accent-text);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-thickness .2s ease}
-  @media (hover:hover) and (pointer:fine){.faq p a:hover{text-decoration-thickness:2px}}
   .faq-item::details-content{block-size:0;overflow-y:clip;transition:block-size .45s var(--ease-out),content-visibility .45s allow-discrete}
   .faq-item[open]::details-content{block-size:auto}
   .faq-answer{opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .45s var(--ease-out)}
@@ -299,7 +299,7 @@
   .meta-list b{display:block;color:var(--ink);font-weight:500;font-size:15px}
 
   /* CTA */
-  .cta{padding:110px 0 40px}
+  .cta{padding:var(--space) 0 40px}
   .cta-card{background:var(--sand);color:var(--ink);border-radius:var(--radius);padding:72px 56px;position:relative;overflow:hidden;isolation:isolate}
   .cta-row{--bs-gutter-x:0;--bs-gutter-y:40px;--split:.45}
   .cta-card::before,.post-cta::before,.contact-modal-card::before{content:"";position:absolute;inset:0;z-index:-2;
@@ -421,7 +421,7 @@
     .menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
     .menu-open .menu-toggle span:nth-child(2){opacity:0}
     .menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-    section{padding:80px 0}
+    :root{--space:80px}
   }
   @media (max-width:520px){
     .container{--bs-gutter-x:32px}
@@ -476,6 +476,21 @@
   .blog-hero h1.title{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,96px);line-height:1;letter-spacing:-.015em;margin:16px 0 22px}
   .blog-hero h1.title em, h2.title em{color:var(--accent-text)}
   .blog-hero .lead{max-width:560px;color:var(--ink-2);font-size:21px;line-height:1.4;letter-spacing:-.021em}
+  /* Service pages: photo on the left, text on the right, in the same gray panel as the home page */
+  .service-hero{padding:12px 25px 0}
+  .service-hero-panel{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:640px;background:var(--sand);border-radius:var(--radius);overflow:hidden}
+  .service-hero-photo{display:block;width:100%;height:0;min-height:100%;object-fit:cover;object-position:50% 62%}
+  .service-hero-text{align-self:center;padding:72px 56px 72px clamp(40px,6vw,104px)}
+  .service-hero h1.title{max-width:12em;font-family:var(--serif);font-weight:400;font-size:clamp(42px,4.9vw,72px);line-height:1.02;letter-spacing:-.015em;margin:16px 0 24px;text-wrap:balance}
+  .service-hero h1.title em{color:var(--accent-text)}
+  .service-hero .lead{max-width:520px;color:var(--ink-2);font-size:20px;line-height:1.45;letter-spacing:-.018em}
+  @media (max-width:991.98px){
+    .service-hero{padding:8px 12px 0}
+    .service-hero-panel{grid-template-columns:minmax(0,1fr);min-height:0}
+    .service-hero-text{order:-1;padding:44px 24px 36px}
+    .service-hero-photo{height:auto;min-height:0;aspect-ratio:4/3}
+    .service-hero .lead{font-size:18px}
+  }
   .blog-list{padding:40px 0 110px}
   .blog-list.more{padding-top:0}
   .post-grid{--bs-gutter-x:20px;--bs-gutter-y:20px}
@@ -497,7 +512,7 @@
   .crumbs{display:flex;gap:10px;font-size:14px;color:var(--muted);margin-bottom:34px}
   @media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--accent-text)}}
   .reviews{padding:0;scroll-margin-top:0}
-  .reviews-panel{background:var(--sand);min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0}
+  .reviews-panel{background:var(--sand);padding:0 0 var(--space)}
   .reviews-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 72px}
   .reviews-head{display:flex;flex-direction:column;align-items:flex-start}
   .reviews-head h2.title{font-size:clamp(34px,3.8vw,48px)}
@@ -531,7 +546,7 @@
   .reviews-nav button:active{transform:scale(.96)}
   .reviews-nav button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   @media (hover:hover) and (pointer:fine){.reviews-nav button:hover{background:var(--ink);border-color:var(--ink);color:var(--card)}}
-  @media (max-width:991.98px){.reviews-panel{padding:80px 0}.reviews-card{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:991.98px){.reviews-card{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:575.98px){.review-top{margin-bottom:20px}.quote-mark{top:-6px;right:1px;width:62px}}
   @media (prefers-reduced-motion:reduce){.reviews-slider.is-live .review{transform:none}}
   .ebook{padding-bottom:0}
@@ -567,7 +582,6 @@
   .prose li + li{margin-top:.45em}
   .prose li::marker{color:var(--accent-text)}
   .prose strong{font-weight:600}
-  .prose a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
   .post-cta{position:relative;overflow:hidden;isolation:isolate;margin-top:56px;background:var(--sand);border-radius:22px;padding:34px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .post-cta .hello{font-size:34px}
   .post-cta h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
@@ -592,8 +606,7 @@
   .card.dark .card-more{color:var(--accent-soft)}
   .card.accent .card-more{color:#fff}
   .card:has(.card-link){cursor:pointer}
-  .section-head .see-all{display:inline-flex;margin-top:18px;font-weight:600;color:var(--accent-text)}
-  @media (hover:hover) and (pointer:fine){.section-head .see-all:hover{text-decoration:underline;text-underline-offset:4px}}
+  .section-head .see-all{display:inline-flex;margin-top:18px}
 
   /* Case study */
   .case-hero{padding:80px 0 10px}
@@ -623,17 +636,33 @@
   .case-list{list-style:none;padding:0;display:grid;gap:0}
   .case-list li{position:relative;padding:18px 0 18px 34px;border-bottom:1px solid var(--line);font-size:18px;line-height:1.5}
   .case-list li:first-child{border-top:1px solid var(--line)}
-  .case-list li::before{content:"";position:absolute;left:4px;top:27px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .case-list li::before{content:"";position:absolute;left:0;top:21px;width:20px;height:20px;background:var(--accent);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
+  /* "What I do" on the service pages: heading on the left, a paragraph and its list on the right */
+  .what{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 48px;align-items:center}
+  .what .case-list{margin-top:32px}
+  .what .case-list li{color:var(--ink-2)}
+  .what .case-list h3,.what .case-list p{display:inline;font:inherit;letter-spacing:inherit}
+  .what .case-list h3{font-weight:600;color:var(--ink)}
+  .what .case-list h3::after{content:"."}
+  .what .see-all{display:inline-block;margin-top:28px}
+  @media (max-width:991.98px){.what{grid-template-columns:minmax(0,1fr)}}
   .case-steps{list-style:none;padding:0;counter-reset:step;display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .case-steps li{counter-increment:step;background:var(--bg-soft);border-radius:18px;padding:24px 24px 24px 24px;font-size:16px;line-height:1.5;color:var(--ink-2)}
   .case-steps li::before{content:"0" counter(step);display:block;font-family:var(--serif);font-size:40px;line-height:1;color:var(--accent-text);margin-bottom:12px}
   .case-steps li b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:4px}
   .case-steps li:last-child:nth-child(odd){grid-column:1/-1}
-  .other-services{padding-bottom:16px}
+  .other-services{padding-bottom:0}
   .service-links{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
-  .service-links a{display:block;padding:22px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(24px,2.2vw,30px);line-height:1.15;letter-spacing:-.01em;transition:color .45s var(--ease-soft)}
+  .service-links a{display:block;padding:22px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(24px,2.2vw,30px);line-height:1.15;letter-spacing:-.01em}
+  /* Text links in page content (services, work, blog): orange, underlined on hover and keyboard focus.
+     Buttons, cards and the menu have their own styles */
+  :is(.prose, .faq p, .case-block, .case-lead, .case-list, .service-links li) a:not(.btn), .see-all{color:var(--accent-text);text-decoration:underline transparent 1px;text-underline-offset:4px;transition:text-decoration-color .2s ease}
+  :is(.prose, .faq p, .case-block, .case-lead, .case-list) a:not(.btn), .see-all{font-weight:600}
+  :is(.prose, .faq p, .case-block, .case-lead, .case-list, .service-links li) a:not(.btn):focus-visible, .see-all:focus-visible{text-decoration-color:currentColor}
+  @media (hover:hover) and (pointer:fine){
+    :is(.prose, .faq p, .case-block, .case-lead, .case-list, .service-links li) a:not(.btn):hover, .see-all:hover, a:hover .card-more, .card:hover .card-more, .post-card:hover .post-more, .crumbs a:hover{text-decoration:underline 1px;text-decoration-color:currentColor;text-underline-offset:4px}
+  }
   @media (min-width:768px){.service-links{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
-  @media (hover:hover) and (pointer:fine){.service-links a:hover{color:var(--accent-text)}}
 
   .case-nav{padding:30px 0 110px}
   /* Previous / next links under case studies and blog posts */

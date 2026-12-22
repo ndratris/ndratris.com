@@ -6,51 +6,53 @@ import Contact from "./Contact.astro";
 import ProjectCard from "./ProjectCard.astro";
 import { projects, posts, text, rows } from "../lib/data";
 import { SITE, AUTHOR, plainText } from "../lib/util";
-import { services } from "../lib/services";
+import { services, TEXT_UPDATED } from "../lib/services";
 interface Props {
   slug: string; title: string; description: string; crumb: string; name: string; serviceType: string;
-  heading: string; lead: string; button: string; work: string[][]; steps?: boolean; read?: string[]; // read: [blog post slug, link text]
-  casesHeading: string; casesText: string; cases: string[]; areaServed?: string[]; faqHeading: string; faq: string[][];
+  heading: string; lead: string; button: string; workText: string; work: string[][]; steps?: boolean; read?: string[]; // read: [blog post slug, link text]
+  casesHeading: string; casesText: string; cases: string[]; areaServed?: string[]; photo?: string; photoAlt: string; offers?: boolean; // offers: the "What I do" items are services of their own
+  faqHeading: string; faq: string[][];
 }
-const { slug, title, description, crumb, name, serviceType, heading, lead, button, work, steps = false, areaServed = ["Worldwide"], read, casesHeading, casesText, cases, faqHeading, faq } = Astro.props;
+const { slug, title, description, crumb, name, serviceType, heading, lead, button, workText, work, steps = false, areaServed = ["Worldwide"], photo = "/assets/about/remote.jpg", photoAlt, offers = false, read, casesHeading, casesText, cases, faqHeading, faq } = Astro.props;
 const url = `${SITE}/services/${slug}/`;
 const cards = cases.flatMap(s => projects.filter(p => p.slug === s)).map(p => ({ ...p, size: (cases.length === 2 ? "lg" : "sm") as "lg" | "sm" }));
 const guide = read && posts.some(p => p.slug === read[0]) ? read : null;
 const half = Math.ceil(faq.length / 2);
 const ld = { "@context": "https://schema.org", "@graph": [
-  { "@type": "Service", "@id": `${url}#service`, url, name, serviceType, description, provider: AUTHOR,
-    areaServed },
+  { "@type": "Service", "@id": `${url}#service`, url, name, serviceType, description, provider: AUTHOR, image: SITE + photo,
+    areaServed, ...(offers && { hasOfferCatalog: { "@type": "OfferCatalog", name, itemListElement: work.map(([n, d]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n, description: d } })) } }) },
+  { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: "en", dateModified: TEXT_UPDATED, isPartOf: { "@id": `${SITE}/#website` },
+    about: { "@id": `${url}#service` }, author: { "@id": `${SITE}/#person` }, primaryImageOfPage: { "@type": "ImageObject", url: SITE + photo } },
   { "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: "en",
     mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: plainText(q), acceptedAnswer: { "@type": "Answer", text: plainText(a) } })) },
   { "@type": "BreadcrumbList", itemListElement: [["Home", `${SITE}/`], [crumb, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }] };
 ---
-<Base title={title} description={description} url={url} ogType="website" ld={ld} modal={false}>
+<Base title={title} description={description} url={url} ogType="website" ld={ld} image={`${SITE}/assets/social/${slug}.jpg`} imageSize modal={false}>
 
 <main id="top">
-  <section class="blog-hero">
-    <div class="container reveal">
-      <div class="eyebrow">Services</div>
-      <h1 class="title" set:html={heading} />
-      <p class="lead">{lead}</p>
-      <div class="hero-ctas">
-        <a href="#contact" class="btn btn-accent">{button}</a>
+  <section class="service-hero">
+    <div class="service-hero-panel">
+      <img class="service-hero-photo" src={photo} alt={photoAlt} width="800" height="1067" sizes="(max-width: 991px) 100vw, 46vw" fetchpriority="high" />
+      <div class="service-hero-text">
+        <div class="eyebrow">Services</div>
+        <h1 class="title" set:html={heading} />
+        <p class="lead">{lead}</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-accent">{button}</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="help">
-    <div class="container">
-      <div class="section-head reveal">
-        <div><h2 class="title">What I <em>do</em></h2></div>
-        {guide && <div><a class="see-all" href={`/blog/${guide[0]}/`}>{guide[1]}</a></div>}
-      </div>
-      <div class="help-list" data-stagger>
-{work.map(([t, p], i) => (
-        <a href="#contact" class="help-item">
-          <span class="num">{String(i + 1).padStart(2, "0")}</span>
-          <div><h3>{t}</h3><p>{p}</p></div>
-          <span class="arrow">→</span>
-        </a>))}
+    <div class="container what">
+      <h2 class="title reveal">What I <em>do</em></h2>
+      <div class="what-text reveal">
+        <p class="case-lead">{workText}</p>
+        <ul class="case-list">
+{work.map(([t, p]) => <li><h3>{t}</h3> <p>{p}</p></li>)}
+        </ul>
+        {guide && <a class="see-all" href={`/blog/${guide[0]}/`}>{guide[1]}</a>}
       </div>
     </div>
   </section>

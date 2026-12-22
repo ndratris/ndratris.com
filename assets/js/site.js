@@ -493,7 +493,7 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
   const meta = document.querySelector('meta[name="theme-color"]');
   function apply(dark) {
     if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-    if (meta) meta.setAttribute("content", dark ? "#111111" : "#F5F5F3");
+    if (meta) meta.setAttribute("content", dark ? "#111111" : "#FFFFFF");
     if (btn) {
       btn.setAttribute("aria-checked", String(dark));
       btn.title = dark ? t("Switch to light mode", "Beralih ke mode terang") : t("Switch to dark mode", "Beralih ke mode gelap");

@@ -31,10 +31,13 @@ console.log(`Bootstrap CSS ${kb(before)} -> ${kb(statSync(bsPath).size)}`);
 const PHOTO_DIRS = ["assets/work", "assets/about", "assets/cms"].map(d => join(dist, d)).filter(existsSync);
 const photos = [...PHOTO_DIRS.flatMap(d => walk(d, [".jpg", ".jpeg", ".png"])), join(dist, "assets/hendra.jpg")].filter(existsSync);
 const SMALL = 700;
-const sets = {}; let saved = 0;
+const sets = {}, original = {}; let saved = 0; // original: WebP copy -> the file it was made from
 for (const file of photos) {
   const rel = "/" + file.slice(dist.length);
-  const base = rel.replace(/\.(jpe?g|png)$/i, "");
+  // The file type stays in the name of PNG copies: a logo (name.png) and a screenshot (name.jpg) may share a name
+  const base = rel.replace(/\.jpg$/i, "").replace(/\.(jpeg|png)$/i, "-$1");
+  if (original[`${base}.webp`]) throw new Error(`${rel} and ${original[`${base}.webp`]} would get the same WebP copy`);
+  original[`${base}.webp`] = rel;
   const img = sharp(file); const { width } = await img.metadata();
   const full = await img.clone().webp({ quality: 78, effort: 5 }).toBuffer();
   writeFileSync(join(dist, base + ".webp"), full);
@@ -76,7 +79,7 @@ for (const p of pages) {
   s = s.replace(/(<img\b[^>]*\ssrc=")(\/assets\/[^"]+)(")/g, (m, a, url, b) => sets[url] ? a + sets[url].split(", ").pop().split(" ")[0] + b : m);
   // Screenshots (they have a sizes attribute): phones get the smaller copy
   s = s.replace(/(<img\b[^>]*?\ssrc="([^"]+)")([^>]*\ssizes=")/g, (m, a, url, b) => {
-    const set = sets[url.replace(/\.webp$/, ".jpg")] || sets[url.replace(/\.webp$/, ".png")];
+    const set = sets[original[url]];
     return set?.includes(", ") ? `${a} srcset="${set}"${b}` : m;
   });
   if (s !== o) writeFileSync(p, s);

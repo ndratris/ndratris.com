@@ -512,7 +512,7 @@
   .crumbs{display:flex;gap:10px;font-size:14px;color:var(--muted);margin-bottom:34px}
   @media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--accent-text)}}
   .reviews{padding:0;scroll-margin-top:0}
-  .reviews-panel{background:var(--sand);padding:0 0 var(--space)}
+  .reviews-panel{background:var(--bg-soft);padding:0 0 var(--space)} /* same gray as .exp above, so the two read as one area with one gap */
   .reviews-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 72px}
   .reviews-head{display:flex;flex-direction:column;align-items:flex-start}
   .reviews-head h2.title{font-size:clamp(34px,3.8vw,48px)}

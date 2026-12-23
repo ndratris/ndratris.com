@@ -105,16 +105,17 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
     img.src = heroPhoto.dataset.photo || "/assets/hendra.jpg"; // the build adds a WebP version
   }
 
-  // About cards: the line art loads when the cards come near the screen, and moves while a card is hovered
-  // (mouse only, and not with reduced motion)
-  const places = document.querySelector(".places");
-  if (places) new IntersectionObserver((es, near) => {
+  // About and project cards: the line art loads when the cards come near the screen, and moves while a card is hovered
+  // (mouse only, and not with reduced motion). Without the script the still pictures stay
+  const drawNear = (box, cards, load) => box && new IntersectionObserver((es, near) => {
     if (!es.some(e => e.isIntersecting)) return;
     near.disconnect();
-    places.classList.add("near");
-    if (HAS_MOUSE && !matchMedia("(prefers-reduced-motion:reduce)").matches)
-      import("/assets/js/places.js?v=2").then(m => m.default(places.querySelectorAll(".place"))).catch(() => {}); // without it the still pictures stay
-  }, { rootMargin: "600px 0px" }).observe(places);
+    box.classList.add("near");
+    if (HAS_MOUSE && !matchMedia("(prefers-reduced-motion:reduce)").matches) load().then(m => m.default(box.querySelectorAll(cards))).catch(() => {});
+  }, { rootMargin: "600px 0px" }).observe(box);
+  const places = document.querySelector(".places");
+  drawNear(places, ".place", () => import("/assets/js/places.js?v=4"));
+  drawNear(document.querySelector(".work-cards"), ".work-card", () => import("/assets/js/projects.js?v=2"));
 
   // Scroll reveal: children of [data-stagger] animate one by one; items that
   // enter the screen together are staggered so each section builds up in order
@@ -141,6 +142,62 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
       waiting.forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 0.9) { show(el, 0); io.unobserve(el); } });
     });
   }, { passive: true });
+
+  // About steps (computers, css: .pin): scrolling stays the browser's own, but the row always comes to rest on a card.
+  // Every card owns an equal stretch of the section. A little way into the next stretch, a spring carries the row to
+  // that card; it can turn round at any moment, and while the page is moving the row leans a touch the same way.
+  const pin = document.querySelector(".pin");
+  if (pin) {
+    const cards = [...places.children], bars = [...pin.querySelectorAll(".pin-steps i")], last = cards.length - 1;
+    const EARLY = .3, LEAN = .07, SPEED = 9; // how soon the next card comes, how far the row leans, how quick the spring is
+    let at = 0, x = 0, v = 0, frame = 0, then = 0, seenY = scrollY, movedAt = -1e9, held = false;
+    const place = () => { // how far through the section, counted in cards
+      const box = pin.getBoundingClientRect(), room = pin.offsetHeight - innerHeight;
+      return room > 0 ? Math.max(0, Math.min(last, -box.top / room * last)) : 0;
+    };
+    const paint = () => {
+      const step = last ? cards[1].offsetLeft - cards[0].offsetLeft : 0;
+      places.style.transform = held ? `translate3d(${-x * step}px,0,0)` : "";
+      bars.forEach((bar, i) => bar.style.setProperty("--on", Math.max(0, Math.min(1, x - i + 1)).toFixed(3)));
+    };
+    const tick = now => {
+      const dt = Math.max(0, Math.min(.25, (now - then) / 1000)), p = place(); then = now;
+      const lean = now - movedAt < 140 ? Math.max(-1, Math.min(1, p - at)) * LEAN : 0;
+      const gap = x - at - lean, pull = v + SPEED * gap, fade = Math.exp(-SPEED * dt); // a spring without bounce
+      x = at + lean + (gap + pull * dt) * fade; v = (v - SPEED * pull * dt) * fade;
+      const still = !lean && now - movedAt > 160 && Math.abs(x - at) < .0004 && Math.abs(v) < .002;
+      if (still) { x = at; v = 0; }
+      paint();
+      frame = still ? 0 : requestAnimationFrame(tick);
+    };
+    const follow = () => {
+      const down = scrollY > seenY, up = scrollY < seenY, p = place(); seenY = scrollY;
+      if (!held) return;
+      const top = pin.getBoundingClientRect().top, off = top > innerHeight || top + pin.offsetHeight < 0;
+      if (down) at = Math.max(at, Math.min(last, Math.ceil(p - EARLY)));
+      if (up) at = Math.min(at, Math.max(0, Math.floor(p + EARLY)));
+      if (off) { if (x !== at) { x = at; v = 0; paint(); } return; } // out of sight: be ready, without moving
+      movedAt = performance.now();
+      if (!frame) { then = movedAt; frame = requestAnimationFrame(tick); }
+    };
+    const fit = () => { // window resized, or the page opened half way down
+      held = getComputedStyle(pin.closest("section")).getPropertyValue("--pin") === "1";
+      cancelAnimationFrame(frame); frame = 0; v = 0;
+      x = at = held ? Math.round(place()) : 0;
+      paint();
+    };
+    fit();
+    addEventListener("resize", fit);
+    addEventListener("scroll", follow, { passive: true });
+    // Swiping sideways on a trackpad moves through the cards as well
+    pin.querySelector(".pin-window").addEventListener("wheel", e => {
+      if (!held || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      scrollBy({ top: e.deltaX, behavior: "instant" });
+    }, { passive: false });
+    // All cards fade in together, so none is still appearing while it glides in
+    new IntersectionObserver((es, all) => { if (es.some(e => e.isIntersecting)) { all.disconnect(); if (held) cards.forEach((c, i) => { io.unobserve(c); show(c, i * 60); }); } }, { threshold: .15 }).observe(places);
+  }
 
   // Load card photos only when they come near the screen
   // data-bg-set (added by the build) lists WebP sizes: take the smallest that covers the box on this screen
@@ -484,21 +541,24 @@ if (form) {
 // Smooth, eased scrolling for menu and in-page links (/#section or #section)
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const headerOffset = () => (document.querySelector("header")?.offsetHeight || 0) + 24;
+const isPinned = el => getComputedStyle(el).getPropertyValue("--pin") === "1"; // the About section holds still at the top
 const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // easeInOutCubic
 let scrollAnim = 0;
 const smoothTo = target => {
   const startY = window.scrollY;
   const endY = Math.max(0, Math.min(
-    target.getBoundingClientRect().top + startY - headerOffset(),
+    target.getBoundingClientRect().top + startY - (isPinned(target) ? 0 : headerOffset()),
     document.documentElement.scrollHeight - innerHeight));
   if (reduceMotion.matches) { window.scrollTo(0, endY); return; }
   const dist = endY - startY, dur = Math.min(1100, Math.max(550, Math.abs(dist) * 0.45));
   const t0 = performance.now();
   cancelAnimationFrame(scrollAnim);
   document.documentElement.style.scrollBehavior = "auto"; // let the script drive the motion
+  const pinned = isPinned(target); // must land exactly, also when the header shrinks on the way
   const step = now => {
     const p = Math.min(1, (now - t0) / dur);
-    window.scrollTo(0, startY + dist * ease(p));
+    const way = pinned ? target.getBoundingClientRect().top + window.scrollY - startY : dist;
+    window.scrollTo(0, startY + way * ease(p));
     if (p < 1) scrollAnim = requestAnimationFrame(step);
     else document.documentElement.style.scrollBehavior = "";
   };

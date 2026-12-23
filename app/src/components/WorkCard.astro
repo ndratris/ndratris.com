@@ -1,0 +1,19 @@
+---
+// One project card on the home page: name, text and link, then the website (assets/work/covers) in
+// front of a soft line graphic about the client (assets/work/art, moved on hover by assets/js/projects.js).
+import { text } from "../lib/data";
+interface Props { p: { slug: string; name: string; tag: string; card: string } }
+const { p } = Astro.props;
+---
+        <article class="work-card" data-art={p.slug}>
+          <div class="work-info">
+            <span class="work-tag">{p.tag}</span>
+            <h3><a class="card-link" href={`/work/${p.slug}/`}>{p.name}</a></h3>
+            <p>{p.card}</p>
+            <span class="card-more"><Fragment set:html={text("btn_view_case")} /> <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="work-pic">
+            <i class="place-art" aria-hidden="true" />
+            <img src={`/assets/work/covers/${p.slug}.jpg`} alt={`${p.name} website`} width="1200" height="900" sizes="(min-width:992px) 330px, 42vw" loading="lazy" decoding="async">
+          </div>
+        </article>

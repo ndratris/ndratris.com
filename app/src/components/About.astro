@@ -5,14 +5,18 @@ import { text, rows, paragraphs } from "../lib/data";
 const cards = rows("about_cards");
 ---
 <section id="about">
-    <div class="container">
+    <!-- On computers the heading holds still while the cards glide past one by one (css: .pin, js: site.js) -->
+    <div class="pin" style={`--n:${cards.length}`}><div class="pin-stage container">
       <div class="about-head reveal">
         <div class="eyebrow" set:html={text("label_about")} />
         <h2 class="title" set:html={text("about_heading")} />
+        <div class="pin-steps" aria-hidden="true">{cards.map(() => <i />)}</div>
       </div>
-      <div class="places" data-stagger>
+      <div class="pin-window"><div class="places" data-stagger>
 {cards.map(([year, place, about]) => <article class="place"><p class="place-year" set:html={year} /><h3 set:html={place} /><p class="place-text" set:html={about} /><i class="place-art" aria-hidden="true" /></article>)}
-      </div>
+      </div></div>
+    </div></div>
+    <div class="container">
       <div class="about-body row split">
         <p class="pull col-lg-5 reveal" set:html={text("about_quote")} />
         <div class="story col-lg-7 reveal">

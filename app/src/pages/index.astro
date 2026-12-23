@@ -5,7 +5,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import WorkCard from "../components/WorkCard.astro";
 import { home, projects, text, rows, paragraphs } from "../lib/data";
 import { ASSETS, partial, safeHref, plainText } from "../lib/util";
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -21,6 +21,9 @@ const servicePages: [RegExp, string][] = [
 ];
 const serviceHref = (title: string) => { const m = servicePages.find(([re]) => re.test(title)); return m ? `/services/${m[1]}/` : "#contact"; };
 const reviews = rows("reviews").filter(r => r.length >= 2 && r[0] && r[1]);
+// The project cards: these case studies in this order. Each needs a screenshot (assets/work/covers/slug.jpg, 1200 x 900)
+// and a line graphic: assets/work/art/slug.svg, its drawing in assets/js/projects.js and its line in site.css (.work-card).
+const featured = ["articus-finance", "quantifeed", "good-city-foundation"].flatMap(slug => projects.filter(p => p.slug === slug));
 const pad = (n: number) => String(n).padStart(2, "0");
 // FAQ: shown on the page and sent to search engines and AI search as FAQPage data
 const faq = rows("faq").filter(r => r.length >= 2 && r[0] && r[1]).map(([q, ...a]) => [q, a.join(" | ")]);
@@ -107,8 +110,8 @@ const faqLd = JSON.stringify({
         </div>
         <div><p set:html={text("work_intro")} /><a class="see-all" href="/work/" set:html={text("btn_all_cases")} /></div>
       </div>
-      <div class="work-grid row">
-{projects.map(p => <ProjectCard p={p} />)}
+      <div class="work-cards" data-stagger>
+{featured.map(p => <WorkCard p={p} />)}
       </div>
     </div>
   </section>

@@ -1,4 +1,4 @@
-// The line art in the About cards, drawn live so it moves while a card is hovered.
+// The line art in the About cards (and the engine for the project cards), drawn live so it moves while a card is hovered.
 // site.js loads this file when the cards come near the screen. At rest each drawing matches its still picture
 // (assets/about/*.svg), so the switch from picture to canvas can't be seen.
 // A drawing gets the state s: t = time, rings = waves that start by themselves every few seconds and spread.
@@ -6,7 +6,7 @@ const W = 400, H = 380, { sin, cos, exp, hypot, PI, min, max } = Math, rad = d =
 const bump = (x, c, w) => exp(-(((x - c) / w) ** 2));
 // How far the drawing is lifted at a point: one slow wave that flows through all the lines together, plus the
 // wide, soft rings. 0 at t = 0, and it grows in gently
-const lift = (s, x, y, squash) => {
+export const lift = (s, x, y, squash) => {
   const grow = 1 - exp(-s.t * .7);
   let up = grow * (2.6 * sin(x * .026 + y * .03 - s.t * 1.05) + 1.4 * sin(x * .045 - y * .02 - s.t * .7));
   for (const { x: a, y: b, age } of s.rings) {
@@ -15,8 +15,8 @@ const lift = (s, x, y, squash) => {
   }
   return up;
 };
-const line = (path, pts) => pts.forEach(([x, y], i) => i ? path.lineTo(x, y) : path.moveTo(x, y));
-const stroke = (c, path, width, alpha = 1, dash = []) => { c.lineWidth = width; c.globalAlpha = alpha; c.setLineDash(dash); c.stroke(path); };
+export const line = (path, pts) => pts.forEach(([x, y], i) => i ? path.lineTo(x, y) : path.moveTo(x, y));
+export const stroke = (c, path, width, alpha = 1, dash = []) => { c.lineWidth = width; c.globalAlpha = alpha; c.setLineDash(dash); c.stroke(path); };
 
 // Lombok: the island's own outline seen from the south, with Rinjani and its crater in the north and the
 // three Gilis off the north-west coast. Rows run west to east; nearer rows hide the ones behind them.
@@ -167,10 +167,13 @@ function globe() {
 }
 
 // Where each drawing's waves start: at the Gilis, from the left edge, and (globe) from Lombok itself
-const SOURCE = [[106, 142], [-20, 210], [0, 0]], EVERY = 4.5;
+const EVERY = 4.5;
+export default cards => animate(cards, [[lombok, 106, 142], [bali, -20, 210], [globe, 0, 0]]);
 
-export default function start(cards) {
+// Shared with the project cards (projects.js). scenes: [drawing, x, y of where its waves start], used in turn
+export function animate(cards, scenes) {
   cards.forEach((card, i) => {
+    const [make, x, y] = scenes[i % scenes.length];
     const art = card.querySelector(".place-art"), canvas = document.createElement("canvas"), c = canvas.getContext("2d");
     if (!c) return;
     const s = { t: 0, rings: [] };
@@ -179,14 +182,15 @@ export default function start(cards) {
       const w = Math.round(art.clientWidth * min(2, devicePixelRatio || 1)), h = Math.round(w * H / W);
       if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
       c.setTransform(w / W, 0, 0, w / W, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H);
-      c.lineCap = "round"; c.strokeStyle = c.fillStyle = getComputedStyle(card).color;
+      c.lineCap = "round"; c.strokeStyle = c.fillStyle = getComputedStyle(art).color;
       draw(c, s, "#FF5A47");
     };
     // The speed eases up on hover and back down after, so the drawing slows to a stop where it is
     const tick = now => {
-      const dt = min(.05, (now - last) / 1000); last = now;
+      const dt = max(0, min(.05, (now - last) / 1000)); // a first frame can be stamped before the hover
+      last = now;
       speed += (goal - speed) * (1 - exp(-dt * 2.5)); s.t += dt * speed;
-      if (goal && (wait -= dt) <= 0) { s.rings.push({ x: SOURCE[i % 3][0], y: SOURCE[i % 3][1], age: 0 }); wait = EVERY; }
+      if (goal && (wait -= dt) <= 0) { s.rings.push({ x, y, age: 0 }); wait = EVERY; }
       s.rings = s.rings.filter(ring => (ring.age += dt * speed) < 8);
       paint();
       frame = goal || speed > .01 ? requestAnimationFrame(tick) : 0;
@@ -194,7 +198,7 @@ export default function start(cards) {
     const run = on => {
       goal = on ? 1 : 0;
       if (!on || frame) return;
-      if (!draw) { draw = [lombok, bali, globe][i % 3](); art.append(canvas); paint(); art.classList.add("is-live"); }
+      if (!draw) { draw = make(); art.append(canvas); paint(); art.classList.add("is-live"); }
       last = performance.now(); frame = requestAnimationFrame(tick);
     };
     card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") run(true); });

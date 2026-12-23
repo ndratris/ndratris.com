@@ -262,8 +262,8 @@
   /* The pictures load when the cards come near the screen (site.js adds .near), or at once without JavaScript */
   .places.near .place{--art:url("/assets/about/lombok.svg?v=3")}
   .places.near .place:nth-child(3n+2){--art:url("/assets/about/bali.svg?v=2")}
-  .places.near .place:nth-child(3n){--art:url("/assets/about/remote.svg?v=2")}
-  @media (scripting:none){.place{--art:url("/assets/about/lombok.svg?v=3")}.place:nth-child(3n+2){--art:url("/assets/about/bali.svg?v=2")}.place:nth-child(3n){--art:url("/assets/about/remote.svg?v=2")}}
+  .places.near .place:nth-child(3n){--art:url("/assets/about/remote.svg?v=3")}
+  @media (scripting:none){.place{--art:url("/assets/about/lombok.svg?v=3")}.place:nth-child(3n+2){--art:url("/assets/about/bali.svg?v=2")}.place:nth-child(3n){--art:url("/assets/about/remote.svg?v=3")}}
   .place-year{margin:0;font-family:var(--serif);font-size:clamp(26px,2.3vw,32px);line-height:1.1;opacity:.85}
   .place h3{margin:2px 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.2vw,44px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
   .place-text{margin:0;font-size:16px;line-height:1.5}

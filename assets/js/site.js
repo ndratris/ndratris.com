@@ -113,7 +113,7 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
     near.disconnect();
     places.classList.add("near");
     if (HAS_MOUSE && !matchMedia("(prefers-reduced-motion:reduce)").matches)
-      import("/assets/js/places.js?v=1").then(m => m.default(places.querySelectorAll(".place"))).catch(() => {}); // without it the still pictures stay
+      import("/assets/js/places.js?v=2").then(m => m.default(places.querySelectorAll(".place"))).catch(() => {}); // without it the still pictures stay
   }, { rootMargin: "600px 0px" }).observe(places);
 
   // Scroll reveal: children of [data-stagger] animate one by one; items that

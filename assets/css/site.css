@@ -252,22 +252,26 @@
   .card.accent .tag{background:#fff;color:var(--accent-text);box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
 
   /* About */
-  .about-head{text-align:left;max-width:860px}
+  .about-head{text-align:left;max-width:1040px}
   .about-head .eyebrow{margin-bottom:18px}
-  .polaroids{--bs-gutter-x:20px;--bs-gutter-y:20px;margin-top:calc(56px - var(--bs-gutter-y));margin-bottom:72px}
-  .pol{aspect-ratio:3/4;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 24px 40px -28px rgba(0,0,0,.45);transition:transform .7s var(--ease-soft)}
-  .polaroids > :nth-child(1) .pol{transform:rotate(-2.5deg);background:#7A7A78;--ov:rgba(122,122,120,.72)}
-  .polaroids > :nth-child(2) .pol{transform:rotate(1.5deg) translateY(10px);background:var(--accent);--ov:rgba(212,42,26,.74)}
-  .polaroids > :nth-child(3) .pol{transform:rotate(-1deg);background:var(--ink);--ov:rgba(17,17,17,.72)}
-  .polaroids > :nth-child(4) .pol{transform:rotate(2.5deg) translateY(14px);background:#5A5A58;--ov:rgba(90,90,88,.74)}
-  .pol{position:relative;overflow:hidden;isolation:isolate}
-  .pol::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat;filter:saturate(.75);transition:transform 1.2s var(--ease-soft)}
-  .pol::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,11,0) 45%,rgba(11,11,11,.4) 100%),var(--ov)}
-  @media (hover:hover) and (pointer:fine){.pol:hover::before{transform:scale(1.04)}}
-  @media (hover:hover) and (pointer:fine){.pol:hover{transform:rotate(0) translateY(-5px)}}
-  .pol small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-  .pol b{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.05}
-  .pol span{font-size:14px;opacity:.85}
+  /* Places: three tall cards, text on top, line art below (one-colour SVG masks, so the art takes the card's text colour) */
+  .places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:56px 0 72px}
+  .place{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;padding:28px 28px 0;min-height:600px;display:flex;flex-direction:column;background:#D42A1A;color:#fff}
+  .place:nth-child(3n+2){background:#EFEFEC;color:#111}
+  .place:nth-child(3n){background:#111;color:#fff}
+  /* The pictures load when the cards come near the screen (site.js adds .near), or at once without JavaScript */
+  .places.near .place{--art:url("/assets/about/lombok.svg?v=3")}
+  .places.near .place:nth-child(3n+2){--art:url("/assets/about/bali.svg?v=2")}
+  .places.near .place:nth-child(3n){--art:url("/assets/about/remote.svg?v=2")}
+  @media (scripting:none){.place{--art:url("/assets/about/lombok.svg?v=3")}.place:nth-child(3n+2){--art:url("/assets/about/bali.svg?v=2")}.place:nth-child(3n){--art:url("/assets/about/remote.svg?v=2")}}
+  .place-year{margin:0;font-family:var(--serif);font-size:clamp(26px,2.3vw,32px);line-height:1.1;opacity:.85}
+  .place h3{margin:2px 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.2vw,44px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+  .place-text{margin:0;font-size:16px;line-height:1.5}
+  .place-art{position:relative;display:block;flex:none;margin:auto -28px 0;aspect-ratio:400/380}
+  .place-art::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:var(--art,linear-gradient(transparent,transparent)) center bottom/100% auto no-repeat;mask:var(--art,linear-gradient(transparent,transparent)) center bottom/100% auto no-repeat}
+  .place:nth-child(3n) .place-art::after{content:"";position:absolute;left:70.63%;top:66.74%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FF5A47;box-shadow:0 0 0 6px rgba(255,90,71,.28)} /* Lombok on the globe */
+  .place-art canvas{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:400/380} /* places.js: the same art, moving on hover */
+  .place-art.is-live::before,.place:nth-child(3n) .place-art.is-live::after{display:none}
   .about-body{--bs-gutter-x:0;--bs-gutter-y:36px;--split:.4444}
   .about-body .pull{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.15}
   .about-body .pull em{color:var(--accent-text)}
@@ -433,9 +437,13 @@
     .help-item .num{font-size:52px}
     .help-item .arrow{display:none}
     .cta-card{padding:48px 20px}
-    .polaroids{--bs-gutter-x:14px;--bs-gutter-y:14px}
-    .pol{padding:16px}
   }
+
+  @media (max-width:991px){.places{grid-template-columns:minmax(0,1fr);gap:16px;margin:40px 0 56px}.place{min-height:0}.place-art{margin-top:20px;aspect-ratio:400/300}.place-art::before{-webkit-mask-position:center top;mask-position:center top}
+    .place:not(:nth-child(3n+2)) .place-art{margin-top:0;aspect-ratio:400/380}}
+  @media (min-width:600px) and (max-width:991px){.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;padding-bottom:0}.place > :not(.place-art){grid-column:1}.place-art{grid-column:2;grid-row:1/4;margin:0 -28px 0 0;align-self:end;aspect-ratio:400/380}}
+  html[data-theme="dark"] .place:nth-child(3n+2){background:#2A2A2A;color:#F2F2F0}
+  html[data-theme="dark"] .place:nth-child(3n){background:#000;box-shadow:inset 0 0 0 1px var(--line)}
 
   /* Contact form (Contact Form 7 over REST) */
   .btn-accent{--bs-btn-color:#fff;--bs-btn-bg:var(--accent);--bs-btn-border-color:var(--accent);--bs-btn-font-weight:600;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:var(--accent-hover);--bs-btn-hover-border-color:var(--accent-hover);box-shadow:0 8px 18px -10px rgba(212,42,26,.7)}
@@ -757,8 +765,6 @@
   html[data-theme="dark"] .card.accent .tag{background:#111;color:var(--accent-text)}
   html[data-theme="dark"] .card.accent .card-more{color:#111}
   html[data-theme="dark"] .card.dark .tag{box-shadow:0 6px 16px -8px rgba(255,90,71,.7)}
-  html[data-theme="dark"] .polaroids > :nth-child(2) .pol{--ov:rgba(255,90,71,.74)}
-  html[data-theme="dark"] .polaroids > :nth-child(3) .pol{--ov:rgba(10,10,10,.7)}
   html[data-theme="dark"] .exp::before{opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23F2F2F0' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M0 9 L6 3 L12 9 L18 3 L24 9 L30 3 L36 9 L42 3 L48 9 L54 3 L60 9 L66 3 L72 9'/%3E%3Cpath d='M0 13 H72' stroke-width='.8'/%3E%3Cpath d='M36 20 L56 40 L36 60 L16 40 Z'/%3E%3Cpath d='M36 29 L47 40 L36 51 L25 40 Z'/%3E%3Cpath d='M36 20 V16 M36 60 V64 M16 40 H11 M56 40 H61'/%3E%3Cpath d='M0 34 L6 40 L0 46 M72 34 L66 40 L72 46'/%3E%3Cpath d='M0 67 H72' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='%23F2F2F0'%3E%3Cpath d='M36 36 L40 40 L36 44 L32 40 Z'/%3E%3Ccircle cx='9' cy='40' r='1.4'/%3E%3Ccircle cx='63' cy='40' r='1.4'/%3E%3C/g%3E%3C/svg%3E")}
   html[data-theme="dark"] .cta-card::before,html[data-theme="dark"] .post-cta::before,html[data-theme="dark"] .contact-modal-card::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='64' viewBox='0 0 160 64'%3E%3Cg fill='none' stroke='%23F2F2F0' stroke-width='1.2'%3E%3Cpath d='M0 16 Q20 4 40 16 T80 16 T120 16 T160 16'/%3E%3Cpath d='M0 48 Q20 36 40 48 T80 48 T120 48 T160 48'/%3E%3C/g%3E%3C/svg%3E");opacity:.07}
   html[data-theme="dark"] .cta-card::after,html[data-theme="dark"] .post-cta::after,html[data-theme="dark"] .contact-modal-card::after{background:radial-gradient(ellipse 55% 70% at 25% 50%, var(--sand) 0%, rgba(28,28,28,.82) 45%, rgba(28,28,28,.35) 100%),radial-gradient(circle at 88% 100%, rgba(255,90,71,.16), transparent 40%)}
@@ -824,11 +830,7 @@
   /* ---------- Reduced motion: keep colour and fades, drop movement ---------- */
   @media (prefers-reduced-motion:reduce){
     .btn:hover,.nav-links a.copy-btn:hover,.nav-links .copy-btn:hover,.card:hover,.post-card:hover{transform:none}
-    .card[data-img]:hover::before,.pol:hover::before{transform:none}
-    .polaroids > :nth-child(1) .pol:hover{transform:rotate(-2.5deg)}
-    .polaroids > :nth-child(2) .pol:hover{transform:rotate(1.5deg) translateY(10px)}
-    .polaroids > :nth-child(3) .pol:hover{transform:rotate(-1deg)}
-    .polaroids > :nth-child(4) .pol:hover{transform:rotate(2.5deg) translateY(14px)}
+    .card[data-img]:hover::before{transform:none}
     .help-item:hover .arrow,.help-item:hover .num,.help-item:hover > div,.card:hover .card-more span,.post-card:hover .post-more span,.pn-link:hover .pn-arrow{transform:none}
     .btn:active,.theme-toggle:active,.card:active,.post-card:active{scale:none}
     header,header .container{transition:background .3s ease,box-shadow .3s ease,border-color .3s ease}

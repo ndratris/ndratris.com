@@ -208,7 +208,7 @@ add_action( 'acf/include_fields', function () {
 		return $t( $name, $label, 'textarea', array( 'instructions' => $help, 'rows' => $rows ) );
 	};
 	$photo = function ( $n ) use ( $t ) {
-		return $t( 'about_image_' . $n, 'Photo for card ' . $n, 'image', array( 'return_format' => 'array' ) );
+		return $t( 'about_image_' . $n, 'Photo for card ' . $n . ' (not shown any more: the cards have drawings)', 'image', array( 'return_format' => 'array' ) );
 	};
 	acf_add_local_field_group( array(
 		'key'                => 'group_nd_home',
@@ -254,7 +254,7 @@ add_action( 'acf/include_fields', function () {
 			$line( 'ebook_link', 'Ebook: button link (the article)' ),
 			$t( 'tab_about', 'About', 'tab' ),
 			$line( 'about_heading', 'Heading', $html ),
-			$area( 'about_cards', 'Photo cards', 'Four lines: year | place | role', 4 ),
+			$area( 'about_cards', 'Place cards', 'Three lines: year | place | text', 4 ),
 			$photo( 1 ),
 			$photo( 2 ),
 			$photo( 3 ),

@@ -105,6 +105,17 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
     img.src = heroPhoto.dataset.photo || "/assets/hendra.jpg"; // the build adds a WebP version
   }
 
+  // About cards: the line art loads when the cards come near the screen, and moves while a card is hovered
+  // (mouse only, and not with reduced motion)
+  const places = document.querySelector(".places");
+  if (places) new IntersectionObserver((es, near) => {
+    if (!es.some(e => e.isIntersecting)) return;
+    near.disconnect();
+    places.classList.add("near");
+    if (HAS_MOUSE && !matchMedia("(prefers-reduced-motion:reduce)").matches)
+      import("/assets/js/places.js?v=1").then(m => m.default(places.querySelectorAll(".place"))).catch(() => {}); // without it the still pictures stay
+  }, { rootMargin: "600px 0px" }).observe(places);
+
   // Scroll reveal: children of [data-stagger] animate one by one; items that
   // enter the screen together are staggered so each section builds up in order
   document.querySelectorAll("[data-stagger]").forEach(box => [...box.children].forEach(c => c.classList.add("rv")));

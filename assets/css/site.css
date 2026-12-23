@@ -418,6 +418,8 @@
     .nav-links.open{transform:none;opacity:1;pointer-events:auto}
     header.scrolled .nav-links{top:89px;border-radius:10px;border:1px solid var(--line);box-shadow:0 16px 30px -18px rgba(17,17,17,.4)}
     .menu-toggle{display:block}
+    .menu-open{cursor:pointer} /* iPhone Safari only reports taps on plain page areas when they look clickable */
+    .nav-links{cursor:auto}
     .menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
     .menu-open .menu-toggle span:nth-child(2){opacity:0}
     .menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}

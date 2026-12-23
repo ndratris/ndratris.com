@@ -51,16 +51,28 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
   // Mobile menu
   const toggle = document.getElementById("menuToggle");
   const links = document.getElementById("navLinks");
-  if (toggle) toggle.addEventListener("click", () => {
-    const open = links.classList.toggle("open");
+  const setMenu = open => {
+    links.classList.toggle("open", open);
     document.body.classList.toggle("menu-open", open);
     toggle.setAttribute("aria-expanded", open);
+    if (!open) links.querySelectorAll(".has-sub.open").forEach(sub => {
+      sub.classList.remove("open");
+      sub.querySelector(".sub-toggle").setAttribute("aria-expanded", false);
+    });
+  };
+  const menuOpen = () => links.classList.contains("open");
+  if (toggle) toggle.addEventListener("click", () => setMenu(!menuOpen()));
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  // A tap outside the open menu closes it. On the page that is all the tap does, so it can't open a card
+  // by accident; the header's own controls (logo, language, theme) still work.
+  document.addEventListener("click", e => {
+    if (!menuOpen() || links.contains(e.target) || toggle.contains(e.target)) return;
+    setMenu(false);
+    if (!e.target.closest("header")) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menuOpen()) { setMenu(false); toggle.focus(); }
   });
-  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    links.classList.remove("open");
-    document.body.classList.remove("menu-open");
-    toggle.setAttribute("aria-expanded", false);
-  }));
 
   // Submenus (Services, Work): open on mouse hover, or with its arrow button (keyboard, touch)
   links.querySelectorAll(".has-sub").forEach(sub => {

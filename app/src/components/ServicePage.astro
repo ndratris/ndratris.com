@@ -13,7 +13,7 @@ interface Props {
   casesHeading: string; casesText: string; cases: string[]; areaServed?: string[]; photo?: string; photoAlt: string; offers?: boolean; // offers: the "What I do" items are services of their own
   faqHeading: string; faq: string[][];
 }
-const { slug, title, description, crumb, name, serviceType, heading, lead, button, workText, work, steps = false, areaServed = ["Worldwide"], photo = "/assets/about/remote.jpg", photoAlt, offers = false, read, casesHeading, casesText, cases, faqHeading, faq } = Astro.props;
+const { slug, title, description, crumb, name, serviceType, heading, lead, button, workText, work, steps = false, areaServed = ["Lombok", "Indonesia", "Worldwide"], photo = "/assets/about/remote.jpg", photoAlt, offers = false, read, casesHeading, casesText, cases, faqHeading, faq } = Astro.props;
 const url = `${SITE}/services/${slug}/`;
 const cards = cases.flatMap(s => projects.filter(p => p.slug === s)).map(p => ({ ...p, size: (cases.length === 2 ? "lg" : "sm") as "lg" | "sm" }));
 const guide = read && posts.some(p => p.slug === read[0]) ? read : null;

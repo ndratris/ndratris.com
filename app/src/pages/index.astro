@@ -39,7 +39,7 @@ const faqLd = JSON.stringify({
 </head>
 <body>
 <!-- Opening screen: shown once per visit (and on refresh). Plays in CSS only; see .intro in site.css -->
-<div class="intro" aria-hidden="true" data-nosnippet><p class="intro-word">ndratris<span>.</span></p></div>
+<div class="intro" aria-hidden="true" data-nosnippet>{["web development", "web maintenance", "ai & seo", "ndratris."].map((word, w) => <p class="intro-word" style={`--w:${w};--step:${Math.min(28, Math.round(210 / word.length))}ms`}>{[...word].map((letter, i) => <span style={`--i:${i}`}>{letter}</span>)}</p>)}</div>
 
 <Header />
 

@@ -233,7 +233,7 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
     setTimeout(buildHero, Math.max(0, lift.effect.getTiming().delay - 350 - (lift.currentTime || 0)));
     const clear = () => document.documentElement.classList.remove("intro-on");
     lift.finished.then(clear, () => {});
-    setTimeout(clear, 2100); // never stays longer, even where the browser pauses animations (a background tab)
+    setTimeout(clear, 3750); // never stays longer, even where the browser pauses animations (a background tab)
   } else requestAnimationFrame(() => requestAnimationFrame(buildHero));
 
   // Reviews: one at a time, with arrows (and a swipe on touch screens)

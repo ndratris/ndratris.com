@@ -445,6 +445,21 @@
     .foot-copy{margin-top:44px;text-align:left;flex-direction:column;align-items:flex-start}
   }
 
+  /* Opening screen (home page): the outlined name fades in on orange, then the orange opens in a circle
+     from the light/dark switch, with the same timing as that switch. 1.5 seconds in all (site.js sets --x, --y and --far to match it exactly).
+     The inline script in the page head adds .intro-on; without it, or with reduced motion, nothing shows */
+  @property --hole{syntax:"<length>";inherits:false;initial-value:0px}
+  .intro{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    html.intro-on .intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:hidden;background:var(--accent);
+      --cut:radial-gradient(circle at var(--x,calc(100% - 50px)) var(--y,35px),transparent var(--hole),#000 calc(var(--hole) + 1px));-webkit-mask:var(--cut);mask:var(--cut);
+      animation:intro-open .75s var(--ease-in-out) .75s both}
+    .intro-word{white-space:nowrap;font-weight:600;font-size:clamp(40px,3.6vw,52px);line-height:1.15;letter-spacing:-.01em;text-align:center;
+      color:var(--accent);-webkit-text-stroke:.055em #fff;paint-order:stroke fill;stroke-linejoin:round;animation:intro-fade .55s ease both}
+  }
+  @keyframes intro-fade{from{opacity:0}}
+  @keyframes intro-open{from{--hole:0px}to{--hole:var(--far,150vmax);visibility:hidden}}
+
   /* Reveal */
   /* Apple-style: content fades, rises and sharpens into place, staggered per section */
   html.rv-on .reveal, html.rv-on .rv{opacity:0;translate:0 28px;filter:blur(6px);

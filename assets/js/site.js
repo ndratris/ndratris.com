@@ -216,10 +216,25 @@ if (HAS_MOUSE) document.querySelectorAll(".nav-links .copy-btn, .btn-send, .hero
   document.querySelectorAll("[data-bg]").forEach(el => bgIO.observe(el));
 
   // Hero builds in on load
-  requestAnimationFrame(() => requestAnimationFrame(() => {
+  const buildHero = () => {
     if (heroPhoto) show(heroPhoto, 0);
     document.querySelectorAll(".hero-text > .rv").forEach((el, i) => show(el, 120 + i * 70));
-  }));
+  };
+  // With the opening screen on, the hero waits until just before that screen opens
+  const intro = document.querySelector(".intro"), lift = intro && intro.getAnimations ? intro.getAnimations()[0] : null;
+  if (lift) {
+    const sw = document.getElementById("themeToggle"), box = sw && sw.getBoundingClientRect();
+    if (box && box.width) { // open from the light/dark switch, like switching the theme
+      const x = box.left + box.width / 2, y = box.top + box.height / 2;
+      intro.style.setProperty("--x", x + "px");
+      intro.style.setProperty("--y", y + "px");
+      intro.style.setProperty("--far", Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 2 + "px");
+    }
+    setTimeout(buildHero, Math.max(0, lift.effect.getTiming().delay - 350 - (lift.currentTime || 0)));
+    const clear = () => document.documentElement.classList.remove("intro-on");
+    lift.finished.then(clear, () => {});
+    setTimeout(clear, 2100); // never stays longer, even where the browser pauses animations (a background tab)
+  } else requestAnimationFrame(() => requestAnimationFrame(buildHero));
 
   // Reviews: one at a time, with arrows (and a swipe on touch screens)
   document.querySelectorAll("[data-reviews]").forEach(box => {

@@ -38,6 +38,8 @@ const faqLd = JSON.stringify({
 {faq.length > 0 && <script is:inline type="application/ld+json" set:html={faqLd}></script>}
 </head>
 <body>
+<!-- Opening screen: shown once per visit (and on refresh). Plays in CSS only; see .intro in site.css -->
+<div class="intro" aria-hidden="true" data-nosnippet><p class="intro-word">ndratris</p></div>
 
 <Header />
 

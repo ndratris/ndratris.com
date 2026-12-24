@@ -472,6 +472,7 @@
   /* Page headings (work, case study, blog) are the main content: they rise into place but are visible
      from the first frame, so search engines' "largest contentful paint" isn't held back by the fade */
   html.rv-on :is(.blog-hero, .case-hero) .reveal, html.rv-on .post-wrap > .crumbs, html.rv-on .post-head{opacity:1;filter:none}
+  html.rv-on.intro-on .hero-text > .rv{opacity:1;filter:none} /* ready behind the opening screen, so that screen doesn't delay the text */
   html.rv-on .hero-photo{scale:1.06;opacity:0;transition:scale 1.6s var(--ease-out), opacity 1.2s ease}
   html.rv-on .hero-photo.in{scale:1;opacity:1}
   @media (max-width:720px){ html.rv-on .reveal, html.rv-on .rv{translate:0 22px} }

@@ -425,6 +425,19 @@
   .foot-copy{margin:72px 0 0;text-align:right;font-size:13px;display:flex;justify-content:flex-end;align-items:baseline;flex-wrap:wrap;gap:6px 24px}
   .foot-email{order:-1;margin-right:auto;font-size:13px;letter-spacing:.02em;color:var(--ink-2);transition:color .3s var(--ease-soft)}
   @media (hover:hover) and (pointer:fine){.foot-email:hover{color:var(--accent-text)}}
+  .foot-cookies{appearance:none;border:0;background:none;padding:0;font:inherit;letter-spacing:.02em;color:var(--ink-2);cursor:pointer;transition:color .3s var(--ease-soft)}
+  @media (hover:hover) and (pointer:fine){.foot-cookies:hover{color:var(--accent-text)}}
+  .foot-cookies:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+  /* Cookie notice: shown by site.js until the visitor accepts or declines. Both buttons look the same on purpose. */
+  .cookie{position:fixed;left:24px;bottom:max(24px,env(safe-area-inset-bottom));z-index:40;width:min(400px,calc(100vw - 48px));padding:22px;border:1px solid var(--line);border-radius:20px;
+    background:var(--card);color:var(--ink);box-shadow:0 18px 50px -18px rgba(17,17,17,.35)}
+  .cookie[hidden]{display:none}
+  .cookie p{font-size:15px;line-height:1.5;letter-spacing:-.012em;color:var(--ink-2)}
+  .cookie a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+  .cookie-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .cookie .btn{justify-content:center}
+  @media (max-width:575px){.cookie{left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px);padding:18px}}
+  @media (prefers-reduced-motion:no-preference){.cookie{animation:cookie-in .5s var(--ease-out)} @keyframes cookie-in{from{opacity:0;transform:translateY(16px)}}}
   .foot-mark{font-family:Inter,var(--sans,sans-serif);font-weight:600;font-size:28.4cqw;line-height:.74;letter-spacing:-.065em;color:var(--sand-2);white-space:nowrap;
     height:.7em;overflow:hidden;margin:10px 0 0 -.04em;user-select:none}
   .foot-mark span{display:inline-block}

@@ -792,5 +792,10 @@
  "<span class=\"work-tag\">Non-profit · Asia &amp; Africa</span>": "<span class=\"work-tag\">Nirlaba · Asia &amp; Afrika</span>",
  "Articus Finance website": "Situs web Articus Finance",
  "Quantifeed website": "Situs web Quantifeed",
- "Good City Foundation website": "Situs web Good City Foundation"
+ "Good City Foundation website": "Situs web Good City Foundation",
+ "Cookie settings": "Pengaturan cookie",
+ "Cookie notice": "Pemberitahuan cookie",
+ "Accept": "Setuju",
+ "Decline": "Tolak",
+ "This site uses Google Analytics cookies to count visits and see which pages people read. They start only if you accept. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">How Google uses this data</a>": "Situs ini memakai cookie Google Analytics untuk menghitung kunjungan dan melihat halaman mana yang dibaca. Cookie baru aktif kalau Anda setuju. <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">Cara Google memakai data ini</a>"
 }

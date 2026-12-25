@@ -724,3 +724,47 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
   addEventListener("scroll", () => { if (seen) update(document.elementFromPoint(mx, my)); }, { passive: true });
   document.documentElement.addEventListener("mouseleave", () => update(null));
 })();
+
+// Cookie notice. Google Analytics loads only after a visitor accepts; "Cookie settings" in the footer asks again.
+(() => {
+  const box = document.querySelector("[data-cookie]"), settings = document.querySelector("[data-cookie-settings]"), root = document.documentElement;
+  if (!box) return;
+  const KEY = "analytics-consent";
+  let answer = null;
+  try { answer = localStorage.getItem(KEY); } catch (e) {}
+  const start = () => {
+    if (window.dataLayer) return; // already running
+    window.dataLayer = [];
+    function gtag() { window.dataLayer.push(arguments); } // Google needs the arguments object, not an array
+    gtag("js", new Date());
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PRZQGFNB";
+    document.head.append(s);
+  };
+  const wipe = () => document.cookie.split("; ").map(c => c.split("=")[0]).filter(n => /^_ga(_|$)/.test(n)).forEach(n =>
+    ["", `;domain=${location.hostname}`].forEach(d => { document.cookie = `${n}=;path=/;max-age=0${d}`; }));
+  const open = () => { box.hidden = false; };
+  if (answer === "yes") start();
+  else {
+    wipe();
+    if (answer !== "no") {
+      // wait for the opening screen to finish
+      if (!root.classList.contains("intro-on")) open();
+      else new MutationObserver((_, o) => { if (!root.classList.contains("intro-on")) { o.disconnect(); open(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+  let asked = false; // opened from the footer: keyboard focus goes back there
+  if (settings) settings.addEventListener("click", () => { asked = true; open(); box.querySelector("button").focus({ preventScroll: true }); });
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-cookie-answer]");
+    if (!b) return;
+    const was = answer;
+    answer = b.dataset.cookieAnswer;
+    try { localStorage.setItem(KEY, answer); } catch (e) {}
+    box.hidden = true;
+    if (asked && settings) settings.focus({ preventScroll: true });
+    if (answer === "yes") start();
+    else { window["ga-disable-G-4F5WN2JR5B"] = true; wipe(); if (was === "yes") location.reload(); } // reload stops a running Analytics; its cookies are cleared on load too
+  });
+})();

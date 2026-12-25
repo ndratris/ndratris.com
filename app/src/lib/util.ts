@@ -13,9 +13,17 @@ export const humanDate = (iso: string) => { const [y, m, d] = iso.slice(0, 10).s
 // HTML partials copied from the original static pages
 const raw = import.meta.glob("../partials/*.html", { eager: true, query: "?raw", import: "default" }) as Record<string, string>;
 export const partial = (name: string) => raw[`../partials/${name}.html`];
+// Google tag (loads Google Analytics) on every page. Its inline part and Google's addresses are allowed in the CSP in public/.htaccess.
+const GOOGLE_TAG = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PRZQGFNB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>`;
 export const ASSETS = `<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
-<link rel="stylesheet" href="/assets/css/site.css">`;
+<link rel="stylesheet" href="/assets/css/site.css">
+${GOOGLE_TAG}`;
 export const THEME_BOOT = `(function(d){d.classList.add("rv-on");try{if(localStorage.getItem("theme")==="dark")d.setAttribute("data-theme","dark")}catch(e){}})(document.documentElement)`;
 // Plain text from WordPress HTML (titles, excerpts): drop tags and decode entities; Astro re-escapes on output
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”" };

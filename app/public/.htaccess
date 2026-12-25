@@ -24,8 +24,8 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-  # The script hash is the theme snippet in every page <head>; app/scripts/check-csp.mjs keeps it in sync
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-3ukjHAc38XeRYUHkoHEdEYiOyu/pUPwJaRNbtBNyXvA=' 'sha256-u6s2f1TRw6noQiO4FlokZ8MnnU0IIFFO2OniFkNAnrs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cms.ndratris.com https://api.open-meteo.com; frame-src https://challenges.cloudflare.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
+  # The script hashes are the theme snippets and the Google tag in every page <head>; app/scripts/check-csp.mjs keeps it in sync
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-3ukjHAc38XeRYUHkoHEdEYiOyu/pUPwJaRNbtBNyXvA=' 'sha256-u6s2f1TRw6noQiO4FlokZ8MnnU0IIFFO2OniFkNAnrs=' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://cms.ndratris.com https://api.open-meteo.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://challenges.cloudflare.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
   Header unset X-Powered-By
 
   # Caching: pages always revalidate; images for 30 days. CSS, JS (hashed names) and fonts for a year:

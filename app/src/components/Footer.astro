@@ -11,9 +11,11 @@ const plain = (s: string) => s.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
 const links = rows("footer_links").filter(r => r[0] && r[1]).map(([label, href]) => /linkedin\.com/i.test(href)
   ? `<a href="${safeHref(href)}" class="foot-li" target="_blank" rel="noopener" aria-label="${plain(label)}" title="${plain(label)}"></a>`
   : `<a href="${safeHref(href)}"${/^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`).join(" ");
+// Always in the footer menu, also when the WordPress list doesn't have them
+const LEGAL = ['<a href="/privacy/">Privacy</a>', '<a href="/cookies/">Cookies</a>'];
 const footer = partial("footer")
   .replace(/(<p class="foot-line" data-foot-now>)[^<]*(<\/p>)/, (_, a, b) => a + text("footer_line") + b)
-  .replace(/(<nav class="foot-links" aria-label="Footer">\s*)[\s\S]*?(\s*<a href="#top")/, (_, a, b) => a + links + b)
+  .replace(/(<nav class="foot-links" aria-label="Footer">\s*)[\s\S]*?(\s*<a href="#top")/, (_, a, b) => a + links + LEGAL.filter(l => !links.includes(l.split('"')[1])).map(l => " " + l).join("") + b)
   .replace(/(data-top>)[^<]*(<\/a>)/, (_, a, b) => a + text("footer_top") + b)
   .replace(/(<span id="year">2026<\/span> )ndratris/, (_, a) => a + text("footer_copy"))
   .replace(/<a class="foot-email"[^>]*>[^<]*<\/a>/, () => /^[^@\s"<>]+@[^@\s"<>]+\.[a-z]{2,}$/i.test(email) ? `<a class="foot-email" href="mailto:${email}">${email}</a>` : "");

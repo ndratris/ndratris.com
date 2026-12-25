@@ -1,7 +1,7 @@
 // English sitemap. tools/i18n then adds the /id/ pages and hreflang links.
 import { projects, posts } from "../lib/data";
 import { SITE } from "../lib/util";
-import { services, TEXT_UPDATED } from "../lib/services";
+import { services, TEXT_UPDATED, LEGAL_UPDATED } from "../lib/services";
 const today = new Date().toISOString().slice(0, 10);
 const newest = posts[0]?.date.slice(0, 10) || today;
 export const GET = () => {
@@ -12,6 +12,7 @@ export const GET = () => {
     [`${SITE}/work/`, today, "0.9"],
     ...services.map(([, path]) => [SITE + path, TEXT_UPDATED, "0.9", SITE + (path.includes("web-development") ? "/assets/about/remote.jpg" : `/assets${path.slice(0, -1)}.jpg`)] as [string, string, string, string]),
     [`${SITE}/contact/`, TEXT_UPDATED, "0.8"],
+    ...["privacy", "cookies"].map(s => [`${SITE}/${s}/`, LEGAL_UPDATED, "0.3"] as [string, string, string]),
     ...projects.filter(p => !p.seo?.noindex).map(p => [`${SITE}/work/${p.slug}/`, (p.modified || today).slice(0, 10), "0.8", p.image ? SITE + p.image : undefined] as [string, string, string, string?]),
   ];
   const body = urls.map(([loc, mod, pr, img]) => `  <url>

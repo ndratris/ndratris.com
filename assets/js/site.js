@@ -727,11 +727,15 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
 
 // Cookie notice. Google Analytics loads only after a visitor accepts; "Cookie settings" in the footer asks again.
 (() => {
-  const box = document.querySelector("[data-cookie]"), settings = document.querySelector("[data-cookie-settings]"), root = document.documentElement;
+  const box = document.querySelector("[data-cookie]"), settings = document.querySelectorAll("[data-cookie-settings]"), root = document.documentElement;
   if (!box) return;
   const KEY = "analytics-consent";
   let answer = null;
-  try { answer = localStorage.getItem(KEY); } catch (e) {}
+  // saved as "yes 1766620800000": the time lets the notice ask again after 12 months
+  try {
+    const [a, at] = (localStorage.getItem(KEY) || "").split(" ");
+    if (!at || Date.now() - at < 365 * 864e5) answer = a || null;
+  } catch (e) {}
   const start = () => {
     if (window.dataLayer) return; // already running
     window.dataLayer = [];
@@ -754,16 +758,16 @@ if (location.hash && document.getElementById(location.hash.slice(1))) {
       else new MutationObserver((_, o) => { if (!root.classList.contains("intro-on")) { o.disconnect(); open(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
     }
   }
-  let asked = false; // opened from the footer: keyboard focus goes back there
-  if (settings) settings.addEventListener("click", () => { asked = true; open(); box.querySelector("button").focus({ preventScroll: true }); });
+  let asked = null; // the button that opened the notice: keyboard focus goes back there
+  settings.forEach(s => s.addEventListener("click", () => { asked = s; open(); box.querySelector("button").focus({ preventScroll: true }); }));
   box.addEventListener("click", e => {
     const b = e.target.closest("[data-cookie-answer]");
     if (!b) return;
     const was = answer;
     answer = b.dataset.cookieAnswer;
-    try { localStorage.setItem(KEY, answer); } catch (e) {}
+    try { localStorage.setItem(KEY, `${answer} ${Date.now()}`); } catch (e) {}
     box.hidden = true;
-    if (asked && settings) settings.focus({ preventScroll: true });
+    if (asked) asked.focus({ preventScroll: true });
     if (answer === "yes") start();
     else { window["ga-disable-G-4F5WN2JR5B"] = true; wipe(); if (was === "yes") location.reload(); } // reload stops a running Analytics; its cookies are cleared on load too
   });

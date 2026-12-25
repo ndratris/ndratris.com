@@ -1,0 +1,27 @@
+---
+// Shared layout for the privacy and cookie pages. Their text lives in the page files (Indonesian in tools/i18n/id.json).
+import Base from "../layouts/Base.astro";
+import { SITE, AUTHOR, crumbs, humanDate } from "../lib/util";
+import { LEGAL_UPDATED } from "../lib/services";
+interface Props { slug: string; heading: string; lead: string; title: string; description: string }
+const { slug, heading, lead, title, description } = Astro.props;
+const url = `${SITE}/${slug}/`;
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "@id": `${url}#webpage`, url, name: heading, description, inLanguage: "en", dateModified: LEGAL_UPDATED, isPartOf: { "@id": `${SITE}/#website` }, publisher: AUTHOR },
+  crumbs([["Home", `${SITE}/`], [heading, url]])] };
+---
+<Base title={title} description={description} url={url} ogType="website" ld={ld}>
+
+<main id="top">
+  <article class="post legal">
+    <div class="container post-wrap">
+      <div class="post-head reveal">
+        <h1>{heading}</h1>
+        <p class="post-lede">{lead}</p>
+        <p class="legal-date"><span>Last updated</span> <time datetime={LEGAL_UPDATED}>{humanDate(LEGAL_UPDATED)}</time></p>
+      </div>
+      <div class="prose reveal"><slot /></div>
+    </div>
+  </article>
+</main>
+</Base>

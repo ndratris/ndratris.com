@@ -1,0 +1,4 @@
+# Client sample: kept out of search engines, seen by people with the link
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

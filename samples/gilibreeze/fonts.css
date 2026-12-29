@@ -1,0 +1,4 @@
+/* Figtree and Solway, latin subset, SIL Open Font License */
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("fonts/figtree-400.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("fonts/figtree-600.woff2") format("woff2"); }
+@font-face { font-family: "Solway"; font-weight: 500; font-display: swap; src: url("fonts/solway-500.woff2") format("woff2"); }

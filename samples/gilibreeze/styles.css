@@ -4,6 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a hotel page is a familiar thing; led with the booking request itself instead of a slogan */
 /* Hallmark · dismissed 25 · the guest quote is a display statement, not running prose */
 /* Hallmark · dismissed 42 · centred wordmark masthead with three links; the hairline only separates the fixed header from the page under it */
+/* Hallmark · dismissed 58 · the headline is the hotel's own tagline, used word for word as the owner asked */
+/* Hallmark · waive 38iii · one coloured place name, once on the page · the owner asked for a different colour on a word in the headline to make it distinctive */
 /* Hallmark · waive 11 · collage and food photographs only, one signal, inside a fixed frame · the owner asked for a soft zoom on hover in the beach collage */
 @import url("./fonts.css");
 @import url("./tokens.css");
@@ -52,7 +54,9 @@ section { padding-block: var(--section-gap-s); }
 @media (prefers-reduced-motion: reduce) { .js .hero__photo > img, .js .hero__photo > img.is-on, .js .hero__photo > img.is-out { transform: none; transition: none; } }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(to top, color-mix(in oklab, var(--color-ink) 88%, transparent), color-mix(in oklab, var(--color-ink) 62%, transparent) 45%, transparent 85%); }
 .hero .container { position: relative; z-index: 4; }
-.hero h1 { max-width: 15ch; }
+.hero h1 { max-width: 32ch; font-size: var(--text-display-s); }
+@media (max-width: 40rem) { .hero h1 { font-size: var(--text-xl); line-height: 1.2; } }
+.hero h1 .hue { color: var(--color-lagoon); white-space: nowrap; }
 .hero .lead { margin-top: var(--space-md); }
 
 .request { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.8fr) minmax(0, 1.3fr) auto; gap: var(--space-md); align-items: end; margin-top: var(--space-xl); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }

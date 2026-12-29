@@ -36,6 +36,7 @@ Case studies: https://ndratris.com/work/ (my role on each: web development, proj
 - Articus Finance (London mortgage broker): HubSpot CMS to WordPress migration, .co.uk to .com domain move, new host, country subfolders with localised content; traffic held steady through migration (https://ndratris.com/work/articus-finance/)
 - KandaHemp (e-commerce): WordPress and WooCommerce delivery, issue resolution and performance optimisation (https://ndratris.com/work/kandahemp/)
 - Good City Foundation (non-profit, Asia and Africa): freelance Project Team Lead for the web development team (https://ndratris.com/work/good-city-foundation/)
+- Future City Summit (annual smart cities conference hosted by Good City Foundation, Hong Kong): Web Project Lead for the WordPress website (https://ndratris.com/work/future-city-summit/)
 
 ## Experience
 

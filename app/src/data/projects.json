@@ -356,6 +356,104 @@
     "resultsNote": null
   },
   {
+    "slug": "future-city-summit",
+    "name": "Future City Summit",
+    "tag": "Conference · Hong Kong",
+    "style": "light",
+    "size": "sm",
+    "summary": "I was the web project lead for the website of Future City Summit, an annual conference where young leaders from the public and private sectors discuss smart cities and climate change.",
+    "card": "Led the web project for an annual conference on smart cities, hosted by Good City Foundation.",
+    "facts": [
+      {
+        "label": "Client",
+        "value": "Future City Summit"
+      },
+      {
+        "label": "Host",
+        "value": "Good City Foundation"
+      },
+      {
+        "label": "Industry",
+        "value": "Conference, smart cities"
+      },
+      {
+        "label": "Platform",
+        "value": "WordPress & Elementor"
+      },
+      {
+        "label": "My role",
+        "value": "Web Project Lead"
+      }
+    ],
+    "site": "https://futurecitysummit.org/",
+    "source": null,
+    "context": "Future City Summit started at The University of Hong Kong in 2016 and is hosted by Good City Foundation. The 2022 event ran in Hong Kong, Bandung and Phnom Penh and online at the same time, so the website had to explain the programme and help each kind of delegate register.",
+    "phases": [
+      {
+        "title": "On the website",
+        "items": [
+          "A page for the annual meet, with its theme, host cities and session times.",
+          "A registration page with separate options for local, international and online delegates.",
+          "Details of every annual meet since 2016 and the cities that hosted them.",
+          "Pages for sponsors and for the network of partner cities.",
+          "A contact form and a newsletter sign-up."
+        ]
+      }
+    ],
+    "results": [],
+    "extra_results": [],
+    "focus": [
+      "Project lead",
+      "WordPress",
+      "Elementor",
+      "Event website",
+      "Registration"
+    ],
+    "order": 4,
+    "logo": {
+      "src": "/assets/clients/future-city-summit.png",
+      "alt": "Future City Summit logo",
+      "width": 75,
+      "height": 48,
+      "class": "logo-white"
+    },
+    "image": "/assets/work/future-city-summit.jpg",
+    "llms": "Future City Summit (annual smart cities conference hosted by Good City Foundation, Hong Kong): Web Project Lead for the WordPress website",
+    "title": null,
+    "read": null,
+    "seo": {
+      "title": null,
+      "description": "How I led the web project for Future City Summit, an annual conference on smart cities hosted by Good City Foundation."
+    },
+    "shots": [
+      {
+        "src": "/assets/work/shots/future-city-summit-1.jpg",
+        "alt": "Future City Summit homepage",
+        "caption": "The homepage, with registration one click away in the menu.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/future-city-summit-2.jpg",
+        "alt": "Future City Summit registration page with three delegate options",
+        "caption": "Local, international and online delegates each see their own fee and what it covers.",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/work/shots/future-city-summit-3.jpg",
+        "alt": "Future City Summit homepage on a phone",
+        "caption": "The homepage on a phone.",
+        "width": 780,
+        "height": 1688
+      }
+    ],
+    "menu": false,
+    "sourceLabel": null,
+    "readLabel": null,
+    "resultsNote": null
+  },
+  {
     "slug": "bbase",
     "name": "bbase Design Group",
     "tag": "Eyewear · Hong Kong",
@@ -431,7 +529,7 @@
       "Performance reviews",
       "Maintenance"
     ],
-    "order": 4,
+    "order": 5,
     "logo": {
       "src": "/assets/clients/bbase.png",
       "alt": "bbase Design Group logo",
@@ -561,7 +659,7 @@
       "Page speed",
       "Maintenance"
     ],
-    "order": 5,
+    "order": 6,
     "logo": {
       "src": "/assets/clients/bbase.png",
       "alt": "bbase Design Group logo",
@@ -655,7 +753,7 @@
       "Maintenance",
       "Performance"
     ],
-    "order": 6,
+    "order": 7,
     "logo": {
       "src": "/assets/clients/kanda-hemp-seeds.png",
       "alt": "KandaHemp logo",

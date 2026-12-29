@@ -91,6 +91,26 @@
   hero.addEventListener('focusout', () => { busy = false; });
   setInterval(() => { if (auto && !busy && !document.hidden) go(1); }, 5000);
 
+  // Header: slides down and stays once 20% of the page is scrolled, slides away again above that
+  const nav = document.querySelector('.nav');
+  let ticking = false;
+  const release = () => { nav.classList.remove('is-fixed', 'is-ready', 'is-down'); document.body.style.paddingTop = ''; };
+  const place = () => {
+    ticking = false;
+    const past = scrollY >= (document.documentElement.scrollHeight - innerHeight) * 0.2, fixed = nav.classList.contains('is-fixed');
+    if (past && !fixed) {
+      document.body.style.paddingTop = nav.offsetHeight + 'px'; // keeps the page from jumping
+      nav.classList.add('is-fixed');
+      nav.getBoundingClientRect(); // start from above the screen
+      nav.classList.add('is-ready', 'is-down');
+    } else if (past) nav.classList.add('is-down');
+    else if (fixed) { nav.classList.remove('is-down'); if (scrollY <= nav.offsetHeight) release(); }
+  };
+  nav.addEventListener('transitionend', (e) => { if (e.target === nav && !nav.classList.contains('is-down')) release(); });
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
+  addEventListener('resize', () => { if (nav.classList.contains('is-fixed')) document.body.style.paddingTop = nav.offsetHeight + 'px'; });
+  place();
+
   // Scroll reveal: each part fades up once as it comes into view
   const groups = ['#rooms h2', '.room', '.band.last h2', '.facts div', '.split h2', '.kit li', '.meal > *', '.plates > *', '.guests blockquote', '.scores > div', '.scores__note', '.place > *', 'footer .container > *'];
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });

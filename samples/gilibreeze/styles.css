@@ -3,6 +3,7 @@
  * axes: light/slab-serif/cool · posture: restrained · job: book · draw: aa9895 · imagery: photographs, the hotel's own 15 · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a hotel page is a familiar thing; led with the booking request itself instead of a slogan */
 /* Hallmark · dismissed 25 · the guest quote is a display statement, not running prose */
+/* Hallmark · dismissed 42 · centred wordmark masthead with three links; the hairline only separates the fixed header from the page under it */
 /* Hallmark · waive 11 · collage and food photographs only, one signal, inside a fixed frame · the owner asked for a soft zoom on hover in the beach collage */
 @import url("./fonts.css");
 @import url("./tokens.css");
@@ -22,6 +23,10 @@ section { padding-block: var(--section-gap-s); }
 
 /* masthead */
 .nav { background: var(--color-paper); }
+/* After 20% of the page the header slides down and stays (site.js) */
+.nav.is-fixed { position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); border-bottom: 1px solid var(--color-rule); transform: translateY(-100%); }
+.nav.is-ready { transition: transform var(--dur-nav) var(--ease-in-out); }
+.nav.is-down { transform: none; }
 .nav .container { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-height: 80px; }
 .nav ul { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .nav li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }

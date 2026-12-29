@@ -700,9 +700,10 @@
   .legal .prose :is(p,li) a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
   .legal-table{overflow-x:auto}
   .legal-table:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-  .legal-table table{width:100%;min-width:520px;border-collapse:collapse;font-size:16px;line-height:1.5}
-  .legal-table :is(th,td){text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line)}
-  .legal-table th{font-size:14px;font-weight:600;color:var(--ink-2)}
+  .prose table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+  .legal-table table{min-width:520px}
+  .prose :is(th,td){text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line)}
+  .prose th{font-size:14px;font-weight:600;color:var(--ink-2)}
   .legal-table code{font-size:14px;color:var(--ink);white-space:nowrap}
   @media (max-width:640px){ /* phones: each row becomes a small block, so nothing is cut off */
     .legal-table table{min-width:0}

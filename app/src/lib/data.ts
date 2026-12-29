@@ -23,7 +23,7 @@ export type Project = {
 };
 export type Shot = { src: string; alt: string; caption: string; width: number; height: number };
 export type Seo = { title: string | null; description: string | null; image?: string | null; noindex?: boolean };
-export type Post = { slug: string; tag: string; title: string; excerpt: string; content: string; date: string; modified?: string; image?: string | null; seo?: Seo };
+export type Post = { slug: string; tag: string; title: string; excerpt: string; content: string; date: string; modified?: string; image?: string | null; seo?: Seo; idOnly?: boolean };
 export type Home = {
   seo: { title: string; description: string; image?: string | null };
   hello: string; heading: string; headingHidden: string; lead: string; photoAlt: string;
@@ -40,7 +40,10 @@ export type Home = {
 export const projects = [...pick<Project[]>("projects", seedProjects as Project[])]
   .map(p => ({ ...p, tag: p.tag.replace(/\s+·\s+/g, ", ") })) // category label: "Fintech, Hong Kong"
   .sort((a, b) => a.order - b.order);
-export const posts = [...pick<Post[]>("posts", seedPosts as Post[])].sort((a, b) => b.date.localeCompare(a.date));
+// Every post, and the ones with an English page. A post marked "Indonesian only" is written in Indonesian and shows
+// only under /id/: its cards and page carry an id-only mark that tools/i18n/i18n.py keeps out of the English site.
+export const allPosts = [...pick<Post[]>("posts", seedPosts as Post[])].sort((a, b) => b.date.localeCompare(a.date));
+export const posts = allPosts.filter(p => !p.idOnly);
 export const home = pick<Home>("home", seedHome as Home);
 
 // Page text. Lists are one item per line, "a | b | c"; paragraphs are separated by a blank line.

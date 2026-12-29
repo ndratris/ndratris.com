@@ -190,6 +190,9 @@ def piece(k, D):
     m = re.fullmatch(r"(\d{1,2}) (\w+) (\d{4})", k)
     if m and m.group(2) in MONTHS:
         return f"{m.group(1)} {MONTHS[m.group(2)]} {m.group(3)}"
+    if k.startswith("· "):  # "· 4 min read"
+        rest = piece(k[2:], D)
+        return rest and "· " + rest
     m = re.fullmatch(r"(\d+) (.+)", k)  # "4 min read"
     if m and m.group(2) in D:
         return f"{m.group(1)} {D[m.group(2)]}"
@@ -360,17 +363,46 @@ BODY = re.compile(r"<!--id-body-->.*?<!--/id-body-->", re.S)
 unmark = lambda s: re.sub(r"[ \t]*<!--(?!\[if).*?-->[ \t]*\n?", "", s, flags=re.S)
 
 
+# Posts marked "Indonesian only" (see app/src/lib/data.ts): their cards and search data stay out of the English pages,
+# and their own page exists under /id/ only.
+ONLY = re.compile(r"<!--id-only-->.*?<!--/id-only-->", re.S)
+ONLY_PAGE = "<!--id-only-page-->"
+
+
+def drop_id_only(src):
+    def fix(m):
+        def walk(o):
+            if isinstance(o, dict):
+                return {k: walk(v) for k, v in o.items()}
+            if isinstance(o, list):
+                return [walk(v) for v in o if not (isinstance(v, dict) and v.get("inLanguage") == "id")]
+            return o
+        return '<script type="application/ld+json">' + json.dumps(walk(json.loads(m.group(1))), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>"
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, ONLY.sub("", src), flags=re.S)
+
+
 def build():
     D = load()
     bodies = cms_json("id-bodies.json", {})  # whole Indonesian articles typed in WordPress
-    missing = set()
+    missing, already = set(), set()
     for f in pages():
         path = path_of(f)
         en = open(f).read()
-        en = set_alternates(set_switch(en, path, "en"), path)
-        open(f, "w").write(unmark(en))
+        only = ONLY_PAGE in en
+        if only:
+            os.remove(f)
+            if not os.listdir(os.path.dirname(f)):
+                os.rmdir(os.path.dirname(f))
+        else:
+            en = set_alternates(set_switch(en, path, "en"), path)
+            open(f, "w").write(unmark(drop_id_only(en) if ONLY.search(en) else en))
         src = BODY.sub("<!--id-body-->\x00<!--/id-body-->", en, count=1) if path in bodies else en
-        idp = translate_ld(translate(src, D, missing), D, missing)
+        for card in ONLY.findall(en):  # already Indonesian
+            already.update(collect(card))
+            for t in map(norm, TOKEN.split(card)):
+                if t and not t.startswith("<") and piece(t, D) is None:
+                    D.exact[t] = t
+        idp = translate_ld(translate(src, D, set() if only else missing), D, set() if only else missing)
         if path in bodies:
             body = re.sub(r'(\shref=")([^"]+)(")', lambda m: m.group(1) + localise_href(m.group(2)) + m.group(3), bodies[path])
             idp = idp.replace("\x00", body, 1)
@@ -379,10 +411,13 @@ def build():
         idp = re.sub(r'(<link rel="canonical" href=")([^"]+)(")', lambda m: m.group(1) + localise_url(m.group(2)) + m.group(3), idp)
         idp = re.sub(r'(<meta property="og:url" content=")([^"]+)(")', lambda m: m.group(1) + localise_url(m.group(2)) + m.group(3), idp)
         idp = set_switch(idp, path, "id")
+        if only:  # no English version: the EN link goes to the English blog
+            idp = idp.replace(f'<a href="{path}" hreflang="en"', '<a href="/blog/" hreflang="en"', 1)
         out = os.path.join(ROOT, "id", os.path.relpath(f, ROOT))
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w").write(unmark(idp))
     sitemap()
+    missing -= already
     if missing:
         print(f"{len(missing)} strings still in English:")
         for m in sorted(missing):
@@ -402,6 +437,9 @@ def sitemap():
         alt = (f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/>\n'
                f'    <xhtml:link rel="alternate" hreflang="id" href="{SITE}/id{path}"/>\n'
                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{path}"/>\n')
+        if "<!--id-only-->" in b:
+            out.append(b.replace("<!--id-only-->", "").replace(f"<loc>{loc}</loc>", f"<loc>{SITE}/id{path}</loc>"))
+            continue
         en = b.replace("  </url>", alt + "  </url>")
         idb = en.replace(f"<loc>{loc}</loc>", f"<loc>{SITE}/id{path}</loc>")
         idb = re.sub(r"\s*<image:image>.*?</image:image>", "", idb, flags=re.S)

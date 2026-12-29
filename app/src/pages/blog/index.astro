@@ -2,14 +2,14 @@
 // /blog/: WordPress posts, newest first
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
-import { posts, text } from "../../lib/data";
+import { allPosts, text } from "../../lib/data";
 import { SITE, AUTHOR, crumbs, plain, plainText } from "../../lib/util";
 const url = `${SITE}/blog/`;
 const ld = { "@context": "https://schema.org", "@graph": [
   { "@type": "Blog", "@id": `${url}#blog`, url, name: "ndratris blog",
     description: "Notes on web delivery, WordPress and website care by Hendra Trisna, Technical Project Manager.",
     inLanguage: "en", author: AUTHOR, publisher: AUTHOR,
-    blogPost: posts.map(p => ({ "@type": "BlogPosting", headline: plain(p.title), url: `${SITE}/blog/${p.slug}/`, datePublished: p.date.slice(0, 10) })) },
+    blogPost: allPosts.map(p => ({ "@type": "BlogPosting", ...(p.idOnly && { inLanguage: "id" }), headline: plain(p.title), url: `${SITE}/blog/${p.slug}/`, datePublished: p.date.slice(0, 10) })) },
   crumbs([["Home", `${SITE}/`], ["Blog", url]])] };
 ---
 <Base title={plainText(text("blog_page_seo_title"))} description={plainText(text("blog_page_seo_description"))} url={url} ogType="website" ld={ld} rss imageSize>
@@ -24,7 +24,7 @@ const ld = { "@context": "https://schema.org", "@graph": [
   </section>
   <section class="blog-list">
     <div class="container"><div class="post-grid row row-cols-1 row-cols-md-2 row-cols-lg-3" data-stagger>
-{posts.map(p => <PostCard p={p} />)}
+{allPosts.map(p => p.idOnly ? <Fragment><Fragment set:html="<!--id-only-->" /><PostCard p={p} /><Fragment set:html="<!--/id-only-->" /></Fragment> : <PostCard p={p} />)}
     </div></div>
   </section>
 </main>

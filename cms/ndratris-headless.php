@@ -68,7 +68,7 @@ add_action( 'after_setup_theme', function () {
 }, 20 );
 // "View post" and permalinks in the editor point at the real site
 add_filter( 'post_link', function ( $url, $post ) {
-	return ( 'publish' === $post->post_status && $post->post_name ) ? NDRATRIS_SITE . '/blog/' . $post->post_name . '/' : $url;
+	return ( 'publish' === $post->post_status && $post->post_name ) ? NDRATRIS_SITE . ( get_post_meta( $post->ID, 'indonesian_only', true ) ? '/id' : '' ) . '/blog/' . $post->post_name . '/' : $url;
 }, 10, 2 );
 
 // Show the order column so projects can be sorted (lower "Order" = earlier on the site)
@@ -177,6 +177,7 @@ add_action( 'acf/include_fields', function () {
 		'location'           => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'post' ) ) ),
 		'fields'             => $bilingual( array(
 			$t( 'post_tab_id', 'Indonesian', 'tab' ),
+			$t( 'indonesian_only', 'Only on the Indonesian site', 'true_false', array( 'key' => 'field_nd_post_indonesian_only', 'ui' => 1, 'instructions' => 'Write the title, excerpt and article above in Indonesian. The post then shows only on /id/blog/, with no English page. The Indonesian boxes below stay empty.' ) ),
 			$t( 'title_id', 'Title (Indonesian)', 'text', array( 'key' => 'field_nd_post_title_id' ) ),
 			$t( 'excerpt_id', 'Excerpt (Indonesian)', 'textarea', array( 'key' => 'field_nd_post_excerpt_id', 'rows' => 3 ) ),
 			$t( 'content_id', 'Article (Indonesian)', 'wysiwyg', array( 'key' => 'field_nd_post_content_id', 'media_upload' => 1, 'instructions' => 'The whole article in Indonesian, for /id/blog/. Empty: the article is translated from the saved word list, or shown in English.' ) ),

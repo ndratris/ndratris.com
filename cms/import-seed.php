@@ -112,6 +112,7 @@ foreach ( $read( 'posts' ) as $i => $p ) {
 		'post_category' => is_array( $cat ) ? array( (int) $cat['term_id'] ) : array(),
 	) );
 	if ( ! is_wp_error( $id ) ) {
+		update_field( 'field_nd_post_indonesian_only', ! empty( $p['idOnly'] ), $id );
 		$fill_id( $seed_id['posts'][ $p['slug'] ] ?? array(), $id, 'field_nd_post_' );
 	}
 	WP_CLI::log( is_wp_error( $id ) ? 'Post failed: ' . $p['slug'] : "Post: {$p['slug']}" );

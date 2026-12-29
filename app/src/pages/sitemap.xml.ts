@@ -1,5 +1,5 @@
 // English sitemap. tools/i18n then adds the /id/ pages and hreflang links.
-import { projects, posts } from "../lib/data";
+import { projects, allPosts, posts } from "../lib/data";
 import { SITE } from "../lib/util";
 import { services, TEXT_UPDATED, LEGAL_UPDATED } from "../lib/services";
 const today = new Date().toISOString().slice(0, 10);
@@ -15,7 +15,9 @@ export const GET = () => {
     ...["privacy", "cookies"].map(s => [`${SITE}/${s}/`, LEGAL_UPDATED, "0.3"] as [string, string, string]),
     ...projects.filter(p => !p.seo?.noindex).map(p => [`${SITE}/work/${p.slug}/`, (p.modified || today).slice(0, 10), "0.8", p.image ? SITE + p.image : undefined] as [string, string, string, string?]),
   ];
-  const body = urls.map(([loc, mod, pr, img]) => `  <url>
+  const idOnly = new Set(allPosts.filter(p => p.idOnly && !p.seo?.noindex).map(p => `${SITE}/blog/${p.slug}/`));
+  for (const p of allPosts) if (idOnly.has(`${SITE}/blog/${p.slug}/`)) urls.push([`${SITE}/blog/${p.slug}/`, (p.modified || p.date).slice(0, 10), "0.7"]);
+  const body = urls.map(([loc, mod, pr, img]) => `  <url>${idOnly.has(loc) ? "<!--id-only-->" : ""}
     <loc>${loc}</loc>
     <lastmod>${mod}</lastmod>
     <priority>${pr}</priority>${img ? `\n    <image:image><image:loc>${img}</image:loc></image:image>` : ""}

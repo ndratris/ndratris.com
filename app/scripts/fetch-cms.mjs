@@ -113,7 +113,7 @@ const data = await gql(`{
         cardImage { ${IMAGE} } logo { ${IMAGE} } } } }
   posts(first: 100, where: { status: PUBLISH }) {
     nodes { slug title excerpt content date modified categories(first: 1) { nodes { name } }
-      featuredImage { node { sourceUrl } } postFields { seoTitle seoDescription seoTitleId seoDescriptionId titleId excerptId contentId } yoast { title description image noindex } } }
+      featuredImage { node { sourceUrl } } postFields { seoTitle seoDescription seoTitleId seoDescriptionId titleId excerptId contentId indonesianOnly } yoast { title description image noindex } } }
   clients(first: 100, where: { status: PUBLISH, orderby: { field: MENU_ORDER, order: ASC } }) {
     nodes { title clientFields { clientHeight clientWhite } featuredImage { ${IMAGE} } } }
   turnstileSiteKey
@@ -172,9 +172,10 @@ for (const n of data.posts.nodes) {
     slug: n.slug, title: inline(n.title), tag: inline(n.categories?.nodes?.[0]?.name || "Notes"),
     excerpt: inline(n.excerpt), content: await body(n.content), date: n.date, modified: n.modified,
     image: await localImage(n.featuredImage?.node?.sourceUrl),
-    seo: await seo(n.yoast, f.seoTitle, f.seoDescription),
+    seo: await seo(n.yoast, f.seoTitle, f.seoDescription), idOnly: !!f.indonesianOnly,
   };
   posts.push(p);
+  if (p.idOnly) continue; // already in Indonesian
   const tId = inline(f.titleId || ""), exId = inline(f.excerptId || ""), strip = s => text(s);
   pair(p.title, tId);
   pair(p.excerpt, exId);
@@ -235,7 +236,7 @@ pair(home.seo.title, text(h.seoTitleId)); pair(home.seo.description, text(h.seoD
 const translations = Object.fromEntries(lines(h.translations).map(l => l.split(/\s*=>\s*/)).filter(x => x.length === 2 && x[0] && x[1]).map(x => x.map(inline)));
 
 if (!projects.length) throw new Error("WordPress returned no projects: refusing to build an empty /work/");
-if (!posts.length) throw new Error("WordPress returned no posts: refusing to build an empty /blog/");
+if (!posts.some(p => !p.idOnly)) throw new Error("WordPress returned no posts: refusing to build an empty /blog/");
 for (const p of projects) if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error(`Bad project slug: ${p.slug}`);
 for (const p of posts) if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error(`Bad post slug: ${p.slug}`);
 

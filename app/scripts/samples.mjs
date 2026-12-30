@@ -1,4 +1,4 @@
-// Last build step: each client sample in /samples goes to the site root (samples/gilibreeze -> /gilibreeze/)
+// Last build step: each client sample in /samples goes to the site root (samples/bungalow-demo -> /bungalow-demo/)
 // as it is, outside the site's own pages: no sitemap, no Indonesian copy, no analytics. The .htaccess in
 // each sample keeps it out of search engines.
 // CSS and JS are kept by browsers for a year (public/.htaccess), so each gets a name made from its content.

@@ -1,10 +1,10 @@
 /* Hallmark · shape: Narrative Workflow · genre: editorial · theme: brand
- * paper: oklch(97.5% 0.008 200) · accent: oklch(47% 0.09 205) · display: Solway · body: Figtree · hero: Poster · nav: masthead · footer: colophon · signature: the real pool filling the first screen with the booking request set across it
- * axes: light/slab-serif/cool · posture: restrained · job: book · draw: aa9895 · imagery: photographs, the hotel's own 15 · contrast: pass · fold: pass · v2.0.0 */
+ * paper: oklch(97.5% 0.008 200) · accent: oklch(47% 0.09 205) · display: Solway · body: Figtree · hero: Poster · nav: masthead · footer: colophon · signature: the pool filling the first screen with the booking request set across it
+ * axes: light/slab-serif/cool · posture: restrained · job: book · draw: aa9895 · imagery: photographs, free stock from Unsplash · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a hotel page is a familiar thing; led with the booking request itself instead of a slogan */
 /* Hallmark · dismissed 25 · the guest quote is a display statement, not running prose */
 /* Hallmark · dismissed 42 · centred wordmark masthead with three links; the hairline only separates the fixed header from the page under it */
-/* Hallmark · dismissed 58 · the headline is the hotel's own tagline, used word for word as the owner asked */
+/* Hallmark · dismissed 58 · the headline names the three things guests come for */
 /* Hallmark · waive 38iii · one coloured place name, once on the page · the owner asked for a different colour on a word in the headline to make it distinctive */
 /* Hallmark · waive 11 · collage and food photographs only, one signal, inside a fixed frame · the owner asked for a soft zoom on hover in the beach collage */
 @import url("./fonts.css");
@@ -63,7 +63,7 @@ section { padding-block: var(--section-gap-s); }
 .request label { display: block; margin-bottom: var(--space-2xs); font-size: var(--text-sm); font-weight: 600; }
 .request input, .request select, .date { width: 100%; min-width: 0; height: 48px; padding: 0 var(--space-sm); border: 1px solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
 .request [aria-invalid="true"] { border-color: var(--color-error); }
-.request__help { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--color-muted); }
+.request__help { grid-column: 1 / -1; white-space: pre-line; font-size: var(--text-sm); color: var(--color-muted); }
 .request__help.is-error { color: var(--color-error); }
 
 /* calendar */

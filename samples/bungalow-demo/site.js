@@ -1,5 +1,5 @@
 (() => {
-  const $ = (id) => document.getElementById(id), form = document.querySelector('.request'), help = $('help'), rest = help.textContent;
+  const $ = (id) => document.getElementById(id), form = document.querySelector('.request'), help = $('help');
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const say = (d) => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   // Calendar: replaces the browser's own date popup, one month at a time
@@ -126,8 +126,8 @@
     ['in', 'out'].forEach((k) => cals[k].btn.setAttribute('aria-invalid', bad.includes(k)));
     help.classList.toggle('is-error', bad.length > 0);
     if (bad.length) { help.textContent = 'Choose a check-in date from today and a later check-out date.'; cals[bad[0]].btn.focus(); return; }
-    help.textContent = rest;
-    const text = `Hello Gili Breeze, I would like to book.\nCheck in: ${say($('in').value)}\nCheck out: ${say($('out').value)}\nGuests: ${$('guests').value}\nRoom: ${$('room').value}\nIs it available, and what is the rate?`;
-    window.open(form.action + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    const text = `Hello Senja Palm, I would like to book.\nCheck in: ${say($('in').value)}\nCheck out: ${say($('out').value)}\nGuests: ${$('guests').value}\nRoom: ${$('room').value}\nIs it available, and what is the rate?`;
+    // Demo: shows the message here. A real site opens WhatsApp with it.
+    help.textContent = 'This is a demo, so nothing is sent. On your website, WhatsApp opens with this message:\n\n' + text;
   });
 })();
